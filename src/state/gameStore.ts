@@ -119,6 +119,7 @@ export interface GameStore {
   leaveAlliance: () => Promise<string | null>;
   kickAllianceMember: (targetId: string) => Promise<string | null>;
   setAllianceOfficer: (targetId: string, officer: boolean) => Promise<string | null>;
+  transferAllianceLeadership: (targetId: string) => Promise<string | null>;
   build: (villageId: string, building: BuildingId) => Promise<string | null>;
   demolish: (villageId: string, building: BuildingId) => Promise<string | null>;
   cancelBuildJob: (villageId: string, jobId: string) => Promise<string | null>;
@@ -801,6 +802,8 @@ export const useGameStore = create<GameStore>()(
         run("kick-alliance-member", { targetId: toServerId(targetId, server.state?.me ?? "") }),
       setAllianceOfficer: (targetId, officer) =>
         run("set-alliance-officer", { targetId: toServerId(targetId, server.state?.me ?? ""), officer }),
+      transferAllianceLeadership: (targetId) =>
+        run("transfer-alliance-leadership", { targetId: toServerId(targetId, server.state?.me ?? "") }),
       build: (villageId, building) => run("build", { villageId, building }),
       demolish: (villageId, building) =>
         run("demolish", { villageId, building }),

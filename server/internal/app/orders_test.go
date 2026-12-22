@@ -62,6 +62,12 @@ func orderBodies(d *duel) map[string]string {
 		"claim-quest":           fmt.Sprintf(`{"questId":"nie_ma","villageId":%q}`, v),
 		"set-active-commander":  `{"id":"aurelius"}`,
 		"upgrade-commander-skill": `{"id":"aurelius","skillIndex":0}`,
+		"create-alliance": `{"name":"Dawn Council","tag":"DAWN"}`,
+		"invite-alliance-member": `{"targetId":"h2"}`,
+		"accept-alliance-invite": `{"allianceId":"alliance_1"}`,
+		"leave-alliance": `{}`,
+		"kick-alliance-member": `{"targetId":"h2"}`,
+		"set-alliance-officer": `{"targetId":"h2","officer":true}`,
 	}
 }
 

@@ -611,9 +611,33 @@ export interface CommanderProgress {
   skillLevels: [number, number, number, number];
 }
 
+export interface AllianceMember {
+  playerId: PlayerId;
+  name: string;
+  role: "leader" | "officer" | "member";
+  joinedAt: number;
+}
+export interface AllianceState {
+  id: string;
+  name: string;
+  tag: string;
+  createdAt: number;
+  members: AllianceMember[];
+}
+export interface AllianceInvite {
+  allianceId: string;
+  name: string;
+  tag: string;
+  invitedBy: PlayerId;
+  invitedByName: string;
+  at: number;
+}
+
 export interface GameState {
   commanders?: CommanderProgress[];
   activeCommanderId?: string;
+  alliance?: AllianceState | null;
+  allianceInvites?: AllianceInvite[];
   worldSeed: number;
   /** Current world time in ms. */
   now: number;

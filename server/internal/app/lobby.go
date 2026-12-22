@@ -93,6 +93,14 @@ func humanIDFor(w WorldTx, accountID int64) (game.PlayerID, bool) {
 
 // JoinWorld spawns the account in an open world as a new human named after the account.
 func (s *Service) JoinWorld(ctx context.Context, acct *Account, worldID int64, q game.Quadrant) (game.PlayerID, error) {
+	return s.JoinWorldWithCivilization(ctx, acct, worldID, q, game.DefaultCivilization)
+}
+
+// JoinWorldWithCivilization joins a world with an explicit, server-validated civilization choice.
+func (s *Service) JoinWorldWithCivilization(ctx context.Context, acct *Account, worldID int64, q game.Quadrant, civilization game.CivilizationID) (game.PlayerID, error) {
+	if _, ok := game.CivilizationByID(civilization); !ok {
+		return "", &ErrValidation{Field: "civilization", Code: "unknown"}
+	}
 	target, err := s.worlds.Get(ctx, worldID)
 	if err != nil {
 		return "", err
@@ -101,7 +109,7 @@ func (s *Service) JoinWorld(ctx context.Context, acct *Account, worldID int64, q
 		return "", ErrForbidden
 	}
 	if !game.IsInstant(&target.Config) {
-		return s.joinWorld(ctx, acct, worldID, q)
+		return s.joinWorld(ctx, acct, worldID, q, civilization)
 	}
 	var id game.PlayerID
 	err = s.worlds.LockAccount(ctx, acct.ID, func() error {
@@ -112,13 +120,13 @@ func (s *Service) JoinWorld(ctx context.Context, acct *Account, worldID int64, q
 		if current != 0 && current != worldID {
 			return &ErrValidation{Field: "world", Code: "inAnotherGame"}
 		}
-		id, err = s.joinWorld(ctx, acct, worldID, q)
+		id, err = s.joinWorld(ctx, acct, worldID, q, civilization)
 		return err
 	})
 	return id, err
 }
 
-func (s *Service) joinWorld(ctx context.Context, acct *Account, worldID int64, q game.Quadrant) (game.PlayerID, error) {
+func (s *Service) joinWorld(ctx context.Context, acct *Account, worldID int64, q game.Quadrant, civilization game.CivilizationID) (game.PlayerID, error) {
 	if _, _, err := s.ProcessDue(ctx, worldID, 0); err != nil {
 		return "", err
 	}
@@ -160,7 +168,7 @@ func (s *Service) joinWorld(ctx context.Context, acct *Account, worldID int64, q
 		if id, ok = humanIDFor(w, acct.ID); !ok {
 			return &ErrValidation{Field: "world", Code: "rejoinLimit"}
 		}
-		return joinAs(w, id, acct.Username, acct.ID, acct.PlayerKey, acct.IsGuest, q)
+		return joinAs(w, id, acct.Username, acct.ID, acct.PlayerKey, acct.IsGuest, q, civilization)
 	})
 	if err != nil {
 		return "", err
@@ -200,8 +208,8 @@ func (s *Service) LeaveWorld(ctx context.Context, acct *Account, worldID int64) 
 }
 
 // joinAs spawns the human, its join and first snapshot in the action log; the player key names it there.
-func joinAs(w WorldTx, id game.PlayerID, name string, accountID int64, key string, guest bool, q game.Quadrant) error {
-	if _, err := game.JoinHuman(w, id, name, accountID, q); err != nil {
+func joinAs(w WorldTx, id game.PlayerID, name string, accountID int64, key string, guest bool, q game.Quadrant, civilization game.CivilizationID) error {
+	if _, err := game.JoinHumanWithCivilization(w, id, name, accountID, q, civilization); err != nil {
 		return err
 	}
 	p := w.Player(id)

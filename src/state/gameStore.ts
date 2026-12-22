@@ -801,9 +801,14 @@ export const useGameStore = create<GameStore>()(
       kickAllianceMember: (targetId) =>
         run("kick-alliance-member", { targetId: toServerId(targetId, server.state?.me ?? "") }),
       setAllianceOfficer: (targetId, officer) =>
-        run("set-alliance-officer", { targetId: toServerId(targetId, server.state?.me ?? ""), officer }),
+        run("set-alliance-officer", {
+          targetId: toServerId(targetId, server.state?.me ?? ""),
+          officer,
+        }),
       transferAllianceLeadership: (targetId) =>
-        run("transfer-alliance-leadership", { targetId: toServerId(targetId, server.state?.me ?? "") }),
+        run("transfer-alliance-leadership", {
+          targetId: toServerId(targetId, server.state?.me ?? ""),
+        }),
       build: (villageId, building) => run("build", { villageId, building }),
       demolish: (villageId, building) =>
         run("demolish", { villageId, building }),

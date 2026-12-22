@@ -31,7 +31,17 @@ export interface Intel {
 }
 
 /** The parts of the engine's GameState that belong to one human. */
+export interface CommanderProgress {
+  id: string;
+  level: number;
+  xp: number;
+  skillPoints: number;
+  skillLevels: [number, number, number, number];
+}
+
 export interface HumanState {
+  commanders: CommanderProgress[];
+  activeCommanderId: string;
   stats: PlayerStats;
   quests: QuestState;
   farmAssistant: FarmAssistantState;

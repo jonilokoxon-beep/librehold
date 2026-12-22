@@ -28,6 +28,7 @@ func KickPlayer(w World, id PlayerID) {
 	if p == nil || !p.IsHuman || p.Status != StatusActive {
 		return
 	}
+	RemovePlayerFromAlliance(w, id)
 	QuitPlayer(w, id)
 	for _, v := range PlayerVillages(w, id) {
 		TransferVillage(w, v, "", "")

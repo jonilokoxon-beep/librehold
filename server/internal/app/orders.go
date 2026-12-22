@@ -489,6 +489,9 @@ var orders = map[string]orderSpec{
 	"set-alliance-officer": order(func(w WorldTx, me game.PlayerID, in allianceRoleIn) error {
 		return game.SetAllianceOfficer(w, me, in.TargetID, in.Officer)
 	}),
+	"transfer-alliance-leadership": order(func(w WorldTx, me game.PlayerID, in allianceTargetIn) error {
+		return game.TransferAllianceLeadership(w, me, in.TargetID)
+	}),
 }
 
 // OrderNames lists every order Order accepts, sorted.

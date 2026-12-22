@@ -603,7 +603,17 @@ export interface ScheduledSend {
   cancelAt?: number;
 }
 
+export interface CommanderProgress {
+  id: string;
+  level: number;
+  xp: number;
+  skillPoints: number;
+  skillLevels: [number, number, number, number];
+}
+
 export interface GameState {
+  commanders: CommanderProgress[];
+  activeCommanderId: string;
   worldSeed: number;
   /** Current world time in ms. */
   now: number;

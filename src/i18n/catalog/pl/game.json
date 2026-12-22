@@ -1361,6 +1361,7 @@
       "leader": "Przywódca sojuszu",
       "officer": "Oficer",
       "member": "Członek"
-    }
+    },
+    "transfer": "Przekaż przywództwo"
   }
 }

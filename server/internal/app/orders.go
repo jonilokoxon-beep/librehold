@@ -290,6 +290,22 @@ type claimIn struct {
 	VillageID string `json:"villageId"`
 }
 
+type commanderIn struct {
+	ID string `json:"id"`
+}
+
+type commanderSkillIn struct {
+	ID         string `json:"id"`
+	SkillIndex int    `json:"skillIndex"`
+}
+
+func (in *commanderSkillIn) validate() error {
+	if in.SkillIndex < 0 || in.SkillIndex >= game.CommanderSkillCount {
+		return &ErrValidation{Field: "skillIndex", Code: "outOfRange"}
+	}
+	return nil
+}
+
 var orders = map[string]orderSpec{
 	"build": order(func(w WorldTx, me game.PlayerID, in buildIn) error {
 		_, err := game.EnqueueBuild(w, me, in.VillageID, in.Building)
@@ -426,6 +442,16 @@ var orders = map[string]orderSpec{
 	"claim-quest": order(func(w WorldTx, me game.PlayerID, in claimIn) error {
 		_, err := game.ClaimQuest(w, me, in.QuestID, in.VillageID)
 		return err
+	}),
+	"set-active-commander": order(func(w WorldTx, me game.PlayerID, in commanderIn) error {
+		h := w.Human(me)
+		if h == nil { return game.Rule("humanStateMissing", nil) }
+		return game.SetActiveCommander(h, in.ID)
+	}),
+	"upgrade-commander-skill": order(func(w WorldTx, me game.PlayerID, in commanderSkillIn) error {
+		h := w.Human(me)
+		if h == nil { return game.Rule("humanStateMissing", nil) }
+		return game.UpgradeCommanderSkill(h, in.ID, in.SkillIndex)
 	}),
 }
 

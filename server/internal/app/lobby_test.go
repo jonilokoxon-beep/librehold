@@ -60,6 +60,33 @@ func TestLobbyListsMineAndOpen(t *testing.T) {
 	}
 }
 
+
+func TestJoinWithCivilizationPersistsChoice(t *testing.T) {
+	f := newAdminFixture(t)
+	ctx := context.Background()
+	id := f.namedWorld(t, "Civilization choice")
+	playerID, err := f.svc.JoinWorldWithCivilization(ctx, ala, id, game.QuadrantNE, game.CivilizationVerdant)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := f.worlds.Read(ctx, id, func(w app.WorldTx) error {
+		player := w.Player(playerID)
+		if player == nil || player.Civilization != game.CivilizationVerdant {
+			t.Fatalf("civilization was not persisted: %+v", player)
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestJoinWithUnknownCivilizationRefused(t *testing.T) {
+	f := newAdminFixture(t)
+	id := f.namedWorld(t, "Invalid civilization")
+	_, err := f.svc.JoinWorldWithCivilization(context.Background(), ala, id, game.QuadrantRandom, game.CivilizationID("unknown"))
+	wantValidation(t, err, "civilization", "unknown")
+}
+
 func TestJoinClosedWorldRefused(t *testing.T) {
 	f := newAdminFixture(t)
 	ctx := context.Background()

@@ -23,7 +23,8 @@ These are source/documentation findings, not proof that the current fork has bee
 - Activated the new theme on the game shell and loaded it after the legacy skin stylesheet; the legacy pixel skin is no longer applied by the game document class.
 - Changed the game document title to **Empire Dominion**.
 - Changed the in-game application name in English and Polish catalogs to **Empire Dominion**.
-- Updated the repository README heading and introduction to identify this as the Empire Dominion development fork.
+- Updated the repository README heading and introduction to identify this as the Empire Dominion development fork, with direct links to its plan and progress log instead of the original public game site.
+- Updated the English and Polish page metadata and added a bilingual footer notice identifying this as a modified version based on LibreHold, preserving the original author/source credits.
 - Added an explicit project-origin statement and warning about inherited artwork restrictions.
 - Kept the existing gameplay code, server rules, database schema, assets and upstream notices unchanged.
 

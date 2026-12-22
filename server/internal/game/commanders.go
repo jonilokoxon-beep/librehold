@@ -102,7 +102,7 @@ func UpgradeCommanderSkill(h *HumanState, id string, skillIndex int) error {
 }
 
 
-// CommanderBattleBonuses returns the two currently implemented field-combat doctrines.
+// CommanderBattleBonuses returns the two currently implemented village-battle doctrines.
 // Skill 1 adds up to 10% attack (2% per level); skill 2 reduces victorious
 // attack-march losses by up to 5% (1% per level). Other skills remain progression-only.
 func CommanderBattleBonuses(progress *CommanderProgress) (attackBonus, lossReduction float64) {

@@ -91,6 +91,7 @@ type Village struct {
 
 type Command struct {
 	ID             string      `json:"id"`
+	CommanderID    string      `json:"commanderId,omitempty"`
 	Type           string      `json:"type"` // attack | support | return | trade | intercept
 	OriginID       string      `json:"originId"`
 	TargetID       string      `json:"targetId"`
@@ -421,6 +422,8 @@ type HumanState struct {
 	Groups         []VillageGroup     `json:"villageGroups"`
 	BuildTemplates []BuildTemplate    `json:"buildTemplates"`
 	AggressorUntil int64              `json:"aggressorUntil"`
+	Commanders     []CommanderProgress `json:"commanders,omitempty"`
+	ActiveCommanderID string           `json:"activeCommanderId,omitempty"`
 }
 
 // ---- per-player records ----

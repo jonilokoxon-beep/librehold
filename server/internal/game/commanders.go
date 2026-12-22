@@ -100,3 +100,16 @@ func UpgradeCommanderSkill(h *HumanState, id string, skillIndex int) error {
 	commander.SkillPoints--
 	return nil
 }
+
+
+// CommanderBattleBonuses returns the two currently implemented field-combat doctrines.
+// Skill 1 adds up to 10% attack (2% per level); skill 2 reduces victorious
+// attack-march losses by up to 5% (1% per level). Other skills remain progression-only.
+func CommanderBattleBonuses(progress *CommanderProgress) (attackBonus, lossReduction float64) {
+	if progress == nil {
+		return 0, 0
+	}
+	attackLevels := max(0, min(CommanderMaxSkillLevel, progress.SkillLevels[0]))
+	lossLevels := max(0, min(CommanderMaxSkillLevel, progress.SkillLevels[1]))
+	return float64(attackLevels) * 0.02, float64(lossLevels) * 0.01
+}

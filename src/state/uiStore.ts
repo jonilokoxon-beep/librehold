@@ -12,6 +12,7 @@ export type ViewId =
   | "news"
   | "quests"
   | "ranking"
+  | "commanders"
   | "settings";
 export type AnimationMode = "full" | "limited" | "off";
 

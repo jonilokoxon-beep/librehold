@@ -1332,6 +1332,7 @@
       "officer": "Officer",
       "member": "Member"
     },
-    "transfer": "Transfer leadership"
+    "transfer": "Transfer leadership",
+    "transferBeforeLeave": "Transfer leadership before leaving, or remove the remaining members."
   }
 }

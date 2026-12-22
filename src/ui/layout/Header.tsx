@@ -94,8 +94,9 @@ export function Header() {
   return (
     <header className="panel">
       <div className="panel-header flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="text-gold" aria-hidden>
-          ⚜
+        <span className="empire-brand-mark" aria-label={t("app.name")}>
+          <span aria-hidden>⚜</span>
+          <span>{t("app.name")}</span>
         </span>
         <span className="flex items-center gap-1">
           {t("header.village")}

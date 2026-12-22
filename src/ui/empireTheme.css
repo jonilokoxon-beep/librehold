@@ -1,0 +1,219 @@
+/*
+ * Empire Dominion visual foundation.
+ *
+ * Original CSS-only presentation layer. It deliberately does not alter, redraw,
+ * or depend on the inherited LibreHold artwork. Replace restricted artwork
+ * separately with original or commercially licensed assets before commercial use.
+ */
+html.empire {
+  color-scheme: dark;
+  --color-parchment: #e9e1ca;
+  --color-panel: #1b2a24;
+  --color-panel-dark: #14211c;
+  --color-wood-border: #8e7540;
+  --color-border-dark: #4c5b47;
+  --color-ink: #e8e2cf;
+  --color-muted: #a9b4a2;
+  --color-ok: #8bbf83;
+  --color-bad: #e18472;
+  --color-gold: #d7b66a;
+  --color-wood: #26382f;
+  --color-clay: #b98153;
+  --color-iron: #9baeb0;
+  --ink-light: #f4e8c7;
+}
+
+html.empire body {
+  color: var(--color-ink);
+  background:
+    radial-gradient(ellipse 85% 55% at 50% -12%, rgba(119, 145, 98, 0.2), transparent 70%),
+    radial-gradient(ellipse 75% 60% at 100% 100%, rgba(130, 94, 45, 0.12), transparent 72%),
+    linear-gradient(145deg, #101a17 0%, #17251f 48%, #111b18 100%);
+  background-attachment: fixed;
+}
+
+html.empire body,
+html.empire body * {
+  image-rendering: auto;
+}
+
+html.empire h1,
+html.empire h2,
+html.empire h3,
+html.empire h4 {
+  color: #f0e4c5;
+  letter-spacing: 0.015em;
+}
+
+html.empire .panel {
+  color: var(--color-ink);
+  background: linear-gradient(155deg, rgba(37, 55, 46, 0.98), rgba(21, 34, 29, 0.99));
+  border: 1px solid rgba(215, 182, 106, 0.38);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.055),
+    0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+html.empire .panel-header {
+  color: #f4e7c7;
+  background: linear-gradient(105deg, #35483a, #26382f 62%, #202f28);
+  border-bottom: 1px solid rgba(215, 182, 106, 0.38);
+  border-radius: 8px 8px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+html.empire :is(.btn, .ranking-btn) {
+  color: #f3e7c8;
+  background: linear-gradient(180deg, #53694e, #354a3b);
+  border: 1px solid #8d7849;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.24);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  transition: filter 120ms ease, transform 120ms ease, border-color 120ms ease;
+}
+
+html.empire :is(.btn, .ranking-btn):hover:not(:disabled) {
+  filter: brightness(1.14);
+  border-color: #d7b66a;
+}
+
+html.empire :is(.btn, .ranking-btn):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+html.empire .btn-danger {
+  color: #fff1e8;
+  background: linear-gradient(180deg, #8c493b, #633128);
+  border-color: #bd7862;
+}
+
+html.empire .tab {
+  color: #c6cbb8;
+  background: linear-gradient(180deg, #2b3c32, #1c2a23);
+  border: 1px solid #52624b;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+html.empire .tab:hover:not(:disabled):not(.tab-active) {
+  color: #f4e7c7;
+  background: linear-gradient(180deg, #3b503f, #26382f);
+}
+
+html.empire .tab-active {
+  color: #f4e7c7;
+  background: linear-gradient(180deg, #3b4e3e, #26382f);
+  border-color: #c4a45e;
+  box-shadow: inset 0 2px 0 rgba(215, 182, 106, 0.42);
+}
+
+html.empire :is(.table-game, .ranking-table) {
+  color: var(--color-ink);
+}
+
+html.empire :is(.table-game, .ranking-table) th {
+  color: #f0e4c5;
+  background: #2b4034;
+  border-color: #63734f;
+}
+
+html.empire :is(.table-game, .ranking-table) td {
+  border-color: rgba(142, 160, 125, 0.28);
+}
+
+html.empire :is(.table-game, .ranking-table) tr:nth-child(even) td {
+  background: rgba(220, 224, 196, 0.045);
+}
+
+html.empire :is(.table-game, .ranking-table) tbody tr:hover td {
+  background: rgba(215, 182, 106, 0.09);
+}
+
+html.empire .wood-strip {
+  color: #f0e4c5;
+  background: linear-gradient(90deg, #34483a, #26382f);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+html.empire .frame-wood {
+  border: 2px solid #8e7540;
+  border-radius: 8px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.4);
+}
+
+html.empire .map-card {
+  color: var(--color-ink);
+  background: #1b2a24;
+  border: 1px solid #8e7540;
+  border-radius: 7px;
+}
+
+html.empire .navbar-bottom {
+  background: linear-gradient(180deg, #26382f, #14211c);
+  border-top: 1px solid #8e7540;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.38);
+}
+
+html.empire .navbtn {
+  color: #c6cbb8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+html.empire .navbtn-active {
+  color: #f4e7c7;
+  background: rgba(215, 182, 106, 0.12);
+  box-shadow: inset 0 2px 0 #d7b66a;
+}
+
+html.empire :is(input[type="text"], input[type="number"], input[type="search"], input[type="password"], input:not([type]), select, textarea) {
+  color: #f0e8d5;
+  background: #14211c;
+  border: 1px solid #647653;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+html.empire :is(input, select, textarea):focus-visible,
+html.empire button:focus-visible,
+html.empire a:focus-visible {
+  outline: 2px solid #e2c477;
+  outline-offset: 2px;
+}
+
+html.empire input::placeholder,
+html.empire textarea::placeholder {
+  color: #9aa692;
+}
+
+html.empire input[type="range"] {
+  accent-color: #d7b66a;
+}
+
+html.empire ::selection {
+  color: #101a17;
+  background: #d7b66a;
+}
+
+html.empire ::-webkit-scrollbar-track {
+  background: #14211c;
+}
+
+html.empire ::-webkit-scrollbar-thumb {
+  background: #58694c;
+  border: 2px solid #14211c;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.empire *,
+  html.empire *::before,
+  html.empire *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

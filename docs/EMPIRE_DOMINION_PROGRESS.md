@@ -51,6 +51,10 @@ The code is AGPL-3.0-only with additional terms in `LICENSING.md`. Preserve the 
 - The PR is explicitly marked **do not merge**; `main` has not been modified.
 - At the time of this update, GitHub had not exposed any workflow run or check result for the PR. The workflow definition is present in the repository, but automated validation is still unconfirmed.
 
+### Product direction locked
+
+The project target is explicitly the full persistent kingdom-strategy experience described in `docs/EMPIRE_DOMINION_PRODUCT_VISION.md`. The intent is not a simple reskin or a reduced village-management game. The reference is the genre and high-level player experience of Rise of Kingdoms, while all names, lore, art, map design, commanders, UI expression and assets must be original.
+
 ### Next work
 
 1. Get a real client/server build and test result from CI or a local checkout.

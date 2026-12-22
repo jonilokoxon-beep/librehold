@@ -81,6 +81,8 @@ export function toGameState(
   return {
     commanders: s.human.commanders ?? [],
     activeCommanderId: s.human.activeCommanderId ?? "",
+    alliance: s.human.alliance ?? null,
+    allianceInvites: s.human.allianceInvites ?? [],
     worldSeed: ONLINE_TERRAIN_SEED,
     now: s.now,
     lastRealTime: s.serverTime,

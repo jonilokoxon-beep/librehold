@@ -79,3 +79,16 @@ Implemented the first server-side civilization foundation on `empire-dominion-de
 - Added Go tests for catalogue completeness/unique IDs and legacy-save fallback.
 
 Important scope boundary: this is the persisted identity/catalogue foundation only. It does not yet provide civilization selection in the join UI, unique building models, unit rosters, or civilization gameplay bonuses. No bonus is advertised as active before its server-side effect and balance tests exist. The Go test suite and full build have not been run in this remote-edit session.
+
+
+## Second gameplay vertical slice — player civilization selection
+
+Implemented a complete join-time selection path on `empire-dominion-dev`:
+- The lobby now offers the three original civilization choices when joining an open world.
+- The client sends the selected stable civilization ID with the join request.
+- The HTTP handler accepts the optional field; older clients that omit it retain the Aurelian default.
+- The application service validates the ID against the server-owned catalogue before joining.
+- The game domain has a dedicated `JoinHumanWithCivilization` entry point; the original `JoinHuman` remains backward-compatible and defaults to Aurelian.
+- Added app tests for persistence of a selected civilization and rejection of unknown IDs.
+
+Scope boundary: civilization selection is now persisted, but the catalogue's doctrines are descriptive only. No resource, combat, construction, training, or research bonuses are active yet. The existing village scene also does not yet render civilization-specific architecture. The tests were added but have not been executed in this remote-edit session; no build or runtime verification is claimed.

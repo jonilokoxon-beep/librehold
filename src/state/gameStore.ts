@@ -113,6 +113,12 @@ export interface GameStore {
   ) => Promise<string | null>;
   setActiveCommander: (id: string) => Promise<string | null>;
   upgradeCommanderSkill: (id: string, skillIndex: number) => Promise<string | null>;
+  createAlliance: (name: string, tag: string) => Promise<string | null>;
+  inviteAllianceMember: (targetId: string) => Promise<string | null>;
+  acceptAllianceInvite: (allianceId: string) => Promise<string | null>;
+  leaveAlliance: () => Promise<string | null>;
+  kickAllianceMember: (targetId: string) => Promise<string | null>;
+  setAllianceOfficer: (targetId: string, officer: boolean) => Promise<string | null>;
   build: (villageId: string, building: BuildingId) => Promise<string | null>;
   demolish: (villageId: string, building: BuildingId) => Promise<string | null>;
   cancelBuildJob: (villageId: string, jobId: string) => Promise<string | null>;
@@ -786,6 +792,12 @@ export const useGameStore = create<GameStore>()(
       setActiveCommander: (id) => run("set-active-commander", { id }),
       upgradeCommanderSkill: (id, skillIndex) =>
         run("upgrade-commander-skill", { id, skillIndex }),
+      createAlliance: (name, tag) => run("create-alliance", { name, tag }),
+      inviteAllianceMember: (targetId) => run("invite-alliance-member", { targetId }),
+      acceptAllianceInvite: (allianceId) => run("accept-alliance-invite", { allianceId }),
+      leaveAlliance: () => run("leave-alliance", {}),
+      kickAllianceMember: (targetId) => run("kick-alliance-member", { targetId }),
+      setAllianceOfficer: (targetId, officer) => run("set-alliance-officer", { targetId, officer }),
       build: (villageId, building) => run("build", { villageId, building }),
       demolish: (villageId, building) =>
         run("demolish", { villageId, building }),

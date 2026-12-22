@@ -19,6 +19,8 @@ These are source/documentation findings, not proof that the current fork has bee
 
 ### Changes made
 
+- Added the first original CSS-only visual foundation in `src/ui/empireTheme.css`: dark forest/stone surfaces, bronze-gold accents, updated panels, controls, tables and mobile navigation. It does not redraw or modify inherited artwork.
+- Activated the new theme on the game shell and loaded it after the legacy skin stylesheet; the legacy pixel skin is no longer applied by the game document class.
 - Changed the game document title to **Empire Dominion**.
 - Changed the in-game application name in English and Polish catalogs to **Empire Dominion**.
 - Updated the repository README heading and introduction to identify this as the Empire Dominion development fork.

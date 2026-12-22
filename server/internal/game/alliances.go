@@ -180,6 +180,44 @@ func AcceptAllianceInvite(w World, player PlayerID, allianceID string) error {
 	return nil
 }
 
+// RemovePlayerFromAlliance handles an account leaving or being removed from the world.
+// If the departing player leads a multi-member alliance, leadership passes to the longest-serving remaining member.
+func RemovePlayerFromAlliance(w World, player PlayerID) {
+	h := w.Human(player)
+	if h == nil || h.Alliance == nil {
+		return
+	}
+	alliance := cloneAlliance(h.Alliance)
+	if allianceIsLeader(alliance, player) && len(alliance.Members) > 1 {
+		nextLeader := alliance.Members[1]
+		if member := allianceMember(alliance, nextLeader.PlayerID); member != nil {
+			member.Role = "leader"
+		}
+	}
+	removeAllianceMember(alliance, player)
+	h.Alliance = nil
+	w.PutHuman(player, h)
+	w.Notify(player)
+	if len(alliance.Members) > 0 {
+		syncAlliance(w, alliance)
+		return
+	}
+	for _, member := range w.Players() {
+		invitee := w.Human(member.ID)
+		if invitee == nil || len(invitee.AllianceInvites) == 0 {
+			continue
+		}
+		before := len(invitee.AllianceInvites)
+		invitee.AllianceInvites = slices.DeleteFunc(invitee.AllianceInvites, func(invite AllianceInvite) bool {
+			return invite.AllianceID == alliance.ID
+		})
+		if len(invitee.AllianceInvites) != before {
+			w.PutHuman(member.ID, invitee)
+			w.Notify(member.ID)
+		}
+	}
+}
+
 func LeaveAlliance(w World, player PlayerID) error {
 	h := w.Human(player)
 	if h == nil || h.Alliance == nil {

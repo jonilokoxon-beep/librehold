@@ -173,6 +173,17 @@ func ResolveAttackArrival(w World, c *Command, target *Village) error {
 	attackerLost, defenderLost := result.AttackerLosses.Total(), result.DefenderLosses.Total()
 	targetOwner := target.OwnerID
 	A, D := humanID(w, PlayerID(attackerOwner)), humanOwner(w, target)
+	// Award commander XP only from a resolved, non-scout battle. The amount is derived
+	// from server-calculated battle results and capped to prevent oversized single-battle grants.
+	if A != "" && c.CommanderID != "" && result.Kind != "scout" {
+		xp := int64(20 + min(defenderLost, 50)*2)
+		if result.Outcome == "attackerWon" {
+			xp += 20
+		}
+		if _, err := AwardCommanderXP(w.Human(A), c.CommanderID, xp); err != nil {
+			return err
+		}
+	}
 	if A != "" {
 		s := &w.Human(A).Stats
 		s.UnitsLost += attackerLost

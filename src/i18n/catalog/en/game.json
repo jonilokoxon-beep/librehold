@@ -428,6 +428,10 @@
     "settings": {
       "label": "Settings",
       "short": "Settings"
+    },
+    "commanders": {
+      "label": "Commanders",
+      "short": "Commanders"
     }
   },
   "resourceBar": {
@@ -1258,5 +1262,40 @@
       "return": "Return",
       "intercept": "Interception"
     }
+  },
+  "commanders": {
+    "title": "Commander Hall",
+    "subtitle": "Your leaders, their progression and battlefield doctrines.",
+    "active": "Active commander",
+    "selected": "Currently leading your armies",
+    "select": "Assign commander",
+    "level": "Level",
+    "experience": "Experience",
+    "skillPoints": "Unspent skill points",
+    "skills": "Command skills",
+    "upgrade": "Upgrade skill",
+    "maxed": "MAX",
+    "needPoint": "Earn skill points by leveling commanders through battles.",
+    "noCommanders": "No commanders have joined your roster yet.",
+    "aurelius": "Aurelius Vane",
+    "aureliusTitle": "The Dawn Marshal",
+    "aureliusDesc": "A disciplined commander who strengthens direct assaults and protects victorious columns.",
+    "lyra": "Lyra Fen",
+    "lyraTitle": "Warden of the Greenways",
+    "lyraDesc": "A mobile commander focused on cavalry and supply routes. Not yet recruited.",
+    "darius": "Darius Korr",
+    "dariusTitle": "The Iron Bastion",
+    "dariusDesc": "A fortress commander focused on infantry discipline. Not yet recruited.",
+    "skillsList": [
+      "Dawn Standard",
+      "Measured Advance",
+      "Shielded Column",
+      "Lasting Resolve"
+    ],
+    "skill1": "Dawn Standard — attack power +2% per level.",
+    "skill2": "Measured Advance — reduces losses in victorious attacks by 1% per level.",
+    "skill3": "Shielded Column — doctrine effect not implemented yet.",
+    "skill4": "Lasting Resolve — doctrine effect not implemented yet.",
+    "locked": "Not recruited"
   }
 }

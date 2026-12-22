@@ -117,3 +117,17 @@ Implemented on `empire-dominion-dev`:
 - Added bounds in the combat resolver so malformed modifiers cannot exceed the intended caps.
 
 Scope boundary: these two effects are shared starter doctrine mechanics, not yet unique per commander. Skill slots 3–4, defensive commander leadership, field-battle integration, commander UI and unlocking additional commanders remain pending. Tests were added in source but have not been executed; no build or runtime verification is claimed.
+
+
+## Fifth gameplay vertical slice — commander hall and player controls
+
+Implemented on `empire-dominion-dev`:
+- Added authenticated, world-scoped server orders to set the active commander and upgrade one of the four skill slots.
+- The server validates ownership, available skill points, skill index and skill-level cap through the game-domain rules.
+- Exposed the player's persisted commander roster and active commander to the client game state, with backward-compatible optional client fields for older saved states.
+- Added a dedicated Commanders navigation view with the owned roster, active assignment, level/XP/skill points, skill descriptions and upgrade controls.
+- The UI only enables upgrades when a skill point is available and a skill is below level 5.
+- Lyra Fen and Darius Korr are shown as future roster entries, clearly marked as not recruited; they cannot be selected or upgraded.
+- English and Polish game catalogues include the new navigation and commander text.
+
+Known limitations: only Aurelius is currently owned by new players; additional commander recruitment/unlock gameplay, portrait artwork, unique skills 3–4 and defensive/field-battle doctrine effects remain future work. Automated tests/build have not been executed in this environment.

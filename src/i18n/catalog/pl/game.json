@@ -456,6 +456,10 @@
     "settings": {
       "label": "Ustawienia",
       "short": "Ustaw."
+    },
+    "commanders": {
+      "label": "Dowódcy",
+      "short": "Dowódcy"
     }
   },
   "resourceBar": {
@@ -1294,5 +1298,34 @@
       "return": "Powrót",
       "intercept": "Przechwycenie"
     }
+  },
+  "commanders": {
+    "title": "Sala Dowódców",
+    "subtitle": "Twoi dowódcy, ich rozwój i doktryny bitewne.",
+    "active": "Aktywny dowódca",
+    "selected": "Obecnie prowadzi twoje armie",
+    "select": "Przypisz dowódcę",
+    "level": "Poziom",
+    "experience": "Doświadczenie",
+    "skillPoints": "Wolne punkty umiejętności",
+    "skills": "Umiejętności dowódcy",
+    "upgrade": "Ulepsz umiejętność",
+    "maxed": "MAKS.",
+    "needPoint": "Zdobywaj punkty umiejętności, rozwijając dowódców w bitwach.",
+    "noCommanders": "Nie masz jeszcze dowódców.",
+    "aurelius": "Aurelius Vane",
+    "aureliusTitle": "Marszałek Świtu",
+    "aureliusDesc": "Zdyscyplinowany dowódca wzmacniający bezpośrednie ataki i chroniący zwycięskie oddziały.",
+    "lyra": "Lyra Fen",
+    "lyraTitle": "Strażniczka Zielonych Szlaków",
+    "lyraDesc": "Mobilna dowódczyni kawalerii i szlaków zaopatrzenia. Jeszcze nieodblokowana.",
+    "darius": "Darius Korr",
+    "dariusTitle": "Żelazny Bastion",
+    "dariusDesc": "Dowódca twierdzy skupiony na dyscyplinie piechoty. Jeszcze nieodblokowany.",
+    "skill1": "Sztandar Świtu — siła ataku +2% za poziom.",
+    "skill2": "Mierzony Marsz — zmniejsza straty w zwycięskich atakach o 1% za poziom.",
+    "skill3": "Osłonięta Kolumna — efekt doktryny nie jest jeszcze zaimplementowany.",
+    "skill4": "Trwałe Postanowienie — efekt doktryny nie jest jeszcze zaimplementowany.",
+    "locked": "Nieodblokowany"
   }
 }

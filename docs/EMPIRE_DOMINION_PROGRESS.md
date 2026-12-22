@@ -92,3 +92,15 @@ Implemented a complete join-time selection path on `empire-dominion-dev`:
 - Added app tests for persistence of a selected civilization and rejection of unknown IDs.
 
 Scope boundary: civilization selection is now persisted, but the catalogue's doctrines are descriptive only. No resource, combat, construction, training, or research bonuses are active yet. The existing village scene also does not yet render civilization-specific architecture. The tests were added but have not been executed in this remote-edit session; no build or runtime verification is claimed.
+
+
+## Third gameplay vertical slice — commander foundation and march leadership
+
+Implemented on `empire-dominion-dev`:
+- Added an original server-owned commander catalogue: Aurelius Vane, Lyra Fen and Darius Korr, each with original role, rarity, description and four named skills.
+- New human players receive Aurelius Vane at level 1. The roster, active commander, XP, skill points and skill levels are stored in persistent `HumanState`.
+- Added server-side operations to change the active commander, award authoritative XP, level up, earn skill points and upgrade skills with validation and caps.
+- Attack and support marches now carry the active commander ID. A requested commander is rejected unless the player owns it and it exists in the server catalogue.
+- Added tests for starter roster, automatic march assignment, XP/level progression, skill-point spending and rejection of unowned commanders.
+
+Current boundary: the commander ID is attached to the march, but commander skills do not yet modify battle calculations and combat victories do not yet award XP. Commander selection/progression UI and unlocking additional commanders are also pending. No balance effects are advertised as active. Tests and builds have not been executed in this remote-edit session.

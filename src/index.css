@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./assets/fonts/fonts.css";
 @import "./ui/pixelSkin.css";
+@import "./ui/empireTheme.css";
 
 @theme {
   --color-parchment: #f4e4bc;

@@ -68,6 +68,7 @@ func orderBodies(d *duel) map[string]string {
 		"leave-alliance": `{}`,
 		"kick-alliance-member": `{"targetId":"h2"}`,
 		"set-alliance-officer": `{"targetId":"h2","officer":true}`,
+		"transfer-alliance-leadership": `{"targetId":"h2"}`,
 	}
 }
 
@@ -173,7 +174,9 @@ func TestAllianceLifecycleIsServerAuthoritative(t *testing.T) {
 		}
 		allianceID = a.ID
 		return nil
-	}); err != nil { t.Fatal(err) }
+	}); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := d.svc.Order(ctx, ala, d.world, "invite-alliance-member", json.RawMessage(`{"targetId":"h2"}`)); err != nil {
 		t.Fatal(err)
 	}
@@ -183,28 +186,48 @@ func TestAllianceLifecycleIsServerAuthoritative(t *testing.T) {
 	if _, err := d.svc.Order(ctx, ala, d.world, "set-alliance-officer", json.RawMessage(`{"targetId":"h2","officer":true}`)); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := d.svc.Order(ctx, ala, d.world, "transfer-alliance-leadership", json.RawMessage(`{"targetId":"h2"}`)); err != nil {
+		t.Fatal(err)
+	}
 	if err := d.worlds.Read(ctx, d.world, func(w app.WorldTx) error {
 		a, b := game.AllianceOf(w.Human("h1")), game.AllianceOf(w.Human("h2"))
 		if a == nil || b == nil || a.ID != b.ID || len(a.Members) != 2 || len(b.Members) != 2 {
 			t.Fatalf("membership snapshots diverged: leader=%+v member=%+v", a, b)
 		}
-		if a.Members[1].Role != "officer" { t.Fatalf("officer role not synchronized: %+v", a.Members) }
+		if a.Members[0].PlayerID != "h2" || a.Members[0].Role != "leader" || a.Members[1].Role != "officer" {
+			t.Fatalf("leadership transfer not synchronized: %+v", a.Members)
+		}
 		return nil
-	}); err != nil { t.Fatal(err) }
-	if _, err := d.svc.Order(ctx, bartek, d.world, "leave-alliance", json.RawMessage(`{}`)); err != nil {
+	}); err != nil {
 		t.Fatal(err)
 	}
-	if err := d.worlds.Read(ctx, d.world, func(w app.WorldTx) error {
-		if game.AllianceOf(w.Human("h2")) != nil { t.Fatal("leaving member still has alliance") }
-		a := game.AllianceOf(w.Human("h1"))
-		if a == nil || len(a.Members) != 1 || a.Members[0].PlayerID != "h1" { t.Fatalf("leader roster after leave: %+v", a) }
-		return nil
-	}); err != nil { t.Fatal(err) }
+	if _, err := d.svc.Order(ctx, bartek, d.world, "leave-alliance", json.RawMessage(`{}`)); err == nil {
+		t.Fatal("leader left while another member remained")
+	}
 	if _, err := d.svc.Order(ctx, ala, d.world, "leave-alliance", json.RawMessage(`{}`)); err != nil {
 		t.Fatal(err)
 	}
 	if err := d.worlds.Read(ctx, d.world, func(w app.WorldTx) error {
-		if game.AllianceOf(w.Human("h1")) != nil { t.Fatal("disbanded alliance remains") }
+		if game.AllianceOf(w.Human("h1")) != nil {
+			t.Fatal("leaving member still has alliance")
+		}
+		a := game.AllianceOf(w.Human("h2"))
+		if a == nil || len(a.Members) != 1 || a.Members[0].PlayerID != "h2" || a.Members[0].Role != "leader" {
+			t.Fatalf("leader roster after leave: %+v", a)
+		}
 		return nil
-	}); err != nil { t.Fatal(err) }
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := d.svc.Order(ctx, bartek, d.world, "leave-alliance", json.RawMessage(`{}`)); err != nil {
+		t.Fatal(err)
+	}
+	if err := d.worlds.Read(ctx, d.world, func(w app.WorldTx) error {
+		if game.AllianceOf(w.Human("h2")) != nil {
+			t.Fatal("disbanded alliance remains")
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
 }

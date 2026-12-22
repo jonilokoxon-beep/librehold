@@ -22,6 +22,7 @@ export const TABS: {
   { id: "quests", enabled: true, key: "8", primary: false },
   { id: "ranking", enabled: true, key: "0", primary: false },
   { id: "commanders", enabled: true, key: "c", primary: false },
+  { id: "alliance", enabled: true, key: "a", primary: false },
   { id: "settings", enabled: true, key: "9", primary: false },
 ];
 

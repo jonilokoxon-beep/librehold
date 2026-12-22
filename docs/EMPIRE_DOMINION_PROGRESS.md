@@ -137,9 +137,10 @@ Known limitations: only Aurelius is currently owned by new players; additional c
 Implemented the first persistent alliance system on `empire-dominion-dev`:
 - Added world-persisted alliance identity, unique name/tag validation, leader/officer/member roles, invitations, acceptance, leaving, member removal, and officer promotion/demotion.
 - The server validates every action, limits alliances to 30 members and pending invitations to 10 per player, protects the leader role, and prevents officers from removing other officers.
+- Leaders can transfer leadership to another member; a leader who leaves the world automatically hands leadership to the longest-serving remaining member. Invitations are cleaned up if an alliance is disbanded.
 - Membership snapshots are synchronized inside the same world transaction, and affected players are notified so their clients can refresh.
-- Added six server order endpoints and a lifecycle test covering creation, invitation, acceptance, role assignment, leaving and final disband.
-- Added client state mapping, typed alliance models, server-backed actions, a responsive Alliance Hall screen, and English/Polish labels.
+- Added seven server order endpoints and lifecycle tests covering creation, invitation, acceptance, role assignment, leadership transfer, leaving, disband and world departure.
+- Added client state mapping, typed alliance models, server-backed actions, a responsive Alliance Hall screen, and English/Polish labels. Reused existing pixel icon assets for the mobile navigation tabs.
 
 Implementation boundary:
 - This is the membership and invitation foundation. Territory ownership, alliance chat, diplomacy, shared resource donations, rallies, alliance technology, seasonal wars and territorial scoring are not implemented yet.

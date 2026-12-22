@@ -12,6 +12,7 @@ import { OverviewView } from "./views/OverviewView";
 import { NewsView } from "./views/NewsView";
 import { QuestsView } from "./views/QuestsView";
 import { SettingsView } from "./views/SettingsView";
+import { CommanderView } from "./views/CommanderView";
 import { unreadReports } from "../engine/reports";
 import { claimableQuests } from "../engine/quests";
 import { ErrorToast } from "./components/ErrorToast";
@@ -119,6 +120,7 @@ function Shell() {
         {view === "news" && <NewsView />}
         {view === "quests" && <QuestsView />}
         {view === "ranking" && <RankingView />}
+        {view === "commanders" && <CommanderView />}
         {view === "settings" && <SettingsView />}
       </main>
       {profileId && (

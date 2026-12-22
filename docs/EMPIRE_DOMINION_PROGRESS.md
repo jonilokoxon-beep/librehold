@@ -62,3 +62,8 @@ The project target is explicitly the full persistent kingdom-strategy experience
 3. Implement persistent civilization identity as the first new server-backed progression feature, with backward-compatible defaults and tests.
 4. Follow with commander progression and then alliances; do not add decorative controls before their server-backed behavior exists.
 5. Continue original art replacement before any commercial release.
+
+
+## Product decision — premium progression
+
+The product direction was updated at the user's request: the game may use a transparent pay-to-win/free-to-play model rather than cosmetics-only monetization. Added `docs/EMPIRE_DOMINION_MONETIZATION.md` to define premium currencies, direct fixed-content offers, VIP, season pass, server-authoritative entitlements, payment integrity and release gates. This is a specification only: no real payment provider, merchant credentials, live checkout or paid entitlement has been implemented. Existing core product vision now references this monetization direction. The next implementation work remains gameplay-first: world/capital presentation, civilizations, commanders and alliances; payment integration must not be faked.

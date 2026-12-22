@@ -222,6 +222,7 @@ func joinAs(w WorldTx, id game.PlayerID, name string, accountID int64, key strin
 
 func leaveAs(w WorldTx, me game.PlayerID) {
 	w.LogAction(game.ActorOf(w.Player(me)), false, "leave", struct{}{})
+	game.RemovePlayerFromAlliance(w, me)
 	game.QuitPlayer(w, me)
 	w.Player(me).AccountID = 0
 }

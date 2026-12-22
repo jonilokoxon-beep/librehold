@@ -104,4 +104,4 @@ Implemented on `empire-dominion-dev`:
 - Attack and support marches now carry the active commander ID. A requested commander is rejected unless the player owns it and it exists in the server catalogue.
 - Added tests for starter roster, automatic march assignment, XP/level progression, skill-point spending and rejection of unowned commanders.
 
-Current boundary: the commander ID is attached to the march, but commander skills do not yet modify battle calculations and combat victories do not yet award XP. Commander selection/progression UI and unlocking additional commanders are also pending. No balance effects are advertised as active. Tests and builds have not been executed in this remote-edit session.
+Current boundary: commander skills do not yet modify battle calculations. Commander selection/progression UI and unlocking additional commanders are pending. The battle XP reward is active, but balance effects from commander skills are not advertised as active. Tests and builds have not been executed in this remote-edit session.

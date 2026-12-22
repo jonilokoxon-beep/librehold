@@ -424,6 +424,8 @@ type HumanState struct {
 	AggressorUntil int64              `json:"aggressorUntil"`
 	Commanders     []CommanderProgress `json:"commanders,omitempty"`
 	ActiveCommanderID string           `json:"activeCommanderId,omitempty"`
+	Alliance       *AllianceState      `json:"alliance,omitempty"`
+	AllianceInvites []AllianceInvite   `json:"allianceInvites,omitempty"`
 }
 
 // ---- per-player records ----

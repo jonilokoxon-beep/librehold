@@ -67,3 +67,15 @@ The project target is explicitly the full persistent kingdom-strategy experience
 ## Product decision — premium progression
 
 The product direction was updated at the user's request: the game may use a transparent pay-to-win/free-to-play model rather than cosmetics-only monetization. Added `docs/EMPIRE_DOMINION_MONETIZATION.md` to define premium currencies, direct fixed-content offers, VIP, season pass, server-authoritative entitlements, payment integrity and release gates. This is a specification only: no real payment provider, merchant credentials, live checkout or paid entitlement has been implemented. Existing core product vision now references this monetization direction. The next implementation work remains gameplay-first: world/capital presentation, civilizations, commanders and alliances; payment integration must not be faked.
+
+
+## First gameplay-domain implementation — civilizations
+
+Implemented the first server-side civilization foundation on `empire-dominion-dev`:
+- Added three original civilization identities: Aurelian Dominion, Verdant Concord and Ironclad Pact.
+- Added a stable civilization ID to the persisted player entity.
+- New human players receive Aurelian Dominion as the safe default.
+- Added a resolver that safely handles older saves with no civilization field or an unknown value.
+- Added Go tests for catalogue completeness/unique IDs and legacy-save fallback.
+
+Important scope boundary: this is the persisted identity/catalogue foundation only. It does not yet provide civilization selection in the join UI, unique building models, unit rosters, or civilization gameplay bonuses. No bonus is advertised as active before its server-side effect and balance tests exist. The Go test suite and full build have not been run in this remote-edit session.

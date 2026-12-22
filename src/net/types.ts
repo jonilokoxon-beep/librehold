@@ -40,8 +40,8 @@ export interface CommanderProgress {
 }
 
 export interface HumanState {
-  commanders: CommanderProgress[];
-  activeCommanderId: string;
+  commanders?: CommanderProgress[];
+  activeCommanderId?: string;
   stats: PlayerStats;
   quests: QuestState;
   farmAssistant: FarmAssistantState;

@@ -612,8 +612,8 @@ export interface CommanderProgress {
 }
 
 export interface GameState {
-  commanders: CommanderProgress[];
-  activeCommanderId: string;
+  commanders?: CommanderProgress[];
+  activeCommanderId?: string;
   worldSeed: number;
   /** Current world time in ms. */
   now: number;

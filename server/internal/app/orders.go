@@ -299,6 +299,24 @@ type commanderSkillIn struct {
 	SkillIndex int    `json:"skillIndex"`
 }
 
+type allianceCreateIn struct {
+	Name string `json:"name"`
+	Tag string `json:"tag"`
+}
+
+type allianceTargetIn struct {
+	TargetID game.PlayerID `json:"targetId"`
+}
+
+type allianceIDIn struct {
+	AllianceID string `json:"allianceId"`
+}
+
+type allianceRoleIn struct {
+	TargetID game.PlayerID `json:"targetId"`
+	Officer bool `json:"officer"`
+}
+
 func (in *commanderSkillIn) validate() error {
 	if in.SkillIndex < 0 || in.SkillIndex >= game.CommanderSkillCount {
 		return &ErrValidation{Field: "skillIndex", Code: "outOfRange"}
@@ -452,6 +470,24 @@ var orders = map[string]orderSpec{
 		h := w.Human(me)
 		if h == nil { return game.Rule("humanStateMissing", nil) }
 		return game.UpgradeCommanderSkill(h, in.ID, in.SkillIndex)
+	}),
+	"create-alliance": order(func(w WorldTx, me game.PlayerID, in allianceCreateIn) error {
+		return game.CreateAlliance(w, me, in.Name, in.Tag)
+	}),
+	"invite-alliance-member": order(func(w WorldTx, me game.PlayerID, in allianceTargetIn) error {
+		return game.InviteToAlliance(w, me, in.TargetID)
+	}),
+	"accept-alliance-invite": order(func(w WorldTx, me game.PlayerID, in allianceIDIn) error {
+		return game.AcceptAllianceInvite(w, me, in.AllianceID)
+	}),
+	"leave-alliance": order(func(w WorldTx, me game.PlayerID, in struct{}) error {
+		return game.LeaveAlliance(w, me)
+	}),
+	"kick-alliance-member": order(func(w WorldTx, me game.PlayerID, in allianceTargetIn) error {
+		return game.KickAllianceMember(w, me, in.TargetID)
+	}),
+	"set-alliance-officer": order(func(w WorldTx, me game.PlayerID, in allianceRoleIn) error {
+		return game.SetAllianceOfficer(w, me, in.TargetID, in.Officer)
 	}),
 }
 

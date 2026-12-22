@@ -202,20 +202,7 @@ func RemovePlayerFromAlliance(w World, player PlayerID) {
 		syncAlliance(w, alliance)
 		return
 	}
-	for _, member := range w.Players() {
-		invitee := w.Human(member.ID)
-		if invitee == nil || len(invitee.AllianceInvites) == 0 {
-			continue
-		}
-		before := len(invitee.AllianceInvites)
-		invitee.AllianceInvites = slices.DeleteFunc(invitee.AllianceInvites, func(invite AllianceInvite) bool {
-			return invite.AllianceID == alliance.ID
-		})
-		if len(invitee.AllianceInvites) != before {
-			w.PutHuman(member.ID, invitee)
-			w.Notify(member.ID)
-		}
-	}
+	removeAllianceInvites(w, alliance.ID)
 }
 
 func LeaveAlliance(w World, player PlayerID) error {
@@ -234,6 +221,8 @@ func LeaveAlliance(w World, player PlayerID) error {
 	w.Notify(player)
 	if len(alliance.Members) > 0 {
 		syncAlliance(w, alliance)
+	} else {
+		removeAllianceInvites(w, alliance.ID)
 	}
 	return nil
 }
@@ -350,6 +339,23 @@ func cloneAlliance(alliance *AllianceState) *AllianceState {
 	copy := *alliance
 	copy.Members = slices.Clone(alliance.Members)
 	return &copy
+}
+
+func removeAllianceInvites(w World, allianceID string) {
+	for _, player := range w.Players() {
+		h := w.Human(player.ID)
+		if h == nil || len(h.AllianceInvites) == 0 {
+			continue
+		}
+		before := len(h.AllianceInvites)
+		h.AllianceInvites = slices.DeleteFunc(h.AllianceInvites, func(invite AllianceInvite) bool {
+			return invite.AllianceID == allianceID
+		})
+		if len(h.AllianceInvites) != before {
+			w.PutHuman(player.ID, h)
+			w.Notify(player.ID)
+		}
+	}
 }
 
 func syncAlliance(w World, alliance *AllianceState) {

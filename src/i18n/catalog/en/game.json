@@ -1331,6 +1331,7 @@
       "leader": "Alliance leader",
       "officer": "Officer",
       "member": "Member"
-    }
+    },
+    "transfer": "Transfer leadership"
   }
 }

@@ -217,3 +217,25 @@ html.empire ::-webkit-scrollbar-thumb {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* The settlement is the player's home screen: frame it like a kingdom diorama. */
+html.empire .empire-village-stage {
+  position: relative;
+  padding: clamp(6px, 1.4vw, 16px);
+  background:
+    radial-gradient(ellipse 70% 65% at 50% 45%, rgba(137, 158, 105, 0.2), transparent 78%),
+    linear-gradient(145deg, #34483a 0%, #1b2b24 52%, #26382f 100%);
+  border-top: 1px solid rgba(215, 182, 106, 0.35);
+  box-shadow: inset 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+html.empire .empire-village-stage .scene {
+  border: 7px solid #8e7540;
+  border-image: none;
+  border-radius: 4px;
+  background: #526b43;
+  box-shadow:
+    0 0 0 1px rgba(235, 210, 151, 0.35),
+    0 8px 22px rgba(0, 0, 0, 0.36);
+}

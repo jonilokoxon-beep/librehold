@@ -415,17 +415,17 @@ type PlayerStats struct {
 
 // HumanState holds what only a human player has; one per human.
 type HumanState struct {
-	Stats          PlayerStats        `json:"stats"`
-	Quests         QuestState         `json:"quests"`
-	FarmAssistant  FarmAssistantState `json:"farmAssistant"`
-	Trader         TraderState        `json:"trader"`
-	Groups         []VillageGroup     `json:"villageGroups"`
-	BuildTemplates []BuildTemplate    `json:"buildTemplates"`
-	AggressorUntil int64              `json:"aggressorUntil"`
-	Commanders     []CommanderProgress `json:"commanders,omitempty"`
-	ActiveCommanderID string           `json:"activeCommanderId,omitempty"`
-	Alliance       *AllianceState      `json:"alliance,omitempty"`
-	AllianceInvites []AllianceInvite   `json:"allianceInvites,omitempty"`
+	Stats             PlayerStats         `json:"stats"`
+	Quests            QuestState          `json:"quests"`
+	FarmAssistant     FarmAssistantState  `json:"farmAssistant"`
+	Trader            TraderState         `json:"trader"`
+	Groups            []VillageGroup      `json:"villageGroups"`
+	BuildTemplates    []BuildTemplate     `json:"buildTemplates"`
+	AggressorUntil    int64               `json:"aggressorUntil"`
+	Commanders        []CommanderProgress `json:"commanders,omitempty"`
+	ActiveCommanderID string              `json:"activeCommanderId,omitempty"`
+	Alliance          *AllianceState      `json:"alliance,omitempty"`
+	AllianceInvites   []AllianceInvite    `json:"allianceInvites,omitempty"`
 }
 
 // ---- per-player records ----

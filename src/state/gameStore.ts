@@ -793,11 +793,14 @@ export const useGameStore = create<GameStore>()(
       upgradeCommanderSkill: (id, skillIndex) =>
         run("upgrade-commander-skill", { id, skillIndex }),
       createAlliance: (name, tag) => run("create-alliance", { name, tag }),
-      inviteAllianceMember: (targetId) => run("invite-alliance-member", { targetId }),
+      inviteAllianceMember: (targetId) =>
+        run("invite-alliance-member", { targetId: toServerId(targetId, server.state?.me ?? "") }),
       acceptAllianceInvite: (allianceId) => run("accept-alliance-invite", { allianceId }),
       leaveAlliance: () => run("leave-alliance", {}),
-      kickAllianceMember: (targetId) => run("kick-alliance-member", { targetId }),
-      setAllianceOfficer: (targetId, officer) => run("set-alliance-officer", { targetId, officer }),
+      kickAllianceMember: (targetId) =>
+        run("kick-alliance-member", { targetId: toServerId(targetId, server.state?.me ?? "") }),
+      setAllianceOfficer: (targetId, officer) =>
+        run("set-alliance-officer", { targetId: toServerId(targetId, server.state?.me ?? ""), officer }),
       build: (villageId, building) => run("build", { villageId, building }),
       demolish: (villageId, building) =>
         run("demolish", { villageId, building }),

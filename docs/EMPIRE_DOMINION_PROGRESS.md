@@ -105,3 +105,15 @@ Implemented on `empire-dominion-dev`:
 - Added tests for starter roster, automatic march assignment, XP/level progression, skill-point spending and rejection of unowned commanders.
 
 Current boundary: commander skills do not yet modify battle calculations. Commander selection/progression UI and unlocking additional commanders are pending. The battle XP reward is active, but balance effects from commander skills are not advertised as active. Tests and builds have not been executed in this remote-edit session.
+
+
+## Fourth gameplay vertical slice — commander doctrines affect real combat
+
+Implemented on `empire-dominion-dev`:
+- The first commander doctrine now changes the server's village-battle calculation: skill slot 1 grants +2% attack power per level (maximum +10%).
+- The second doctrine reduces losses on victorious attack marches by 1% per level (maximum 5%).
+- Modifiers are derived from the commander's persisted server-side skill levels at battle resolution; clients cannot submit these values.
+- Existing battles with no upgraded commander skills retain the original formula. Defeated attack marches are not granted a partial-survival exception, preserving the current loss rules.
+- Added bounds in the combat resolver so malformed modifiers cannot exceed the intended caps.
+
+Scope boundary: these two effects are shared starter doctrine mechanics, not yet unique per commander. Skill slots 3–4, defensive commander leadership, field-battle integration, commander UI and unlocking additional commanders remain pending. Tests were added in source but have not been executed; no build or runtime verification is claimed.

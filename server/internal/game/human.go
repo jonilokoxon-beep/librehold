@@ -13,6 +13,8 @@ func NewHumanState() *HumanState {
 		Trader:         TraderState{Offer: TraderOffer{Give: Wood, Get: Clay}},
 		Groups:         []VillageGroup{},
 		BuildTemplates: CloneBuildTemplates(),
+		Commanders:     StartingCommanders(),
+		ActiveCommanderID: StartingCommanderID,
 	}
 }
 

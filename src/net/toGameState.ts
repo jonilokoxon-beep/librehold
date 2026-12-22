@@ -81,8 +81,19 @@ export function toGameState(
   return {
     commanders: s.human.commanders ?? [],
     activeCommanderId: s.human.activeCommanderId ?? "",
-    alliance: s.human.alliance ?? null,
-    allianceInvites: s.human.allianceInvites ?? [],
+    alliance: s.human.alliance
+      ? {
+          ...s.human.alliance,
+          members: s.human.alliance.members.map((m) => ({
+            ...m,
+            playerId: toClientId(m.playerId, me),
+          })),
+        }
+      : null,
+    allianceInvites: (s.human.allianceInvites ?? []).map((invite) => ({
+      ...invite,
+      invitedBy: toClientId(invite.invitedBy, me),
+    })),
     worldSeed: ONLINE_TERRAIN_SEED,
     now: s.now,
     lastRealTime: s.serverTime,

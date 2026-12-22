@@ -43,7 +43,8 @@ var quadrants = map[string]game.Quadrant{"": game.QuadrantRandom, "random": game
 func (a *api) join(w http.ResponseWriter, r *http.Request, acct *app.Account) {
 	a.inWorld(w, r, func(wid int64) (any, error) {
 		var in struct {
-			Quadrant string `json:"quadrant"`
+			Quadrant     string `json:"quadrant"`
+			Civilization string `json:"civilization"`
 		}
 		if err := decode(r, &in); err != nil {
 			return nil, err
@@ -52,7 +53,11 @@ func (a *api) join(w http.ResponseWriter, r *http.Request, acct *app.Account) {
 		if !ok {
 			return nil, &app.ErrValidation{Field: "quadrant", Code: "unknown"}
 		}
-		id, err := a.svc.JoinWorld(r.Context(), acct, wid, q)
+		civilization := game.CivilizationID(in.Civilization)
+		if civilization == "" {
+			civilization = game.DefaultCivilization
+		}
+		id, err := a.svc.JoinWorldWithCivilization(r.Context(), acct, wid, q, civilization)
 		if err != nil {
 			return nil, err
 		}

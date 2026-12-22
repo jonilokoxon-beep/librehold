@@ -79,6 +79,8 @@ export function toGameState(
       a.localeCompare(b),
   );
   return {
+    commanders: s.human.commanders ?? [],
+    activeCommanderId: s.human.activeCommanderId ?? "",
     worldSeed: ONLINE_TERRAIN_SEED,
     now: s.now,
     lastRealTime: s.serverTime,

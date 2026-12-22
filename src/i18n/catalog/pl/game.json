@@ -1362,6 +1362,7 @@
       "officer": "Oficer",
       "member": "Członek"
     },
-    "transfer": "Przekaż przywództwo"
+    "transfer": "Przekaż przywództwo",
+    "transferBeforeLeave": "Przekaż przywództwo przed odejściem lub usuń pozostałych członków."
   }
 }

@@ -1,6 +1,8 @@
 import type { HostedCard } from "../account/api";
 import type { Locale } from "../i18n/i18n";
 import type {
+  AllianceInvite,
+  AllianceState,
   BuildTemplate,
   BuildingId,
   Command,
@@ -42,6 +44,8 @@ export interface CommanderProgress {
 export interface HumanState {
   commanders?: CommanderProgress[];
   activeCommanderId?: string;
+  alliance?: AllianceState | null;
+  allianceInvites?: AllianceInvite[];
   stats: PlayerStats;
   quests: QuestState;
   farmAssistant: FarmAssistantState;

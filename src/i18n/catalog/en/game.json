@@ -432,6 +432,10 @@
     "commanders": {
       "label": "Commanders",
       "short": "Commanders"
+    },
+    "alliance": {
+      "label": "Alliance",
+      "short": "Alliance"
     }
   },
   "resourceBar": {
@@ -1297,5 +1301,36 @@
     "skill3": "Shielded Column — doctrine effect not implemented yet.",
     "skill4": "Lasting Resolve — doctrine effect not implemented yet.",
     "locked": "Not recruited"
+  },
+  "alliance": {
+    "title": "Alliance Hall",
+    "subtitle": "Build a coalition, appoint officers and coordinate your kingdom.",
+    "createTitle": "Found an alliance",
+    "createHelp": "Choose an original name and a unique 2–5 character tag.",
+    "name": "Alliance name",
+    "tag": "Alliance tag",
+    "create": "Found alliance",
+    "invitations": "Invitations",
+    "noInvitations": "No pending invitations.",
+    "invitedBy": "Invited by",
+    "accept": "Accept",
+    "guildIdentity": "Kingdom coalition",
+    "members": "members",
+    "roster": "Alliance roster",
+    "leave": "Leave alliance",
+    "inviteTitle": "Recruit allies",
+    "inviteHelp": "Invite active human players in this world.",
+    "choosePlayer": "Choose a player",
+    "sendInvite": "Send invitation",
+    "noInvitePermission": "Only the leader and officers can invite players.",
+    "promote": "Appoint officer",
+    "demote": "Remove officer rank",
+    "remove": "Remove",
+    "actionComplete": "Alliance order completed.",
+    "role": {
+      "leader": "Alliance leader",
+      "officer": "Officer",
+      "member": "Member"
+    }
   }
 }

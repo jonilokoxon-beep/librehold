@@ -4,7 +4,7 @@
 
 **Branch:** `empire-dominion-dev`  
 **Repository:** `jonilokoxon-beep/librehold`  
-**Status:** In progress — source inspection and initial branding changes only.
+**Status:** In progress — initial branding, visual foundation and first kingdom-scene presentation pass.
 
 ### Confirmed from repository source
 
@@ -19,8 +19,8 @@ These are source/documentation findings, not proof that the current fork has bee
 
 ### Changes made
 
-- Added the first original CSS-only visual foundation in `src/ui/empireTheme.css`: dark forest/stone surfaces, bronze-gold accents, updated panels, controls, tables and mobile navigation. It does not redraw or modify inherited artwork.
-- Activated the new theme on the game shell and loaded it after the legacy skin stylesheet; the legacy pixel skin is no longer applied by the game document class.
+- Added the first original CSS-only visual foundation in `src/ui/empireTheme.css`: dark forest/stone surfaces, bronze-gold accents, updated panels, controls, tables and mobile navigation. Added a framed, atmospheric kingdom-diorama presentation around the existing settlement scene without changing its gameplay interactions or artwork.
+- Activated the new theme on the game shell while preserving the `pixel` class required by 39 legacy skin selectors; Empire overrides are layered on top instead of disabling the existing UI skin.
 - Changed the game document title to **Empire Dominion**.
 - Changed the in-game application name in English and Polish catalogs to **Empire Dominion**.
 - Updated the repository README heading and introduction to identify this as the Empire Dominion development fork, with direct links to its plan and progress log instead of the original public game site.
@@ -49,5 +49,5 @@ The code is AGPL-3.0-only with additional terms in `LICENSING.md`. Preserve the 
 
 1. Complete the local baseline and record real test/build results.
 2. Map the current client screens and data flow to the intended kingdom-game experience.
-3. Design an original visual system and asset replacement plan before replacing the inherited skin.
+3. Continue the original visual system and asset replacement plan before replacing inherited artwork.
 4. Implement the first small, server-backed gameplay improvement only after its existing rules and tests are understood.

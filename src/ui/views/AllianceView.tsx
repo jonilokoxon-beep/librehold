@@ -12,6 +12,7 @@ export function AllianceView() {
   const leave = useGameStore((s) => s.leaveAlliance);
   const kick = useGameStore((s) => s.kickAllianceMember);
   const setOfficer = useGameStore((s) => s.setAllianceOfficer);
+  const transfer = useGameStore((s) => s.transferAllianceLeadership);
   const [name, setName] = useState("");
   const [tag, setTag] = useState("");
   const [targetId, setTargetId] = useState("");
@@ -101,6 +102,7 @@ export function AllianceView() {
                     </div>
                     {canManage && member.playerId !== HUMAN_ID && member.role !== "leader" && (
                       <div className="flex flex-wrap gap-1 justify-end">
+                        {isLeader && <button className="btn !text-[10px] !px-2" disabled={busy} onClick={() => void act(() => transfer(member.playerId))}>{t("alliance.transfer")}</button>}
                         {isLeader && <button className="btn !text-[10px] !px-2" disabled={busy} onClick={() => void act(() => setOfficer(member.playerId, member.role !== "officer"))}>{member.role === "officer" ? t("alliance.demote") : t("alliance.promote")}</button>}
                         <button className="btn btn-danger !text-[10px] !px-2" disabled={busy} onClick={() => void act(() => kick(member.playerId))}>{t("alliance.remove")}</button>
                       </div>

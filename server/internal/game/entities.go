@@ -227,6 +227,7 @@ type PointsHistory struct {
 
 type Player struct {
 	ID              PlayerID      `json:"id"`
+	Civilization    CivilizationID `json:"civilization"`
 	Name            string        `json:"name"`
 	IsHuman         bool          `json:"isHuman"`
 	Color           string        `json:"color"`

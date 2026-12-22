@@ -460,6 +460,10 @@
     "commanders": {
       "label": "Dowódcy",
       "short": "Dowódcy"
+    },
+    "alliance": {
+      "label": "Sojusz",
+      "short": "Sojusz"
     }
   },
   "resourceBar": {
@@ -1327,5 +1331,36 @@
     "skill3": "Osłonięta Kolumna — efekt doktryny nie jest jeszcze zaimplementowany.",
     "skill4": "Trwałe Postanowienie — efekt doktryny nie jest jeszcze zaimplementowany.",
     "locked": "Nieodblokowany"
+  },
+  "alliance": {
+    "title": "Sala Sojuszu",
+    "subtitle": "Buduj koalicję, wyznaczaj oficerów i koordynuj swoje królestwo.",
+    "createTitle": "Załóż sojusz",
+    "createHelp": "Wybierz oryginalną nazwę i unikalny tag o długości 2–5 znaków.",
+    "name": "Nazwa sojuszu",
+    "tag": "Tag sojuszu",
+    "create": "Załóż sojusz",
+    "invitations": "Zaproszenia",
+    "noInvitations": "Brak oczekujących zaproszeń.",
+    "invitedBy": "Zaprosił",
+    "accept": "Akceptuj",
+    "guildIdentity": "Koalicja królestwa",
+    "members": "członków",
+    "roster": "Lista sojuszu",
+    "leave": "Opuść sojusz",
+    "inviteTitle": "Rekrutuj sojuszników",
+    "inviteHelp": "Zaproś aktywnych graczy w tym świecie.",
+    "choosePlayer": "Wybierz gracza",
+    "sendInvite": "Wyślij zaproszenie",
+    "noInvitePermission": "Tylko przywódca i oficerowie mogą zapraszać graczy.",
+    "promote": "Mianuj oficerem",
+    "demote": "Odbierz rangę oficera",
+    "remove": "Usuń",
+    "actionComplete": "Polecenie sojuszu wykonane.",
+    "role": {
+      "leader": "Przywódca sojuszu",
+      "officer": "Oficer",
+      "member": "Członek"
+    }
   }
 }

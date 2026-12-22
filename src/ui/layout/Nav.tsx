@@ -188,9 +188,11 @@ export function Nav({
 
 export function NavIcon({ id }: { id: ViewId | "menu" }) {
   const iconName =
-    id === "commanders" ? "laurel" :
-    id === "alliance" ? "shield" :
-    `nav-${id}`;
+    id === "commanders"
+      ? "laurel"
+      : id === "alliance"
+        ? "shield"
+        : `nav-${id}`;
   return (
     <span className="navbtn-icon" aria-hidden>
       <PixelIcon name={iconName} size={22} />

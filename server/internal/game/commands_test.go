@@ -280,6 +280,20 @@ func TestCommanderProgressionAndSkillSpending(t *testing.T) {
 	}
 }
 
+
+func TestActiveCommanderCanBeChangedOnlyToOwnedCommander(t *testing.T) {
+	h := game.NewHumanState()
+	if err := game.SetActiveCommander(h, game.StartingCommanderID); err != nil {
+		t.Fatal(err)
+	}
+	if err := game.SetActiveCommander(h, "lyra"); err == nil {
+		t.Fatal("unowned commander must not become active")
+	}
+	if h.ActiveCommanderID != game.StartingCommanderID {
+		t.Fatalf("active commander changed after rejected selection: %q", h.ActiveCommanderID)
+	}
+}
+
 func TestCommanderCannotBeAssignedIfNotOwned(t *testing.T) {
 	w, v1, v2 := twoHumans(t)
 	_, err := game.SendCommand(w, "h1", v1.ID, v2.X, v2.Y, game.UnitCounts{game.USpear: 5}, "support", game.SendOpts{CommanderID: "lyra"})

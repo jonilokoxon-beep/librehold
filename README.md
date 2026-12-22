@@ -15,15 +15,15 @@
 > **Project origin:** Empire Dominion is a modified fork based on LibreHold by Szymon Kocur and contributors. It is independent and is not endorsed by the original authors. The inherited artwork is restricted to unchanged, non-commercial use under <code>LICENSE-ART.md</code>; it must be replaced with original or commercially licensed assets before monetization or commercial operation.
 
 <p align="center">
-  <a href="https://librehold.org">Website</a> ·
+  <a href="docs/EMPIRE_DOMINION_PLAN.md">Project plan</a> ·
+  <a href="docs/EMPIRE_DOMINION_PROGRESS.md">Progress</a> ·
   <a href="docs/development.md">Development</a> ·
   <a href="deploy/README.md">Self-hosting</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/github/v/tag/librehold-game/librehold?filter=v*&sort=semver&label=alpha&color=orange" alt="Latest version (alpha)"></a>
-  <a href="https://github.com/librehold-game/librehold/actions/workflows/ci.yml"><img src="https://github.com/librehold-game/librehold/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/status-development-orange" alt="Development status">
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-AGPL--3.0-blue" alt="Code licence: AGPL-3.0"></a>
   <img src="https://img.shields.io/badge/server-Go-00ADD8" alt="Server: Go">
   <img src="https://img.shields.io/badge/client-React-61DAFB" alt="Client: React">

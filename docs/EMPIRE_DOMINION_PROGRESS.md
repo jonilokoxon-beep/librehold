@@ -131,3 +131,18 @@ Implemented on `empire-dominion-dev`:
 - English and Polish game catalogues include the new navigation and commander text.
 
 Known limitations: only Aurelius is currently owned by new players; additional commander recruitment/unlock gameplay, portrait artwork, unique skills 3–4 and defensive/field-battle doctrine effects remain future work. Automated tests/build have not been executed in this environment.
+
+## Alliance gameplay slice — server authority and player interface
+
+Implemented the first persistent alliance system on `empire-dominion-dev`:
+- Added world-persisted alliance identity, unique name/tag validation, leader/officer/member roles, invitations, acceptance, leaving, member removal, and officer promotion/demotion.
+- The server validates every action, limits alliances to 30 members and pending invitations to 10 per player, protects the leader role, and prevents officers from removing other officers.
+- Membership snapshots are synchronized inside the same world transaction, and affected players are notified so their clients can refresh.
+- Added six server order endpoints and a lifecycle test covering creation, invitation, acceptance, role assignment, leaving and final disband.
+- Added client state mapping, typed alliance models, server-backed actions, a responsive Alliance Hall screen, and English/Polish labels.
+
+Implementation boundary:
+- This is the membership and invitation foundation. Territory ownership, alliance chat, diplomacy, shared resource donations, rallies, alliance technology, seasonal wars and territorial scoring are not implemented yet.
+- Alliance records are mirrored in member HumanState records and synchronized transactionally. This bounded first implementation keeps the existing world persistence model; it should be migrated to a normalized world-level alliance aggregate before very large alliance counts or cross-world alliance networks.
+- No build, Go tests, TypeScript typecheck, browser test or CI result has been confirmed in this remote-edit session. The new lifecycle test is committed but not executed.
+

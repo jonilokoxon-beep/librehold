@@ -111,6 +111,8 @@ export interface GameStore {
     questId: string,
     villageId?: string,
   ) => Promise<string | null>;
+  setActiveCommander: (id: string) => Promise<string | null>;
+  upgradeCommanderSkill: (id: string, skillIndex: number) => Promise<string | null>;
   build: (villageId: string, building: BuildingId) => Promise<string | null>;
   demolish: (villageId: string, building: BuildingId) => Promise<string | null>;
   cancelBuildJob: (villageId: string, jobId: string) => Promise<string | null>;
@@ -781,6 +783,9 @@ export const useGameStore = create<GameStore>()(
           { questId, villageId: villageId ?? active() },
           t("notice.rewardClaimed"),
         ),
+      setActiveCommander: (id) => run("set-active-commander", { id }),
+      upgradeCommanderSkill: (id, skillIndex) =>
+        run("upgrade-commander-skill", { id, skillIndex }),
       build: (villageId, building) => run("build", { villageId, building }),
       demolish: (villageId, building) =>
         run("demolish", { villageId, building }),

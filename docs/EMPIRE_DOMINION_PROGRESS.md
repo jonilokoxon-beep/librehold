@@ -4,7 +4,7 @@
 
 **Branch:** `empire-dominion-dev`  
 **Repository:** `jonilokoxon-beep/librehold`  
-**Status:** In progress — initial branding, visual foundation and first kingdom-scene presentation pass.
+**Status:** In progress — initial branding, kingdom UI pass, and source-based gameplay gap audit.
 
 ### Confirmed from repository source
 
@@ -45,9 +45,16 @@ The repository CI workflow runs for pull requests, but not for ordinary pushes t
 
 The code is AGPL-3.0-only with additional terms in `LICENSING.md`. Preserve the required author notice and clearly identify the project as a modified version based on LibreHold. The inherited artwork described by `LICENSE-ART.md` may only be used unchanged and non-commercially under the stated conditions. Before advertising, paid access, paid items or commercial server operation, replace all restricted artwork with original or properly licensed assets and review every third-party asset/dependency licence.
 
+### Automated validation checkpoint
+
+- Opened draft PR #1 against this fork's `main` solely as a CI validation checkpoint: https://github.com/jonilokoxon-beep/librehold/pull/1.
+- The PR is explicitly marked **do not merge**; `main` has not been modified.
+- At the time of this update, GitHub had not exposed any workflow run or check result for the PR. The workflow definition is present in the repository, but automated validation is still unconfirmed.
+
 ### Next work
 
-1. Complete the local baseline and record real test/build results.
+1. Get a real client/server build and test result from CI or a local checkout.
 2. Map the current client screens and data flow to the intended kingdom-game experience.
-3. Continue the original visual system and asset replacement plan before replacing inherited artwork.
-4. Implement the first small, server-backed gameplay improvement only after its existing rules and tests are understood.
+3. Implement persistent civilization identity as the first new server-backed progression feature, with backward-compatible defaults and tests.
+4. Follow with commander progression and then alliances; do not add decorative controls before their server-backed behavior exists.
+5. Continue original art replacement before any commercial release.

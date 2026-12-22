@@ -231,3 +231,38 @@ func TestAllianceLifecycleIsServerAuthoritative(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+
+func TestWorldLeaveTransfersAllianceLeader(t *testing.T) {
+	d := newDuel(t)
+	ctx := context.Background()
+	if _, err := d.svc.Order(ctx, ala, d.world, "create-alliance", json.RawMessage(`{"name":"Northwatch","tag":"NORTH"}`)); err != nil {
+		t.Fatal(err)
+	}
+	var allianceID string
+	if err := d.worlds.Read(ctx, d.world, func(w app.WorldTx) error {
+		allianceID = game.AllianceOf(w.Human("h1")).ID
+		return nil
+	}); err != nil { t.Fatal(err) }
+	if _, err := d.svc.Order(ctx, ala, d.world, "invite-alliance-member", json.RawMessage(`{"targetId":"h2"}`)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := d.svc.Order(ctx, bartek, d.world, "accept-alliance-invite", json.RawMessage(fmt.Sprintf(`{"allianceId":%q}`, allianceID))); err != nil {
+		t.Fatal(err)
+	}
+	if err := d.svc.LeaveWorld(ctx, ala, d.world); err != nil {
+		t.Fatal(err)
+	}
+	if err := d.worlds.Read(ctx, d.world, func(w app.WorldTx) error {
+		if game.AllianceOf(w.Human("h1")) != nil {
+			t.Fatal("departing leader remained in alliance")
+		}
+		a := game.AllianceOf(w.Human("h2"))
+		if a == nil || len(a.Members) != 1 || a.Members[0].PlayerID != "h2" || a.Members[0].Role != "leader" {
+			t.Fatalf("leadership was not transferred on world departure: %+v", a)
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+}

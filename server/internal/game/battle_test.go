@@ -841,3 +841,22 @@ func TestIntelIsPerAttacker(t *testing.T) {
 		t.Fatal("intel not per attacker")
 	}
 }
+
+
+func TestResolvedBattleAwardsCommanderXP(t *testing.T) {
+	w, v, target := setupConquest(t, 29)
+	before := game.FindCommander(w.Human("h1"), game.StartingCommanderID)
+	if before == nil {
+		t.Fatal("starter commander missing")
+	}
+	beforeXP, beforeLevel := before.XP, before.Level
+	c := mustSend(t, w, v, target.X, target.Y, game.UnitCounts{game.UAxe: 500}, "attack")
+	if c.CommanderID != game.StartingCommanderID {
+		t.Fatalf("commander assignment %q", c.CommanderID)
+	}
+	advance(t, w, c.ArrivesAt)
+	after := game.FindCommander(w.Human("h1"), game.StartingCommanderID)
+	if after == nil || after.Level < beforeLevel || after.XP <= beforeXP && after.Level == beforeLevel {
+		t.Fatalf("battle did not award commander XP: before=%d/%d after=%+v", beforeLevel, beforeXP, after)
+	}
+}

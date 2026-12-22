@@ -52,6 +52,8 @@ export function SiteFooter() {
         {linked(t("site.footer.operator"), "operator", OPERATOR)}
         {" · "}
         <a href={SOURCE_URL}>{t("site.footer.source")}</a>
+        {" · "}
+        <span>{t("site.footer.origin")}</span>
       </p>
     </footer>
   );

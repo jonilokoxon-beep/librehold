@@ -100,6 +100,7 @@ Implemented on `empire-dominion-dev`:
 - Added an original server-owned commander catalogue: Aurelius Vane, Lyra Fen and Darius Korr, each with original role, rarity, description and four named skills.
 - New human players receive Aurelius Vane at level 1. The roster, active commander, XP, skill points and skill levels are stored in persistent `HumanState`.
 - Added server-side operations to change the active commander, award authoritative XP, level up, earn skill points and upgrade skills with validation and caps.
+- Completed non-scout battles now award commander XP from server-calculated defender losses and battle outcome; per-battle XP is capped.
 - Attack and support marches now carry the active commander ID. A requested commander is rejected unless the player owns it and it exists in the server catalogue.
 - Added tests for starter roster, automatic march assignment, XP/level progression, skill-point spending and rejection of unowned commanders.
 

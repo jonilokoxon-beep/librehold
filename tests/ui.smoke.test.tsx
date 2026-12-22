@@ -561,7 +561,9 @@ describe("from the server: views from the player state", () => {
     expect(screen.getByText(/bez żadnej gwarancji/)).toBeTruthy();
     expect(
       screen.getByRole("link", { name: /Kod źródłowy/ }).getAttribute("href"),
-    ).toBe("https://github.com/librehold-game/librehold");
+    ).toBe(
+      "https://github.com/jonilokoxon-beep/librehold/tree/empire-dominion-dev",
+    );
   });
 
   it("logging out calls logout and goes back to the front page", async () => {

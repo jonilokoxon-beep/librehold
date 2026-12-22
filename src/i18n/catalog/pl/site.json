@@ -13,9 +13,8 @@
       "changelog": "Zmiany",
       "terms": "Regulamin",
       "copyright": "© 2026 {author} i współautorzy",
-      "operator": "Hostowane przez {operator}",
-      "source": "Kod źródłowy (AGPL-3.0)",
-      "origin": "Zmodyfikowana wersja oparta na LibreHold autorstwa Szymona Kocura; oryginalni autorzy jej nie popierają."
+      "origin": "Zmodyfikowana wersja oparta na LibreHold, którego autorem jest {author}",
+      "source": "Kod źródłowy (AGPL-3.0)"
     },
     "live": {
       "label": "Teraz w grze",

@@ -889,7 +889,7 @@
     "testAlarm": "Test: alarm",
     "shortcuts": "Skróty: <b>1</b>–<b>9</b> widoki, <b>,</b> / <b>.</b> poprzednia / następna wioska.",
     "credits": "Grafika: własny pixel art; kroje MedievalSharp i Cinzel (SIL OFL 1.1). Pełna lista w pliku ASSETS.md.",
-    "legal": "© 2026 {author} i współautorzy. LibreHold to wolne oprogramowanie na licencji GNU AGPL 3.0, udostępniane bez żadnej gwarancji.",
+    "legal": "© 2026 {author} i współautorzy. Empire Dominion to zmodyfikowana wersja oparta na LibreHold, wolne oprogramowanie na licencji GNU AGPL 3.0, udostępniane bez żadnej gwarancji.",
     "source": "Kod źródłowy (AGPL-3.0)",
     "licence": "Licencja",
     "chartEmpty": "Za mało danych — wykres pojawi się po kilku ukończonych budowach.",

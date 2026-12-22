@@ -13,9 +13,8 @@
       "changelog": "Changelog",
       "terms": "Terms",
       "copyright": "© 2026 {author} and contributors",
-      "operator": "Hosted by {operator}",
-      "source": "Source code (AGPL-3.0)",
-      "origin": "Modified version based on LibreHold by Szymon Kocur; not endorsed by the original authors."
+      "origin": "Modified version based on LibreHold by {author}",
+      "source": "Source code (AGPL-3.0)"
     },
     "live": {
       "label": "Live now",

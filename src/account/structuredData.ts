@@ -1,10 +1,9 @@
 import { translate, type Locale } from "../i18n/i18n";
 import { DEFAULT_IMAGE, SITE_URL } from "./headTags";
-import { AUTHOR, OPERATOR } from "./maker";
+import { AUTHOR } from "./maker";
 import { pathFor } from "./routes";
 
 const CONTEXT = "https://schema.org";
-const PUBLISHER = { "@type": "Organization", ...OPERATOR };
 
 export function homeStructuredData(locale: Locale): Record<string, unknown>[] {
   const name = translate(locale, "app.name");
@@ -16,7 +15,6 @@ export function homeStructuredData(locale: Locale): Record<string, unknown>[] {
       name,
       url,
       inLanguage: locale,
-      publisher: PUBLISHER,
     },
     {
       "@context": CONTEXT,
@@ -33,7 +31,6 @@ export function homeStructuredData(locale: Locale): Record<string, unknown>[] {
       playMode: "MultiPlayer",
       offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
       author: { "@type": "Person", ...AUTHOR },
-      publisher: PUBLISHER,
     },
   ];
 }

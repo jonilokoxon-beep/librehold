@@ -1,14 +1,14 @@
 {
   "encyclopedia": {
     "units": {
-      "title": "Units — LibreHold",
-      "description": "Every unit of LibreHold with its costs, attack, defence, speed and carry, straight from the game data.",
+      "title": "Units — Empire Dominion",
+      "description": "Every unit of Empire Dominion with its costs, attack, defence, speed and carry, straight from the game data.",
       "intro": "Twelve units, from the spearman to the hetman. Each card leads to the full numbers: what a unit costs, how hard it hits, whom it holds off and how fast it marches.",
       "heading": "Units"
     },
     "buildings": {
-      "title": "Buildings — LibreHold",
-      "description": "Every building of LibreHold with costs, build times, population and points for each level, from the game data.",
+      "title": "Buildings — Empire Dominion",
+      "description": "Every building of Empire Dominion with costs, build times, population and points for each level, from the game data.",
       "intro": "Fifteen buildings make a village. Each page has the full level table: what a level costs, how long it takes, how many people it employs and how many points it is worth.",
       "heading": "Buildings"
     },
@@ -74,9 +74,9 @@
       "researchBonus": "Bonus to attack and defence"
     },
     "unitTitle": "{name}: costs and stats — {app}",
-    "unitMeta": "{name} in LibreHold costs {wood} wood, {clay} clay and {iron} iron; attack {attack}, defence {defense}, {speed} minutes per field.",
+    "unitMeta": "{name} in Empire Dominion costs {wood} wood, {clay} clay and {iron} iron; attack {attack}, defence {defense}, {speed} minutes per field.",
     "buildingTitle": "{name}: levels, costs and times — {app}",
-    "buildingMeta": "{name} in LibreHold goes up to level {maxLevel}; level 1 costs {wood} wood, {clay} clay and {iron} iron. Every level in one table.",
+    "buildingMeta": "{name} in Empire Dominion goes up to level {maxLevel}; level 1 costs {wood} wood, {clay} clay and {iron} iron. Every level in one table.",
     "unit": {
       "spear": {
         "text": "The cheapest defender and the backbone of any garrison. Its strength is holding off cavalry, so a village full of spearmen makes raiders on horseback think twice. On the attack it is weak; keep it at home."

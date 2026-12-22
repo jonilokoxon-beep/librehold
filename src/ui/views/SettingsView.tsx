@@ -15,7 +15,7 @@ import { t, useLocale, useT } from "../../i18n/i18n";
 import { pathFor } from "../../account/routes";
 import { LanguageSwitch } from "../../i18n/LanguageSwitch";
 import { RichText } from "../components/RichText";
-import { AUTHOR, SOURCE_URL } from "../../account/maker";
+import { AUTHOR, LICENCE_URL, SOURCE_URL } from "../../account/maker";
 
 function Section({
   title,
@@ -127,7 +127,7 @@ function InterfaceSettings() {
         {t("settings.legal", { author: AUTHOR.name })}{" "}
         <a href={SOURCE_URL}>{t("settings.source")}</a>
         {" · "}
-        <a href={`${SOURCE_URL}/blob/main/LICENSE`}>{t("settings.licence")}</a>
+        <a href={LICENCE_URL}>{t("settings.licence")}</a>
       </p>
     </Section>
   );

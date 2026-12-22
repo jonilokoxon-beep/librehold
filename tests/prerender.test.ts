@@ -40,7 +40,7 @@ describe("prerender", () => {
 
   it("headText has the site name and the head copy in both languages", () => {
     const text = headText();
-    expect(text.en["app.name"]).toBe("LibreHold");
+    expect(text.en["app.name"]).toBe("Empire Dominion");
     expect(text.pl["head.count.players"]).toEqual({
       one: "# gracz",
       few: "# gracze",

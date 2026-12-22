@@ -1,13 +1,13 @@
 {
   "encyclopedia": {
     "units": {
-      "title": "Jednostki — LibreHold",
+      "title": "Jednostki — Empire Dominion",
       "description": "Wszystkie jednostki Osad: koszty, atak, obrona, szybkość i udźwig, prosto z danych gry.",
       "intro": "Dwanaście jednostek, od pikiniera po hetmana. Każda karta prowadzi do pełnych liczb: ile jednostka kosztuje, jak mocno bije, przed kim się broni i jak szybko maszeruje.",
       "heading": "Jednostki"
     },
     "buildings": {
-      "title": "Budynki — LibreHold",
+      "title": "Budynki — Empire Dominion",
       "description": "Wszystkie budynki Osad: koszty, czasy budowy, ludność i punkty każdego poziomu, z danych gry.",
       "intro": "Wioskę tworzy piętnaście budynków. Każda strona ma pełną tabelę poziomów: ile kosztuje poziom, ile trwa budowa, ilu ludzi zatrudnia i ile jest wart punktów.",
       "heading": "Budynki"
@@ -74,9 +74,9 @@
       "researchBonus": "Bonus do ataku i obrony"
     },
     "unitTitle": "{name}: koszty i statystyki — {app}",
-    "unitMeta": "{name} w LibreHold kosztuje {wood} drewna, {clay} gliny i {iron} żelaza; atak {attack}, obrona {defense}, {speed} minut na pole.",
+    "unitMeta": "{name} w Empire Dominion kosztuje {wood} drewna, {clay} gliny i {iron} żelaza; atak {attack}, obrona {defense}, {speed} minut na pole.",
     "buildingTitle": "{name}: poziomy, koszty i czasy — {app}",
-    "buildingMeta": "{name} w LibreHold: do poziomu {maxLevel}; poziom 1 kosztuje {wood} drewna, {clay} gliny i {iron} żelaza. Wszystkie poziomy w tabeli.",
+    "buildingMeta": "{name} w Empire Dominion: do poziomu {maxLevel}; poziom 1 kosztuje {wood} drewna, {clay} gliny i {iron} żelaza. Wszystkie poziomy w tabeli.",
     "unit": {
       "spear": {
         "text": "Najtańszy obrońca i kręgosłup każdej załogi. Jego siłą jest obrona przed kawalerią, więc wioska pełna pikinierów zniechęca konnych łupieżców. W ataku jest słaby; zostaw go w domu."

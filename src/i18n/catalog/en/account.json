@@ -159,7 +159,7 @@
   },
   "privacy": {
     "title": "Privacy",
-    "intro": "LibreHold is a hobby game made for friends. This page says what it keeps about you, and why.",
+    "intro": "Empire Dominion is a hobby game made for friends. This page says what it keeps about you, and why.",
     "account": "Your account keeps a nickname, a password hash, your language and when you last played. A guest has no password; a guest not seen for 30 days is deleted.",
     "actions": "Game actions (orders, joining and leaving worlds) are recorded to improve the game and its AI. A server that turns this on also saves, with each order, what you had at that moment: your villages' resources, buildings, research, queues and troops, the armies on the move to and from them, and, when you send an army, its target and the nearby farms as your reports know them. These records are used to teach the game's bots to play like people, stay on that server and are not published. They use a random player ID, never your nickname or IP address.",
     "deletion": "When an account or guest is deleted, its records stay, but nothing links them back to you; old leaderboards show it as a former player.",
@@ -218,28 +218,28 @@
   },
   "head": {
     "home": {
-      "title": "LibreHold — pixel-art village wars in your browser",
+      "title": "Empire Dominion — pixel-art village wars in your browser",
       "description": "Free village wars in your browser. One-hour games against players and bots, or long worlds that last for weeks."
     },
     "privacy": {
-      "title": "Privacy — LibreHold",
-      "description": "What LibreHold stores about you, why, and how to have it removed."
+      "title": "Privacy — Empire Dominion",
+      "description": "What Empire Dominion stores about you, why, and how to have it removed."
     },
     "notFound": {
-      "title": "Page not found — LibreHold",
+      "title": "Page not found — Empire Dominion",
       "description": "This page does not exist. Go back to the front page and start a game."
     },
     "login": {
-      "title": "Log in — LibreHold"
+      "title": "Log in — Empire Dominion"
     },
     "register": {
-      "title": "Create an account — LibreHold"
+      "title": "Create an account — Empire Dominion"
     },
     "lobby": {
-      "title": "Lobby — LibreHold"
+      "title": "Lobby — Empire Dominion"
     },
     "admin": {
-      "title": "Admin panel — LibreHold"
+      "title": "Admin panel — Empire Dominion"
     }
   },
   "notFound": {

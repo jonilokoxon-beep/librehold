@@ -32,13 +32,13 @@ describe("content pages", () => {
     }
   });
 
-  it("the terms name tomcatflow.com and link the report form and are 400 to 800 words", () => {
+  it("the terms name the server host and link the report form and are 400 to 800 words", () => {
     for (const [l, cat] of [
       ["en", enTerms],
       ["pl", plTerms],
     ] as const) {
       const html = render(pathFor("terms", l)).html;
-      expect(html, l).toContain("tomcatflow.com");
+      expect(html, l).not.toContain("tomcatflow.com");
       expect(html, l).toContain(`href="${pathFor("report", l)}"`);
       expect(textOf(html), l).not.toMatch(/[{}]/);
       const words = Object.values(cat.terms.sections)

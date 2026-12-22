@@ -83,13 +83,13 @@ describe("head tags", () => {
     const [site, game] = homeStructuredData("pl");
     expect(site).toMatchObject({
       "@type": "WebSite",
-      name: "LibreHold",
+      name: "Empire Dominion",
       url: "__SITE_URL__/pl/",
       inLanguage: "pl",
     });
     expect(game).toMatchObject({
       "@type": "VideoGame",
-      name: "LibreHold",
+      name: "Empire Dominion",
       url: "__SITE_URL__/pl/",
       image: "__SITE_URL__/og/home.png",
       genre: "Strategy",
@@ -103,18 +103,6 @@ describe("head tags", () => {
         "@type": "Person",
         name: "Szymon Kocur",
         url: "https://szymonkocur.com",
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "TomcatFlow",
-        url: "https://tomcatflow.com",
-      },
-    });
-    expect(site).toMatchObject({
-      publisher: {
-        "@type": "Organization",
-        name: "TomcatFlow",
-        url: "https://tomcatflow.com",
       },
     });
     expect(typeof game!.description).toBe("string");

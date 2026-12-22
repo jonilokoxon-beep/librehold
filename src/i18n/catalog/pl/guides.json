@@ -5,14 +5,14 @@
     "related": "Czytaj dalej",
     "next": "Następny poradnik: {title}",
     "howToPlay": {
-      "title": "Jak grać: wioski, najazdy i podboje — LibreHold",
-      "description": "Czym jest LibreHold, czym szybka partia różni się od długiego świata i jak z jednej wioski robi się wiele. Zacznij tutaj, potem czytaj poradniki.",
+      "title": "Jak grać: wioski, najazdy i podboje — Empire Dominion",
+      "description": "Czym jest Empire Dominion, czym szybka partia różni się od długiego świata i jak z jednej wioski robi się wiele. Zacznij tutaj, potem czytaj poradniki.",
       "heading": "Jak grać",
-      "lead": "LibreHold to darmowa strategia o jednej wiosce, z której z czasem robi się wiele. Ta strona tłumaczy, czym różnią się dwa rodzaje światów i wokół jakiej pętli kręci się każda gra. Poradniki niżej wchodzą w szczegóły.",
+      "lead": "Empire Dominion to darmowa strategia o jednej wiosce, z której z czasem robi się wiele. Ta strona tłumaczy, czym różnią się dwa rodzaje światów i wokół jakiej pętli kręci się każda gra. Poradniki niżej wchodzą w szczegóły.",
       "sections": {
         "what": {
           "title": "Czym jest ta gra",
-          "body": "LibreHold to darmowa gra strategiczna w przeglądarce, na komputerze i na telefonie. Niczego nie trzeba instalować i nie da się kupić przewagi nad innymi.\n\nZaczynasz od wioski. Jej budynki wydobywają drewno, glinę i żelazo, szkolą wojsko i chronią to, co masz. Wojsko łupi okoliczne wioski barbarzyńców, broni cię przed innymi graczami, a kiedy stać cię już na hetmanów, zdobywa dla ciebie nowe wioski.\n\nMapa jest wspólna. Pozostałe wioski należą do prawdziwych graczy, do botów wyraźnie oznaczonych jako boty albo do barbarzyńców, czyli do nikogo. Wszystko dzieje się w czasie rzeczywistym: budowa trochę trwa, armia potrzebuje czasu na marsz, a gra toczy się dalej, kiedy cię nie ma."
+          "body": "Empire Dominion to darmowa gra strategiczna w przeglądarce, na komputerze i na telefonie. Niczego nie trzeba instalować i nie da się kupić przewagi nad innymi.\n\nZaczynasz od wioski. Jej budynki wydobywają drewno, glinę i żelazo, szkolą wojsko i chronią to, co masz. Wojsko łupi okoliczne wioski barbarzyńców, broni cię przed innymi graczami, a kiedy stać cię już na hetmanów, zdobywa dla ciebie nowe wioski.\n\nMapa jest wspólna. Pozostałe wioski należą do prawdziwych graczy, do botów wyraźnie oznaczonych jako boty albo do barbarzyńców, czyli do nikogo. Wszystko dzieje się w czasie rzeczywistym: budowa trochę trwa, armia potrzebuje czasu na marsz, a gra toczy się dalej, kiedy cię nie ma."
         },
         "worlds": {
           "title": "Szybka partia i długi świat",
@@ -103,7 +103,7 @@
       "defending": {
         "title": "Obrona wioski: nadchodzące ataki, wsparcie i unik",
         "description": "Jak czytać nadchodzące ataki, dlaczego nie ma bonusu nocnego, kto broni najlepiej i jak uniknąć uderzenia, którego nie da się utrzymać.",
-        "lead": "Prędzej czy później ktoś cię zaatakuje. Obrona w LibreHold polega na tym, żeby zobaczyć atak na czas, mieć w domu właściwe wojsko i w porę zdecydować: trzymać się czy zejść z drogi.",
+        "lead": "Prędzej czy później ktoś cię zaatakuje. Obrona w Empire Dominion polega na tym, żeby zobaczyć atak na czas, mieć w domu właściwe wojsko i w porę zdecydować: trzymać się czy zejść z drogi.",
         "sections": {
           "incoming": {
             "title": "Widzisz, co nadchodzi",
@@ -111,7 +111,7 @@
           },
           "noBonus": {
             "title": "Nie ma bonusu nocnego",
-            "body": "W LibreHold nie ma bonusu nocnego. Wioska broni się o trzeciej nad ranem dokładnie tak samo jak w południe i nic nie spowalnia ataku tylko dlatego, że śpisz.\n\nJedyną tarczą, jaką daje gra, jest ochrona początkującego. W długim świecie trwa domyślnie {longProtectionDays} dni, a administrator świata może ją ustawić w zakresie od zera do {protectionMaxDays} dni. W szybkiej partii trwa {instantProtectionMin} min. Dopóki działa, nikt cię nie zaatakuje, a ty możesz atakować tylko barbarzyńców.\n\nBoty dobrze to wiedzą. W długich światach chętnie celują atakami w twoją noc albo w godziny, kiedy zwykle cię nie ma, a odczytują je z tego, kiedy twoje punkty przestają rosnąć. Niektóre uczą się też, o której wraca twoje wojsko po uniku, i uderzają zaraz potem. Planuj obronę na godziny, kiedy jesteś offline, a nie na te, kiedy patrzysz."
+            "body": "W Empire Dominion nie ma bonusu nocnego. Wioska broni się o trzeciej nad ranem dokładnie tak samo jak w południe i nic nie spowalnia ataku tylko dlatego, że śpisz.\n\nJedyną tarczą, jaką daje gra, jest ochrona początkującego. W długim świecie trwa domyślnie {longProtectionDays} dni, a administrator świata może ją ustawić w zakresie od zera do {protectionMaxDays} dni. W szybkiej partii trwa {instantProtectionMin} min. Dopóki działa, nikt cię nie zaatakuje, a ty możesz atakować tylko barbarzyńców.\n\nBoty dobrze to wiedzą. W długich światach chętnie celują atakami w twoją noc albo w godziny, kiedy zwykle cię nie ma, a odczytują je z tego, kiedy twoje punkty przestają rosnąć. Niektóre uczą się też, o której wraca twoje wojsko po uniku, i uderzają zaraz potem. Planuj obronę na godziny, kiedy jesteś offline, a nie na te, kiedy patrzysz."
           },
           "defence": {
             "title": "Jak się utrzymać: wojsko, mur i wsparcie",

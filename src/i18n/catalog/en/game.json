@@ -857,7 +857,7 @@
     "testAlarm": "Test: alarm",
     "shortcuts": "Shortcuts: <b>1</b>–<b>9</b> views, <b>,</b> / <b>.</b> previous / next village.",
     "credits": "Art: our own pixel art; fonts MedievalSharp and Cinzel (SIL OFL 1.1). The full list is in ASSETS.md.",
-    "legal": "© 2026 {author} and contributors. LibreHold is free software under the GNU AGPL 3.0 and comes without any warranty.",
+    "legal": "© 2026 {author} and contributors. Empire Dominion is a modified version based on LibreHold, free software under the GNU AGPL 3.0, and comes without any warranty.",
     "source": "Source code (AGPL-3.0)",
     "licence": "Licence",
     "chartEmpty": "Not enough data — the chart appears after a few finished buildings.",

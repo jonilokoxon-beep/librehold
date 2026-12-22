@@ -5,14 +5,14 @@
     "related": "Read more",
     "next": "Next guide: {title}",
     "howToPlay": {
-      "title": "How to play: villages, raids and conquest — LibreHold",
-      "description": "What LibreHold is, how instant games differ from long worlds, and the loop that turns one village into many. Start here, then read the guides.",
+      "title": "How to play: villages, raids and conquest — Empire Dominion",
+      "description": "What Empire Dominion is, how instant games differ from long worlds, and the loop that turns one village into many. Start here, then read the guides.",
       "heading": "How to play",
-      "lead": "LibreHold is a free strategy game about one village that becomes many. This page explains the two kinds of worlds and the loop every game follows; the guides below go deeper.",
+      "lead": "Empire Dominion is a free strategy game about one village that becomes many. This page explains the two kinds of worlds and the loop every game follows; the guides below go deeper.",
       "sections": {
         "what": {
           "title": "What the game is",
-          "body": "LibreHold is a free strategy game that runs in the browser, on a computer or a phone. There is nothing to install and nothing to buy that makes you stronger.\n\nYou start with a village. Its buildings produce wood, clay and iron, train troops and protect what you have. Troops raid the barbarian villages around you, defend you against other players and, once you can afford hetmans, take new villages for you.\n\nThe map is shared. The other villages belong to real players, to bots that are clearly labelled as bots, or to barbarians, who belong to nobody. Everything happens in real time: a building takes a while to go up, an army needs time to march, and the game goes on while you are away."
+          "body": "Empire Dominion is a free strategy game that runs in the browser, on a computer or a phone. There is nothing to install and nothing to buy that makes you stronger.\n\nYou start with a village. Its buildings produce wood, clay and iron, train troops and protect what you have. Troops raid the barbarian villages around you, defend you against other players and, once you can afford hetmans, take new villages for you.\n\nThe map is shared. The other villages belong to real players, to bots that are clearly labelled as bots, or to barbarians, who belong to nobody. Everything happens in real time: a building takes a while to go up, an army needs time to march, and the game goes on while you are away."
         },
         "worlds": {
           "title": "Instant games and long worlds",
@@ -33,7 +33,7 @@
       "firstHour": {
         "title": "Your first hour: an instant game from start to finish",
         "description": "What you get when you press Play now, how to take your first barbarian village with a single hetman, and how an instant game ends.",
-        "lead": "An instant game is the quickest way to learn LibreHold. You get a built-up village, a ready army and a short, fast game to see how far they take you.",
+        "lead": "An instant game is the quickest way to learn Empire Dominion. You get a built-up village, a ready army and a short, fast game to see how far they take you.",
         "sections": {
           "start": {
             "title": "What you start with",
@@ -103,7 +103,7 @@
       "defending": {
         "title": "Defending your village: incoming attacks, support and dodging",
         "description": "How to read incoming attacks, why there is no night bonus, which troops defend best, and how to dodge a hit you cannot hold.",
-        "lead": "Sooner or later someone attacks you. Defence in LibreHold is about seeing it coming, having the right troops at home and deciding in time whether to hold or step aside.",
+        "lead": "Sooner or later someone attacks you. Defence in Empire Dominion is about seeing it coming, having the right troops at home and deciding in time whether to hold or step aside.",
         "sections": {
           "incoming": {
             "title": "Seeing an attack coming",
@@ -111,7 +111,7 @@
           },
           "noBonus": {
             "title": "There is no night bonus",
-            "body": "There is no night bonus in LibreHold. Your village defends exactly as well at three in the morning as at noon, and nothing slows an attack down because you are asleep.\n\nThe only shield the game gives you is beginner protection. On long worlds it lasts {longProtectionDays} days by default, and the admin of each world can set it anywhere from none to {protectionMaxDays} days. In an instant game it lasts {instantProtectionMin} minutes. While it lasts, nobody can attack you, and you can attack only barbarians.\n\nBots know all this. On long worlds they like to time attacks for your night or for the hours when you are usually away, which they read from when your points stop growing. Some learn when your troops come back from a dodge and land right after. Plan your defence for the hours you are offline, not the hours you are watching."
+            "body": "There is no night bonus in Empire Dominion. Your village defends exactly as well at three in the morning as at noon, and nothing slows an attack down because you are asleep.\n\nThe only shield the game gives you is beginner protection. On long worlds it lasts {longProtectionDays} days by default, and the admin of each world can set it anywhere from none to {protectionMaxDays} days. In an instant game it lasts {instantProtectionMin} minutes. While it lasts, nobody can attack you, and you can attack only barbarians.\n\nBots know all this. On long worlds they like to time attacks for your night or for the hours when you are usually away, which they read from when your points stop growing. Some learn when your troops come back from a dodge and land right after. Plan your defence for the hours you are offline, not the hours you are watching."
           },
           "defence": {
             "title": "Holding: the right troops, the wall and support",

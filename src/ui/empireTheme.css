@@ -239,3 +239,28 @@ html.empire .empire-village-stage .scene {
     0 0 0 1px rgba(235, 210, 151, 0.35),
     0 8px 22px rgba(0, 0, 0, 0.36);
 }
+
+
+html.empire .empire-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 7px;
+  color: #f3dfaa;
+  background: linear-gradient(110deg, rgba(215, 182, 106, 0.17), rgba(215, 182, 106, 0.035));
+  border: 1px solid rgba(215, 182, 106, 0.42);
+  border-radius: 5px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+html.empire .empire-brand-mark > span:first-child {
+  color: #e1c176;
+  font-size: 16px;
+  line-height: 1;
+}

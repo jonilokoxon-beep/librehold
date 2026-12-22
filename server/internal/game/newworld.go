@@ -74,7 +74,7 @@ func JoinHuman(w World, id PlayerID, name string, accountID int64, q Quadrant) (
 		colour += w.Config().BotCount
 	}
 	w.PutPlayer(&Player{
-		ID: id, Name: name, IsHuman: true, Color: PlayerColors[colour%len(PlayerColors)], VillageIDs: []string{},
+		ID: id, Civilization: DefaultCivilization, Name: name, IsHuman: true, Color: PlayerColors[colour%len(PlayerColors)], VillageIDs: []string{},
 		BuildQueueSlots: 2, JoinAt: w.Now(), Status: StatusActive, History: PointsHistory{Hourly: []int{}, Daily: []int{}},
 		AccountID: accountID,
 	})

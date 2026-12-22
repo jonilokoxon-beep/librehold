@@ -13,6 +13,7 @@ export type ViewId =
   | "quests"
   | "ranking"
   | "commanders"
+  | "alliance"
   | "settings";
 export type AnimationMode = "full" | "limited" | "off";
 

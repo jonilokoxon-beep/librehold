@@ -229,6 +229,32 @@ func KickAllianceMember(w World, actor, target PlayerID) error {
 	return nil
 }
 
+func TransferAllianceLeadership(w World, actor, target PlayerID) error {
+	ah := w.Human(actor)
+	if ah == nil || ah.Alliance == nil {
+		return Rule("allianceMissing", nil)
+	}
+	alliance := cloneAlliance(ah.Alliance)
+	if !allianceIsLeader(alliance, actor) {
+		return Rule("alliancePermissionDenied", nil)
+	}
+	current, next := allianceMember(alliance, actor), allianceMember(alliance, target)
+	if current == nil || next == nil || actor == target {
+		return Rule("invalidAllianceTarget", nil)
+	}
+	current.Role = "officer"
+	next.Role = "leader"
+	// Keep the leader first in the roster so the role invariant is easy to inspect.
+	leaderIndex := slices.IndexFunc(alliance.Members, func(member AllianceMember) bool {
+		return member.PlayerID == target
+	})
+	if leaderIndex > 0 {
+		alliance.Members[0], alliance.Members[leaderIndex] = alliance.Members[leaderIndex], alliance.Members[0]
+	}
+	syncAlliance(w, alliance)
+	return nil
+}
+
 func SetAllianceOfficer(w World, actor, target PlayerID, officer bool) error {
 	ah := w.Human(actor)
 	if ah == nil || ah.Alliance == nil {

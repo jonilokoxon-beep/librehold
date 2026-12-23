@@ -28,7 +28,7 @@ The current codebase is not an empty framework. It already contains a substantia
 |---|---|---|
 | Civilizations | choice on joining, one trait each, kept in the database | own architecture, special units, changing it |
 | Commanders | 3 commanders, recruitment, levels, 4 skills each, one leads attacks | fragments, stars, talents, secondary commander, portraits, defence |
-| Alliances | create, invite, accept, leave, kick, officers, transfer leadership | chat, territory, shared help, rallies, technology, wars, rankings |
+| Alliances | create, invite, accept, leave, kick, officers, transfer leadership, chat with delete and mute | message reports, admin moderation view, territory, shared help, rallies, technology, wars, rankings |
 | Capital and world map | the inherited village view and map | new capital view, fog, resource nodes, alliance territory |
 | Armies and combat | the inherited troops, marches, battles and reports | formations, two commanders, field battles led by commanders |
 | Inventory and equipment | 7 items forged and equipped on commanders, effects in battle | drops, materials, consumables, rarity and upgrades, item art |
@@ -94,5 +94,4 @@ We should keep its proven economy, city construction, marches, battle calculatio
 
 ## 6. Next block
 
-Alliance chat with server-side rate limits and moderation tools (remove a message, mute a member), then shared help
-and territory.
+Alliance help: members shorten each other's construction and recruitment a little, validated on the server.

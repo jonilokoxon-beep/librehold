@@ -213,3 +213,19 @@ first values, not balance-tested.
 Still open: item drops from battles, materials, consumables (speed-ups, resource packs), rarity and upgrading items,
 original item artwork.
 
+## Alliance chat — 2026-12-23
+
+- Members read and write; live push over the existing update channel; delete and timed mute; rate limit; new table
+  (`0017_alliance_chat.sql`), erased with its world. Privacy page says what is kept.
+- Also fixed: alliance refusals had no message and showed as an unknown error.
+
+| Check | Result |
+|---|---|
+| `npm run format:check`, `typecheck`, `build:web` | pass |
+| `npm test` | 828 of 828 pass |
+| `go test` for game, app, memory, httpapi, security, archtest, gen, cmd | pass |
+| Postgres adapter contract test, `make e2e` | **not run**: their dependencies cannot be downloaded here |
+| Running game on PostgreSQL 16 and Redis, two browsers and an outsider | live delivery, outsider refused, delete, mute, 360 px without overflow: pass |
+
+Still open: a way for players to report a message, a server admin view of chats, shared help, territory, rallies.
+

@@ -171,3 +171,24 @@ Still open: civilizations have no gameplay effect or own architecture; only one 
 four doctrines do nothing (and can still be upgraded once a point is earned); alliances have no chat, territory or
 rallies; there is no inventory, store, VIP, season pass, events or tutorial for the new systems; the in-game art is
 still the original project's non-commercial art.
+
+## Civilization traits and commander recruitment — 2026-12-22
+
+- `adcc68b`: each civilization has one small trait (recruiting −5% time, production +5%, or construction −5% time).
+- Lyra Fen and Darius Korr can be recruited for a building requirement and resources. All twelve skills now have an
+  effect (attack, losses, haul capacity or experience), stated on screen. This replaces the two skills that did nothing.
+- Commander refusal messages live in the game catalogue: the account front page has almost no room left in its
+  JavaScript budget.
+
+| Check | Result |
+|---|---|
+| `npm run format:check`, `typecheck`, `build:web` | pass |
+| `npm test` | 819 of 819 pass |
+| `go test` for game, app, memory, httpapi, security, archtest, gen, cmd | pass |
+| Postgres and Valkey adapter tests, `make e2e` | **not run**: they cannot run in this environment |
+| Recruitment in a running game | **not run**: covered by rule and component tests only |
+
+The costs, requirements and percentages are first values and have not been balance-tested.
+
+Still open: fragments, stars, talents, equipment, secondary commander, portraits, commanders in defence.
+

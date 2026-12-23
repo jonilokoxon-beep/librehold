@@ -2,7 +2,7 @@
 
 **Repository:** `jonilokoxon-beep/librehold`  
 **Branch:** `empire-dominion-dev`  
-**Audit type:** Static source inspection. No local launch or automated test run is claimed.
+**Last updated:** 2026-12-22. Sections 1 and 2 reflect the code and tests; see the progress file for each test run.
 
 ## 1. What the inherited game already provides
 
@@ -22,18 +22,21 @@ The current codebase is not an empty framework. It already contains a substantia
 | Bots | Economy, expansion, attacks, defence, farming and adaptation | Existing, preserve |
 | Quests / reports / ranking | Existing game state, screens and server use cases | Existing, can become progression and live-ops foundation |
 
-## 2. The major Rise-of-Kingdoms-style gaps
+## 2. State of the new systems
 
-The following systems were not found in the inspected player/game model, game screens, or database migration structure. They are product gaps to design and implement, not features to fake in the interface.
-
-1. **Commander roster:** no independent hero/commander entity, rarity, skill tree, level progression, equipment, awakening or commander collection.
-2. **Army commanders and formations:** marches currently carry unit counts and orders; they do not carry a selected commander with skills or a formation loadout.
-3. **Civilizations / factions:** no player-selected civilization with identity, starting bonuses, architecture set or balanced faction traits.
-4. **Alliance system:** no alliance entity, membership/ranks, invitations, alliance chat, shared territory or alliance war lifecycle was found.
-5. **Alliance territory:** the map has villages and ownership/conquest, but no alliance-owned structures, flags, territory influence or alliance resource nodes.
-6. **Live kingdom events:** quests, news and world events exist, but a seasonal alliance-event framework and kingdom-wide objectives are not present.
-7. **Battle presentation:** the existing rules resolve combat and generate reports; a distinct commander-led tactical battle presentation is not yet a demonstrated system.
-8. **Original commercial art:** the inherited pixel artwork is subject to separate restrictions in `LICENSE-ART.md`; it is not a safe final commercial art pack.
+| System | Works today | Missing |
+|---|---|---|
+| Civilizations | choice on joining, one trait each, kept in the database | own architecture, special units, changing it |
+| Commanders | 3 commanders, recruitment, levels, 4 skills each, one leads attacks | fragments, stars, talents, equipment, secondary commander, portraits, defence |
+| Alliances | create, invite, accept, leave, kick, officers, transfer leadership | chat, territory, shared help, rallies, technology, wars, rankings |
+| Capital and world map | the inherited village view and map | new capital view, fog, resource nodes, alliance territory |
+| Armies and combat | the inherited troops, marches, battles and reports | formations, two commanders, field battles led by commanders |
+| Inventory and equipment | nothing | all of it |
+| Store, premium currency, VIP, season pass, offers | nothing (design notes only) | all of it |
+| Real payments | nothing | needs an authorised provider, its credentials and replaced artwork |
+| Events and live operations | inherited quests and world news | event framework, rewards, admin tools for them |
+| Tutorial for the new systems | nothing | all of it |
+| Original commercial art | name and emblem | in-game art is still under `LICENSE-ART.md` (non-commercial, no paid items) |
 
 ## 3. Important product distinction
 
@@ -89,8 +92,7 @@ We should keep its proven economy, city construction, marches, battle calculatio
 - Do not claim the game is Rise-of-Kingdoms-equivalent until the missing systems above are implemented and verified.
 - Preserve AGPL-3.0 notices and comply with the separate artwork licence.
 
-## 6. First concrete feature after this audit
+## 6. Next block
 
-The first substantial new gameplay feature should be **Civilization Identity**, followed by the Commander MVP. Civilization identity is a smaller vertical slice that introduces a player's persistent strategic identity and a controlled, testable bonus before the more complex commander combat system.
-
-This is a source-based design recommendation, not a claim that the feature has been implemented.
+Inventory and equipment: server-owned items, obtained by playing, equipped on commanders, with their effects in the
+battle formulas. The store and season pass depend on it.

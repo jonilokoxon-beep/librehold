@@ -187,3 +187,19 @@ village is conquered. Bots and barbarians have none.
 | Ironclad Pact | construction and demolition take 5% less time |
 
 Joining without a choice (an invite link) gives the Aurelian Dominion.
+
+## Commanders
+
+Every player starts with Aurelius Vane. Lyra Fen and Darius Korr are recruited in the Commander Hall, paid from the
+selected village:
+
+| Commander | Needs | Wood / clay / iron |
+|---|---|---|
+| Lyra Fen | Stable level 3 | 2,000 / 1,500 / 1,500 |
+| Darius Korr | Barracks level 5 | 1,500 / 2,000 / 1,500 |
+
+The active commander leads the attacks sent while they are active and earns experience from the battle. Each level
+gives a skill point; each of the four skills has five levels and improves attack power, losses in won attacks, haul
+capacity or commander experience. The exact values are in `server/internal/game/commander_skills.go`. No skill changes
+travel time, and commanders do not yet help in defence.
+

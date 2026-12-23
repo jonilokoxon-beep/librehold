@@ -21,53 +21,53 @@ func orderBodies(d *duel) map[string]string {
 		return nil
 	})
 	return map[string]string{
-		"build":                 fmt.Sprintf(`{"villageId":%q,"building":"wood"}`, v),
-		"demolish":              fmt.Sprintf(`{"villageId":%q,"building":"hide"}`, v),
-		"cancel-build":          fmt.Sprintf(`{"villageId":%q,"jobId":"nie_ma"}`, v),
-		"recruit":               fmt.Sprintf(`{"villageId":%q,"unit":"spear","count":1}`, v),
-		"cancel-recruit":        fmt.Sprintf(`{"villageId":%q,"jobId":"nie_ma"}`, v),
-		"research":              fmt.Sprintf(`{"villageId":%q,"unit":"axe"}`, v),
-		"cancel-research":       fmt.Sprintf(`{"villageId":%q,"jobId":"nie_ma"}`, v),
-		"send":                  fmt.Sprintf(`{"originId":%q,"x":%d,"y":%d,"units":{"spear":1},"type":"attack"}`, v, x2, y2),
-		"cancel-command":        `{"commandId":"nie_ma"}`,
-		"withdraw-support":      fmt.Sprintf(`{"hostId":%q,"homeId":%q}`, d.v2, v),
-		"schedule-send":         fmt.Sprintf(`{"originId":%q,"x":%d,"y":%d,"units":{"spear":1},"type":"attack","mode":"sendAt","at":3600000}`, v, x2, y2),
-		"cancel-scheduled":      `{"id":"nie_ma"}`,
-		"dodge":                 `{"commandId":"nie_ma"}`,
-		"intercept":             fmt.Sprintf(`{"originId":%q,"commandId":"nie_ma","units":{"spear":1}}`, v),
-		"snipe":                 fmt.Sprintf(`{"commandIds":["nie_ma"],"fromVillageId":%q,"units":{"spear":1}}`, v),
-		"mint":                  fmt.Sprintf(`{"villageId":%q}`, v),
-		"trade":                 fmt.Sprintf(`{"originId":%q,"targetId":%q,"amount":{"wood":100,"clay":0,"iron":0}}`, v, d.v2),
-		"accept-trader":         fmt.Sprintf(`{"villageId":%q}`, v),
-		"set-build-plan":        fmt.Sprintf(`{"villageId":%q,"steps":["wood","clay"]}`, v),
-		"clear-build-plan":      fmt.Sprintf(`{"villageId":%q}`, v),
-		"apply-build-template":  fmt.Sprintf(`{"villageId":%q,"templateId":"nie_ma"}`, v),
-		"save-build-template":   `{"id":"","name":"Mine","steps":["wood"]}`,
-		"delete-build-template": `{"id":"nie_ma"}`,
-		"set-farm-template":     `{"key":"a","units":{"spear":2}}`,
-		"send-farm-template":    fmt.Sprintf(`{"originId":%q,"key":"a","x":%d,"y":%d}`, v, x2, y2),
-		"send-template-c":       fmt.Sprintf(`{"originId":%q,"x":%d,"y":%d}`, v, x2, y2),
-		"set-farm-filters":      `{"radius":12}`,
-		"hide-farm-on-map":      `{"hide":true}`,
-		"set-auto-farm":         fmt.Sprintf(`{"enabled":false,"villageIds":[%q]}`, v),
-		"save-group":            fmt.Sprintf(`{"id":"","name":"Front","villageIds":[%q]}`, v),
-		"delete-group":          `{"id":"nie_ma"}`,
-		"mass-build":            fmt.Sprintf(`{"villageIds":[%q],"building":"clay"}`, v),
-		"mass-recruit":          fmt.Sprintf(`{"villageIds":[%q],"unit":"spear","upTo":3}`, v),
-		"rename-village":        fmt.Sprintf(`{"villageId":%q,"name":"Café Hill"}`, v),
-		"mark-reports-read":     `{"ids":["nie_ma"],"read":true}`,
-		"mark-all-reports-read": `{"skipAutoFarm":true}`,
-		"delete-report":         `{"id":"nie_ma"}`,
-		"delete-read-reports":   ``,
-		"claim-quest":           fmt.Sprintf(`{"questId":"nie_ma","villageId":%q}`, v),
-		"set-active-commander":  `{"id":"aurelius"}`,
-		"upgrade-commander-skill": `{"id":"aurelius","skillIndex":0}`,
-		"create-alliance": `{"name":"Dawn Council","tag":"DAWN"}`,
-		"invite-alliance-member": `{"targetId":"h2"}`,
-		"accept-alliance-invite": `{"allianceId":"alliance_1"}`,
-		"leave-alliance": `{}`,
-		"kick-alliance-member": `{"targetId":"h2"}`,
-		"set-alliance-officer": `{"targetId":"h2","officer":true}`,
+		"build":                        fmt.Sprintf(`{"villageId":%q,"building":"wood"}`, v),
+		"demolish":                     fmt.Sprintf(`{"villageId":%q,"building":"hide"}`, v),
+		"cancel-build":                 fmt.Sprintf(`{"villageId":%q,"jobId":"nie_ma"}`, v),
+		"recruit":                      fmt.Sprintf(`{"villageId":%q,"unit":"spear","count":1}`, v),
+		"cancel-recruit":               fmt.Sprintf(`{"villageId":%q,"jobId":"nie_ma"}`, v),
+		"research":                     fmt.Sprintf(`{"villageId":%q,"unit":"axe"}`, v),
+		"cancel-research":              fmt.Sprintf(`{"villageId":%q,"jobId":"nie_ma"}`, v),
+		"send":                         fmt.Sprintf(`{"originId":%q,"x":%d,"y":%d,"units":{"spear":1},"type":"attack"}`, v, x2, y2),
+		"cancel-command":               `{"commandId":"nie_ma"}`,
+		"withdraw-support":             fmt.Sprintf(`{"hostId":%q,"homeId":%q}`, d.v2, v),
+		"schedule-send":                fmt.Sprintf(`{"originId":%q,"x":%d,"y":%d,"units":{"spear":1},"type":"attack","mode":"sendAt","at":3600000}`, v, x2, y2),
+		"cancel-scheduled":             `{"id":"nie_ma"}`,
+		"dodge":                        `{"commandId":"nie_ma"}`,
+		"intercept":                    fmt.Sprintf(`{"originId":%q,"commandId":"nie_ma","units":{"spear":1}}`, v),
+		"snipe":                        fmt.Sprintf(`{"commandIds":["nie_ma"],"fromVillageId":%q,"units":{"spear":1}}`, v),
+		"mint":                         fmt.Sprintf(`{"villageId":%q}`, v),
+		"trade":                        fmt.Sprintf(`{"originId":%q,"targetId":%q,"amount":{"wood":100,"clay":0,"iron":0}}`, v, d.v2),
+		"accept-trader":                fmt.Sprintf(`{"villageId":%q}`, v),
+		"set-build-plan":               fmt.Sprintf(`{"villageId":%q,"steps":["wood","clay"]}`, v),
+		"clear-build-plan":             fmt.Sprintf(`{"villageId":%q}`, v),
+		"apply-build-template":         fmt.Sprintf(`{"villageId":%q,"templateId":"nie_ma"}`, v),
+		"save-build-template":          `{"id":"","name":"Mine","steps":["wood"]}`,
+		"delete-build-template":        `{"id":"nie_ma"}`,
+		"set-farm-template":            `{"key":"a","units":{"spear":2}}`,
+		"send-farm-template":           fmt.Sprintf(`{"originId":%q,"key":"a","x":%d,"y":%d}`, v, x2, y2),
+		"send-template-c":              fmt.Sprintf(`{"originId":%q,"x":%d,"y":%d}`, v, x2, y2),
+		"set-farm-filters":             `{"radius":12}`,
+		"hide-farm-on-map":             `{"hide":true}`,
+		"set-auto-farm":                fmt.Sprintf(`{"enabled":false,"villageIds":[%q]}`, v),
+		"save-group":                   fmt.Sprintf(`{"id":"","name":"Front","villageIds":[%q]}`, v),
+		"delete-group":                 `{"id":"nie_ma"}`,
+		"mass-build":                   fmt.Sprintf(`{"villageIds":[%q],"building":"clay"}`, v),
+		"mass-recruit":                 fmt.Sprintf(`{"villageIds":[%q],"unit":"spear","upTo":3}`, v),
+		"rename-village":               fmt.Sprintf(`{"villageId":%q,"name":"Café Hill"}`, v),
+		"mark-reports-read":            `{"ids":["nie_ma"],"read":true}`,
+		"mark-all-reports-read":        `{"skipAutoFarm":true}`,
+		"delete-report":                `{"id":"nie_ma"}`,
+		"delete-read-reports":          ``,
+		"claim-quest":                  fmt.Sprintf(`{"questId":"nie_ma","villageId":%q}`, v),
+		"set-active-commander":         `{"id":"aurelius"}`,
+		"upgrade-commander-skill":      `{"id":"aurelius","skillIndex":0}`,
+		"create-alliance":              `{"name":"Dawn Council","tag":"DAWN"}`,
+		"invite-alliance-member":       `{"targetId":"h2"}`,
+		"accept-alliance-invite":       `{"allianceId":"alliance_1"}`,
+		"leave-alliance":               `{}`,
+		"kick-alliance-member":         `{"targetId":"h2"}`,
+		"set-alliance-officer":         `{"targetId":"h2","officer":true}`,
 		"transfer-alliance-leadership": `{"targetId":"h2"}`,
 	}
 }
@@ -159,7 +159,6 @@ func TestOrderOnForeignVillageRejected(t *testing.T) {
 	}
 }
 
-
 func TestAllianceLifecycleIsServerAuthoritative(t *testing.T) {
 	d := newDuel(t)
 	ctx := context.Background()
@@ -232,7 +231,6 @@ func TestAllianceLifecycleIsServerAuthoritative(t *testing.T) {
 	}
 }
 
-
 func TestWorldLeaveTransfersAllianceLeader(t *testing.T) {
 	d := newDuel(t)
 	ctx := context.Background()
@@ -243,7 +241,9 @@ func TestWorldLeaveTransfersAllianceLeader(t *testing.T) {
 	if err := d.worlds.Read(ctx, d.world, func(w app.WorldTx) error {
 		allianceID = game.AllianceOf(w.Human("h1")).ID
 		return nil
-	}); err != nil { t.Fatal(err) }
+	}); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := d.svc.Order(ctx, ala, d.world, "invite-alliance-member", json.RawMessage(`{"targetId":"h2"}`)); err != nil {
 		t.Fatal(err)
 	}

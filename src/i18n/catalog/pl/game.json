@@ -1330,7 +1330,9 @@
     "skill2": "Mierzony Marsz — zmniejsza straty w zwycięskich atakach o 1% za poziom.",
     "skill3": "Osłonięta Kolumna — efekt doktryny nie jest jeszcze zaimplementowany.",
     "skill4": "Trwałe Postanowienie — efekt doktryny nie jest jeszcze zaimplementowany.",
-    "locked": "Nieodblokowany"
+    "locked": "Nieodblokowany",
+    "legendary": "Legendarny",
+    "epic": "Epicki"
   },
   "alliance": {
     "title": "Sala Sojuszu",

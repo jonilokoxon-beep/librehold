@@ -60,7 +60,6 @@ func TestLobbyListsMineAndOpen(t *testing.T) {
 	}
 }
 
-
 func TestJoinWithCivilizationPersistsChoice(t *testing.T) {
 	f := newAdminFixture(t)
 	ctx := context.Background()

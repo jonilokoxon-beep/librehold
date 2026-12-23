@@ -301,7 +301,7 @@ type commanderSkillIn struct {
 
 type allianceCreateIn struct {
 	Name string `json:"name"`
-	Tag string `json:"tag"`
+	Tag  string `json:"tag"`
 }
 
 type allianceTargetIn struct {
@@ -314,7 +314,7 @@ type allianceIDIn struct {
 
 type allianceRoleIn struct {
 	TargetID game.PlayerID `json:"targetId"`
-	Officer bool `json:"officer"`
+	Officer  bool          `json:"officer"`
 }
 
 func (in *commanderSkillIn) validate() error {
@@ -463,12 +463,16 @@ var orders = map[string]orderSpec{
 	}),
 	"set-active-commander": order(func(w WorldTx, me game.PlayerID, in commanderIn) error {
 		h := w.Human(me)
-		if h == nil { return game.Rule("humanStateMissing", nil) }
+		if h == nil {
+			return game.Rule("humanStateMissing", nil)
+		}
 		return game.SetActiveCommander(h, in.ID)
 	}),
 	"upgrade-commander-skill": order(func(w WorldTx, me game.PlayerID, in commanderSkillIn) error {
 		h := w.Human(me)
-		if h == nil { return game.Rule("humanStateMissing", nil) }
+		if h == nil {
+			return game.Rule("humanStateMissing", nil)
+		}
 		return game.UpgradeCommanderSkill(h, in.ID, in.SkillIndex)
 	}),
 	"create-alliance": order(func(w WorldTx, me game.PlayerID, in allianceCreateIn) error {

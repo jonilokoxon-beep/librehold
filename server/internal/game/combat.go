@@ -29,7 +29,7 @@ type BattleInput struct {
 	Rng            func() float64 `json:"-"` // random catapult target (deterministic per command)
 	LossMode       BattleLossMode `json:"lossMode"`
 	// Commander modifiers are server-derived; zero preserves the legacy combat formula.
-	CommanderAttackBonus  float64 `json:"-"`
+	CommanderAttackBonus   float64 `json:"-"`
 	CommanderLossReduction float64 `json:"-"`
 }
 

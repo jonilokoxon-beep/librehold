@@ -430,7 +430,11 @@ export const api = {
     }),
   logout: () => call<void>("POST", "/api/v1/auth/logout"),
   lobby: () => call<LobbyView>("GET", "/api/v1/worlds"),
-  join: (worldId: number, quadrant: Quadrant, civilization: CivilizationId = "aurelian") =>
+  join: (
+    worldId: number,
+    quadrant: Quadrant,
+    civilization: CivilizationId = "aurelian",
+  ) =>
     call<{ playerId: string }>("POST", `/api/v1/worlds/${worldId}/join`, {
       quadrant,
       civilization,

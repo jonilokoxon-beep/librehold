@@ -3966,6 +3966,7 @@
       "worldSpeed": 8
     },
     "human": {
+      "activeCommanderId": "aurelius",
       "aggressorUntil": 0,
       "buildTemplates": [
         {
@@ -4067,6 +4068,20 @@
           ]
         }
       ],
+      "commanders": [
+        {
+          "id": "aurelius",
+          "level": 1,
+          "skillLevels": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "skillPoints": 0,
+          "xp": 0
+        }
+      ],
       "farmAssistant": {
         "autoFarmEnabled": false,
         "autoFarmUnlocked": false,
@@ -4154,6 +4169,7 @@
     "paused": false,
     "player": {
       "buildQueueSlots": 2,
+      "civilization": "aurelian",
       "coins": 0,
       "color": "#d23b2f",
       "history": {

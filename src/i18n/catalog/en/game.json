@@ -1290,17 +1290,13 @@
     "darius": "Darius Korr",
     "dariusTitle": "The Iron Bastion",
     "dariusDesc": "A fortress commander focused on infantry discipline. Not yet recruited.",
-    "skillsList": [
-      "Dawn Standard",
-      "Measured Advance",
-      "Shielded Column",
-      "Lasting Resolve"
-    ],
     "skill1": "Dawn Standard — attack power +2% per level.",
     "skill2": "Measured Advance — reduces losses in victorious attacks by 1% per level.",
     "skill3": "Shielded Column — doctrine effect not implemented yet.",
     "skill4": "Lasting Resolve — doctrine effect not implemented yet.",
-    "locked": "Not recruited"
+    "locked": "Not recruited",
+    "legendary": "Legendary",
+    "epic": "Epic"
   },
   "alliance": {
     "title": "Alliance Hall",

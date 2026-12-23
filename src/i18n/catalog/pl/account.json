@@ -42,6 +42,12 @@
     "instant": {
       "title": "Szybka gra",
       "text": "Godzinny świat na małej mapie. Zaczynasz z rozbudowaną wioską, wojskiem i hetmanem gotowym zająć sąsiednią wioskę barbarzyńców."
+    },
+    "civilization": "Cywilizacja",
+    "civilizationName": {
+      "aurelian": "Dominium Aureliańskie",
+      "verdant": "Zielona Zgoda",
+      "ironclad": "Żelazny Pakt"
     }
   },
   "admin": {

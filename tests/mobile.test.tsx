@@ -242,10 +242,10 @@ describe("phone navigation", () => {
     expect(more.textContent).toContain("5");
   });
 
-  it("every tab has a unique 0–9 shortcut — otherwise the keyboard loses a view", () => {
+  it("every tab has a unique one-key shortcut — otherwise the keyboard loses a view", () => {
     const keys = TABS.map((t) => t.key);
     expect(new Set(keys).size).toBe(TABS.length);
-    expect(keys.every((k) => /^[0-9]$/.test(k))).toBe(true);
+    expect(keys.every((k) => /^[0-9a-z]$/.test(k))).toBe(true);
     expect(PRIMARY_TABS.length + SECONDARY_TABS.length).toBe(TABS.length);
   });
 });

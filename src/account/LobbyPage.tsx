@@ -40,6 +40,8 @@ function Summary({ w }: { w: WorldCard }) {
   );
 }
 
+const CIVILIZATIONS: CivilizationId[] = ["aurelian", "verdant", "ironclad"];
+
 function OpenWorld({ w, onJoined }: { w: WorldCard; onJoined: () => void }) {
   const t = useT();
   const [quadrant, setQuadrant] = useState<Quadrant>("random");
@@ -78,15 +80,19 @@ function OpenWorld({ w, onJoined }: { w: WorldCard; onJoined: () => void }) {
             </option>
           ))}
         </select>
-        <label htmlFor={`civilization-${w.id}`}>Civilization</label>
+        <label htmlFor={`civilization-${w.id}`}>
+          {t("lobby.civilization")}
+        </label>
         <select
           id={`civilization-${w.id}`}
           value={civilization}
           onChange={(e) => setCivilization(e.target.value as CivilizationId)}
         >
-          <option value="aurelian">Aurelian Dominion — balanced</option>
-          <option value="verdant">Verdant Concord — agriculture &amp; trade</option>
-          <option value="ironclad">Ironclad Pact — fortification &amp; industry</option>
+          {CIVILIZATIONS.map((c) => (
+            <option key={c} value={c}>
+              {t(`lobby.civilizationName.${c}`)}
+            </option>
+          ))}
         </select>
         <button onClick={join} disabled={busy}>
           {t("lobby.join")}

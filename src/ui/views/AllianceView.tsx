@@ -96,9 +96,7 @@ export function AllianceView() {
             <button
               className="btn w-full"
               disabled={
-                busy ||
-                name.trim().length < 3 ||
-                !/^[A-Z0-9]{2,5}$/.test(tag)
+                busy || name.trim().length < 3 || !/^[A-Z0-9]{2,5}$/.test(tag)
               }
               onClick={() => void act(() => create(name, tag))}
             >
@@ -127,9 +125,7 @@ export function AllianceView() {
                     <button
                       className="btn"
                       disabled={busy}
-                      onClick={() =>
-                        void act(() => accept(invite.allianceId))
-                      }
+                      onClick={() => void act(() => accept(invite.allianceId))}
                     >
                       {t("alliance.accept")}
                     </button>

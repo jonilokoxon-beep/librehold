@@ -19,12 +19,12 @@ type AllianceMember struct {
 }
 
 type AllianceInvite struct {
-	AllianceID   string   `json:"allianceId"`
-	Name         string   `json:"name"`
-	Tag          string   `json:"tag"`
-	InvitedBy    PlayerID `json:"invitedBy"`
-	InvitedByName string  `json:"invitedByName"`
-	At           int64    `json:"at"`
+	AllianceID    string   `json:"allianceId"`
+	Name          string   `json:"name"`
+	Tag           string   `json:"tag"`
+	InvitedBy     PlayerID `json:"invitedBy"`
+	InvitedByName string   `json:"invitedByName"`
+	At            int64    `json:"at"`
 }
 
 // AllianceState is a transactionally mirrored snapshot on every member's HumanState.

@@ -42,6 +42,12 @@
     "instant": {
       "title": "Instant game",
       "text": "An hour-long world on a small map. You start with a grown village, an army and a hetman ready to take the barbarian village next door."
+    },
+    "civilization": "Civilization",
+    "civilizationName": {
+      "aurelian": "Aurelian Dominion",
+      "verdant": "Verdant Concord",
+      "ironclad": "Ironclad Pact"
     }
   },
   "admin": {

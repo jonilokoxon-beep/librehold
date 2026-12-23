@@ -13,11 +13,11 @@ const (
 // Civilization is server-authored identity data. Gameplay modifiers are deliberately not
 // exposed until their effects are implemented and covered by balance tests.
 type Civilization struct {
-	ID          CivilizationID `json:"id"`
-	Name        string         `json:"name"`
-	Description string         `json:"description"`
-	Architecture string        `json:"architecture"`
-	Doctrine    string         `json:"doctrine"`
+	ID           CivilizationID `json:"id"`
+	Name         string         `json:"name"`
+	Description  string         `json:"description"`
+	Architecture string         `json:"architecture"`
+	Doctrine     string         `json:"doctrine"`
 }
 
 // Civilizations is the canonical catalogue; clients must treat it as read-only presentation data.

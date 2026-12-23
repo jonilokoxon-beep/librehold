@@ -137,7 +137,7 @@ func (s *Service) JoinByInvite(ctx context.Context, acct *Account, code string) 
 		if !ok {
 			return &ErrValidation{Field: "world", Code: "rejoinLimit"}
 		}
-		return joinAs(w, id, acct.Username, acct.ID, acct.PlayerKey, acct.IsGuest, game.QuadrantRandom)
+		return joinAs(w, id, acct.Username, acct.ID, acct.PlayerKey, acct.IsGuest, game.QuadrantRandom, game.DefaultCivilization)
 	})
 	if err != nil {
 		return JoinResult{}, err

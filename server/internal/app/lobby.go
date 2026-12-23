@@ -214,7 +214,7 @@ func joinAs(w WorldTx, id game.PlayerID, name string, accountID int64, key strin
 	}
 	p := w.Player(id)
 	p.Key, p.IsGuest = key, guest
-	w.LogAction(game.ActorOf(p), false, "join", joinEntry{PlayerID: id, Quadrant: q, Guest: guest})
+	w.LogAction(game.ActorOf(p), false, "join", joinEntry{PlayerID: id, Quadrant: q, Guest: guest, Civilization: civilization})
 	game.SnapshotHuman(w, id)
 	game.SettleQuests(w, id)
 	return nil

@@ -70,7 +70,7 @@ describe("pixel skin CSS", () => {
 
   it("every rule is scoped to html.pixel, which game.html sets", () => {
     expect(readFileSync(join(ROOT, "game.html"), "utf8")).toMatch(
-      /<html[^>]*class="pixel"/,
+      /<html[^>]*class="pixel[ "]/,
     );
     const selectors = [
       ...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{/g),

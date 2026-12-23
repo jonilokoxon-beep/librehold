@@ -227,26 +227,26 @@ type PointsHistory struct {
 }
 
 type Player struct {
-	ID              PlayerID      `json:"id"`
-	Civilization    CivilizationID `json:"civilization"`
-	Name            string        `json:"name"`
-	IsHuman         bool          `json:"isHuman"`
-	Color           string        `json:"color"`
-	VillageIDs      []string      `json:"villageIds"`
-	Coins           int           `json:"coins"`
-	NoblesTrained   int           `json:"noblesTrained"`
-	BuildQueueSlots int           `json:"buildQueueSlots"`
-	ProtectedUntil  int64         `json:"protectedUntil"`
-	JoinAt          int64         `json:"joinAt"`
-	Status          PlayerStatus  `json:"status"`
-	Points          int           `json:"points"`
-	QuitAt          *int64        `json:"quitAt,omitempty"`
-	History         PointsHistory `json:"history"`
-	OD              ODCounts      `json:"od,omitzero"`
-	Daily           []DailyCounts `json:"daily,omitempty"`
-	AccountID       int64         `json:"-"`
-	Key             string        `json:"key,omitempty"` // a human's player key, its name in the action log
-	IsGuest         bool          `json:"isGuest,omitempty"`
+	ID              PlayerID       `json:"id"`
+	Civilization    CivilizationID `json:"civilization,omitempty"`
+	Name            string         `json:"name"`
+	IsHuman         bool           `json:"isHuman"`
+	Color           string         `json:"color"`
+	VillageIDs      []string       `json:"villageIds"`
+	Coins           int            `json:"coins"`
+	NoblesTrained   int            `json:"noblesTrained"`
+	BuildQueueSlots int            `json:"buildQueueSlots"`
+	ProtectedUntil  int64          `json:"protectedUntil"`
+	JoinAt          int64          `json:"joinAt"`
+	Status          PlayerStatus   `json:"status"`
+	Points          int            `json:"points"`
+	QuitAt          *int64         `json:"quitAt,omitempty"`
+	History         PointsHistory  `json:"history"`
+	OD              ODCounts       `json:"od,omitzero"`
+	Daily           []DailyCounts  `json:"daily,omitempty"`
+	AccountID       int64          `json:"-"`
+	Key             string         `json:"key,omitempty"` // a human's player key, its name in the action log
+	IsGuest         bool           `json:"isGuest,omitempty"`
 }
 
 // ---- bot brain ----

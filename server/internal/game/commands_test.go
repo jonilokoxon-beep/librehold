@@ -246,7 +246,6 @@ func TestStrangerCannotWithdraw(t *testing.T) {
 	}
 }
 
-
 func TestHumanMarchUsesActiveCommander(t *testing.T) {
 	w, v1, v2 := twoHumans(t)
 	h := w.Human("h1")
@@ -279,7 +278,6 @@ func TestCommanderProgressionAndSkillSpending(t *testing.T) {
 		t.Fatal("skill upgrade without points should fail")
 	}
 }
-
 
 func TestActiveCommanderCanBeChangedOnlyToOwnedCommander(t *testing.T) {
 	h := game.NewHumanState()

@@ -112,13 +112,19 @@ export interface GameStore {
     villageId?: string,
   ) => Promise<string | null>;
   setActiveCommander: (id: string) => Promise<string | null>;
-  upgradeCommanderSkill: (id: string, skillIndex: number) => Promise<string | null>;
+  upgradeCommanderSkill: (
+    id: string,
+    skillIndex: number,
+  ) => Promise<string | null>;
   createAlliance: (name: string, tag: string) => Promise<string | null>;
   inviteAllianceMember: (targetId: string) => Promise<string | null>;
   acceptAllianceInvite: (allianceId: string) => Promise<string | null>;
   leaveAlliance: () => Promise<string | null>;
   kickAllianceMember: (targetId: string) => Promise<string | null>;
-  setAllianceOfficer: (targetId: string, officer: boolean) => Promise<string | null>;
+  setAllianceOfficer: (
+    targetId: string,
+    officer: boolean,
+  ) => Promise<string | null>;
   transferAllianceLeadership: (targetId: string) => Promise<string | null>;
   build: (villageId: string, building: BuildingId) => Promise<string | null>;
   demolish: (villageId: string, building: BuildingId) => Promise<string | null>;
@@ -795,11 +801,16 @@ export const useGameStore = create<GameStore>()(
         run("upgrade-commander-skill", { id, skillIndex }),
       createAlliance: (name, tag) => run("create-alliance", { name, tag }),
       inviteAllianceMember: (targetId) =>
-        run("invite-alliance-member", { targetId: toServerId(targetId, server.state?.me ?? "") }),
-      acceptAllianceInvite: (allianceId) => run("accept-alliance-invite", { allianceId }),
+        run("invite-alliance-member", {
+          targetId: toServerId(targetId, server.state?.me ?? ""),
+        }),
+      acceptAllianceInvite: (allianceId) =>
+        run("accept-alliance-invite", { allianceId }),
       leaveAlliance: () => run("leave-alliance", {}),
       kickAllianceMember: (targetId) =>
-        run("kick-alliance-member", { targetId: toServerId(targetId, server.state?.me ?? "") }),
+        run("kick-alliance-member", {
+          targetId: toServerId(targetId, server.state?.me ?? ""),
+        }),
       setAllianceOfficer: (targetId, officer) =>
         run("set-alliance-officer", {
           targetId: toServerId(targetId, server.state?.me ?? ""),

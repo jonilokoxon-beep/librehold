@@ -842,7 +842,6 @@ func TestIntelIsPerAttacker(t *testing.T) {
 	}
 }
 
-
 func TestResolvedBattleAwardsCommanderXP(t *testing.T) {
 	w, v, target := setupConquest(t, 29)
 	before := game.FindCommander(w.Human("h1"), game.StartingCommanderID)

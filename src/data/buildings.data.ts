@@ -3,6 +3,7 @@ import {
   BUILDINGS as buildings,
   BUILDING_BALANCE as buildingBalance,
   BUILDING_ORDER as buildingOrder,
+  CIVILIZATION_PERKS as civilizationPerks,
   RESOURCE_BALANCE as resourceBalance,
 } from "./balance.json";
 import { BUILDING_IDS, type BuildingId } from "../engine/types";
@@ -41,3 +42,5 @@ export const BUILDING_BALANCE = buildingBalance;
 export const RESOURCE_BALANCE = resourceBalance;
 /** Bonus villages' multipliers. */
 export const BONUS_BALANCE = bonusBalance;
+/** Each civilization's multipliers. */
+export const CIVILIZATION_PERKS = civilizationPerks;

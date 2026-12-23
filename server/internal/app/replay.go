@@ -61,7 +61,7 @@ func replayEntry(w WorldTx, e game.LoggedAction, players map[string]game.PlayerI
 			return err
 		}
 		players[e.Actor] = j.PlayerID
-		return joinAs(w, j.PlayerID, e.Actor, 0, e.Actor, j.Guest, j.Quadrant, game.CivilizationForPlayer(&game.Player{Civilization: j.Civilization}).ID)
+		return joinAs(w, j.PlayerID, e.Actor, 0, e.Actor, j.Guest, j.Quadrant, j.Civilization)
 	case "claim":
 		if p := w.Player(players[e.Actor]); p != nil {
 			p.IsGuest = false

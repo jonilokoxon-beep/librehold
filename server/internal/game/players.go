@@ -39,11 +39,13 @@ func SetOwner(w World, v *Village, owner PlayerRef) {
 		}
 	}
 	v.OwnerID = owner
+	v.Civilization = ""
 	if owner != "" {
 		next := w.Player(PlayerID(owner))
 		if next == nil {
 			panic(fmt.Sprintf("no player %s", owner))
 		}
+		v.Civilization = next.Civilization
 		if !slices.Contains(next.VillageIDs, v.ID) {
 			next.VillageIDs = append(next.VillageIDs, v.ID)
 		}

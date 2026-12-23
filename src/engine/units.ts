@@ -1,3 +1,4 @@
+import { perkOf } from "./modifiers";
 import { BONUS_BALANCE } from "../data/buildings.data";
 import { RESEARCH_BALANCE } from "../data/research.data";
 import { researchCost, researchTimeMs, unitNeedsResearch } from "./research";
@@ -102,6 +103,7 @@ export function recruitTimeMs(
       Math.pow(UNIT_BALANCE.recruitTimeFactor, Math.max(1, buildingLevel) - 1) *
       1000) /
     (cfg.worldSpeed * side);
+  if (v) ms *= perkOf(v).recruitTime;
   if (v?.bonus?.kind === "infantry" && def.building === "barracks")
     ms *= BONUS_BALANCE.recruitTimeFactor;
   if (v?.bonus?.kind === "cavalry" && def.building === "stable")

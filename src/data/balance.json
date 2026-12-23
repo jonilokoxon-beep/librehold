@@ -385,6 +385,23 @@
     "hide",
     "wall"
   ],
+  "CIVILIZATION_PERKS": {
+    "aurelian": {
+      "buildTime": 1,
+      "production": 1,
+      "recruitTime": 0.95
+    },
+    "ironclad": {
+      "buildTime": 0.95,
+      "production": 1,
+      "recruitTime": 1
+    },
+    "verdant": {
+      "buildTime": 1,
+      "production": 1.05,
+      "recruitTime": 1
+    }
+  },
   "COMBAT_BALANCE": {
     "buildingHpA": 0.39,
     "buildingHpB": 0.8,

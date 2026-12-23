@@ -174,3 +174,16 @@ The world is populated by bots that play like humans (`server/internal/game/bot_
 ## Quests
 
 `server/internal/game/data_quests.go` — a chain of 42 quests (`Requires` → active, a condition, an optional progress bar, `Reward`: resources / +1 queue slot / auto-farming). The server marks conditions as met and sends each active quest's bar with the player state; the player claims the reward in the **Quests** tab (resources above storage capacity are lost — the UI warns about it). Adding a quest = a new entry in the list, its texts in the catalogues and `npm run gen`; ids must be unique and requirements must point to earlier quests (a test checks this).
+
+## Civilizations
+
+A player picks one when joining. It applies to every village they hold, and passes to a new owner's choice when a
+village is conquered. Bots and barbarians have none.
+
+| Civilization | Effect |
+|---|---|
+| Aurelian Dominion | recruiting takes 5% less time |
+| Verdant Concord | villages produce 5% more resources |
+| Ironclad Pact | construction and demolition take 5% less time |
+
+Joining without a choice (an invite link) gives the Aurelian Dominion.

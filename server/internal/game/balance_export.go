@@ -34,6 +34,7 @@ func BalanceExport() map[string]any {
 		"BUILDING_BALANCE":     BuildingBalance,
 		"RESOURCE_BALANCE":     ResourceBalance,
 		"BONUS_BALANCE":        BonusBalance,
+		"CIVILIZATION_PERKS":   CivilizationPerks,
 		"UNITS":                units,
 		"COMBAT_BALANCE":       CombatBalance,
 		"UNIT_BALANCE":         UnitBalance,

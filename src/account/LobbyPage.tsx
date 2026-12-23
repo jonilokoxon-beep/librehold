@@ -94,6 +94,7 @@ function OpenWorld({ w, onJoined }: { w: WorldCard; onJoined: () => void }) {
             </option>
           ))}
         </select>
+        <p className="muted">{t(`lobby.civilizationPerk.${civilization}`)}</p>
         <button onClick={join} disabled={busy}>
           {t("lobby.join")}
         </button>

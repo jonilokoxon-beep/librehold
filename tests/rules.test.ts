@@ -45,6 +45,8 @@ function human(
   };
   const v = activeVillage(g);
   v.ownerId = HUMAN_ID;
+  // The server's cases are computed for a village with no civilization.
+  delete v.civilization;
   v.buildQueue = [];
   v.resources = { wood: 1e9, clay: 1e9, iron: 1e9 };
   return { g, cfg: g.config };

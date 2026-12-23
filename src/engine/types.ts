@@ -402,6 +402,8 @@ export interface Village {
   research: Record<UnitId, number>;
 
   bonus?: VillageBonus;
+  /** The owner's civilization; absent for bots, barbarians and old saves. */
+  civilization?: "aurelian" | "verdant" | "ironclad";
   lastFarmedAt?: number;
   farmTargetFlags?: { hasWall: boolean; scoutedAt?: number };
   /** Build plan (template): next buildings are pushed to the queue when a slot frees up and resources suffice. */

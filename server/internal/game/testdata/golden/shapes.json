@@ -331,7 +331,6 @@
   "players": [
     {
       "id": "h1",
-      "civilization": "aurelian",
       "name": "Player",
       "isHuman": true,
       "color": "#d23b2f",

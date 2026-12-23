@@ -85,8 +85,10 @@ type Village struct {
 	ResearchQueue      []ResearchJob         `json:"researchQueue"`
 	Research           Units                 `json:"research"`
 	Bonus              *VillageBonus         `json:"bonus,omitempty"`
-	BuildPlan          []BuildingID          `json:"buildPlan,omitempty"`
-	ConqueredAt        *int64                `json:"conqueredAt,omitempty"`
+	// Civilization is the owner's, kept here so that rate formulas need only the village.
+	Civilization CivilizationID `json:"civilization,omitempty"`
+	BuildPlan    []BuildingID   `json:"buildPlan,omitempty"`
+	ConqueredAt  *int64         `json:"conqueredAt,omitempty"`
 }
 
 type Command struct {

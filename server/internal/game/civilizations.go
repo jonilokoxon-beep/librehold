@@ -10,8 +10,31 @@ const (
 	DefaultCivilization  CivilizationID = CivilizationAurelian
 )
 
-// Civilization is server-authored identity data. Gameplay modifiers are deliberately not
-// exposed until their effects are implemented and covered by balance tests.
+// CivilizationPerk multiplies one thing in the villages of a civilization; 1 means no change.
+type CivilizationPerk struct {
+	Production  float64 `json:"production"`
+	RecruitTime float64 `json:"recruitTime"`
+	BuildTime   float64 `json:"buildTime"`
+}
+
+var neutralPerk = CivilizationPerk{Production: 1, RecruitTime: 1, BuildTime: 1}
+
+// CivilizationPerks is one small economic edge each; none of them touches combat.
+var CivilizationPerks = map[CivilizationID]CivilizationPerk{
+	CivilizationAurelian: {Production: 1, RecruitTime: 0.95, BuildTime: 1},
+	CivilizationVerdant:  {Production: 1.05, RecruitTime: 1, BuildTime: 1},
+	CivilizationIronclad: {Production: 1, RecruitTime: 1, BuildTime: 0.95},
+}
+
+// perkOf is neutral for bots, barbarians and villages saved before civilizations had perks.
+func perkOf(v *Village) CivilizationPerk {
+	if perk, ok := CivilizationPerks[v.Civilization]; ok {
+		return perk
+	}
+	return neutralPerk
+}
+
+// Civilization is server-authored identity data.
 type Civilization struct {
 	ID           CivilizationID `json:"id"`
 	Name         string         `json:"name"`

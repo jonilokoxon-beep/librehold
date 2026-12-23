@@ -48,6 +48,11 @@
       "aurelian": "Dominium Aureliańskie",
       "verdant": "Zielona Zgoda",
       "ironclad": "Żelazny Pakt"
+    },
+    "civilizationPerk": {
+      "aurelian": "Rekrutacja wojsk trwa o 5% krócej.",
+      "verdant": "Twoje wioski produkują o 5% więcej surowców.",
+      "ironclad": "Budowa budynków trwa o 5% krócej."
     }
   },
   "admin": {

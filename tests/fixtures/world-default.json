@@ -5323,6 +5323,7 @@
           "wood": 0,
           "workshop": 0
         },
+        "civilization": "aurelian",
         "id": "v:90:71",
         "loyalty": 100,
         "loyaltyUpdatedAt": 0,

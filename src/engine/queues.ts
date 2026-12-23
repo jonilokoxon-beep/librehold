@@ -1,3 +1,4 @@
+import { perkOf } from "./modifiers";
 import { BUILDINGS } from "../data/buildings.data";
 import {
   buildTimeMs,
@@ -57,7 +58,8 @@ export function checkBuild(
       Math.min(targetLevel, def.maxLevel),
       levels.main,
       state.config.worldSpeed,
-    ) / modifiersFor(state.config, v).building,
+    ) *
+      (perkOf(v).buildTime / modifiersFor(state.config, v).building),
   );
   const blockers: BuildBlocker[] = [];
 

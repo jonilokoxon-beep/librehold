@@ -48,6 +48,11 @@
       "aurelian": "Aurelian Dominion",
       "verdant": "Verdant Concord",
       "ironclad": "Ironclad Pact"
+    },
+    "civilizationPerk": {
+      "aurelian": "Troops are recruited 5% faster.",
+      "verdant": "Your villages produce 5% more resources.",
+      "ironclad": "Buildings are built 5% faster."
     }
   },
   "admin": {

@@ -4116,6 +4116,7 @@
           "wood": 0,
           "workshop": 0
         },
+        "civilization": "aurelian",
         "id": "v:99:98",
         "loyalty": 100,
         "loyaltyUpdatedAt": 0,

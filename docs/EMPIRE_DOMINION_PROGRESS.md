@@ -229,3 +229,15 @@ original item artwork.
 
 Still open: a way for players to report a message, a server admin view of chats, shared help, territory, rallies.
 
+## Alliance help — 2026-12-23
+
+| Check | Result |
+|---|---|
+| `npm run format:check`, `typecheck`, `build:web` | pass |
+| `npm test` | 830 of 830 pass |
+| `go test` for game, app, memory, httpapi, archtest, gen, cmd | pass |
+| Running game, two browsers: ask, help, second help refused, 360 px | pass |
+| Postgres adapter contract test, `make e2e` | **not run** |
+
+Still open: help for recruitment, rewards for helping.
+

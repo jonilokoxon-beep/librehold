@@ -25,6 +25,7 @@ type CommanderProgress struct {
 	XP          int64                    `json:"xp"`
 	SkillPoints int                      `json:"skillPoints"`
 	SkillLevels [CommanderSkillCount]int `json:"skillLevels"`
+	Equipment   Equipment                `json:"equipment,omitzero"`
 }
 
 var CommanderCatalog = [...]CommanderDefinition{

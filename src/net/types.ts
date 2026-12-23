@@ -42,6 +42,7 @@ export interface CommanderProgress {
 }
 
 export interface HumanState {
+  items?: string[];
   commanders?: CommanderProgress[];
   activeCommanderId?: string;
   alliance?: AllianceState | null;

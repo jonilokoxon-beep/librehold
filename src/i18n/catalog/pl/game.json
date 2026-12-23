@@ -1399,6 +1399,31 @@
     "commanderCost": "Za mało surowców",
     "commanderNotOwned": "Dowódca niezwerbowany",
     "noCommanderSkillPoints": "Brak punktów umiejętności",
-    "commanderSkillMaxed": "Umiejętność na maksimum"
+    "commanderSkillMaxed": "Umiejętność na maksimum",
+    "itemOwned": "Ten przedmiot już masz",
+    "itemNeedsSmithy": "Potrzebna Kuźnia na poziomie {level}",
+    "itemCost": "Za mało surowców"
+  },
+  "armory": {
+    "title": "Zbrojownia",
+    "intro": "Przedmiot wykuwasz raz; nosi go jeden dowódca naraz. Płaci wybrana wioska.",
+    "needs": "Kuźnia na poziomie {level}",
+    "forge": "Wykuj",
+    "owned": "Wykute",
+    "none": "Puste",
+    "slot": {
+      "weapon": "Broń",
+      "armor": "Zbroja",
+      "standard": "Proporzec"
+    },
+    "item": {
+      "iron_blade": "Żelazne ostrze",
+      "dawn_blade": "Ostrze świtu",
+      "padded_coat": "Przeszywanica",
+      "plate_harness": "Zbroja płytowa",
+      "pack_saddle": "Juczne siodło",
+      "supply_banner": "Chorągiew taborowa",
+      "war_chronicle": "Kronika wojenna"
+    }
   }
 }

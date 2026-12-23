@@ -3,6 +3,7 @@ import { COMMANDER_RULES } from "../../data/buildings.data";
 import type { BuildingId } from "../../engine/types";
 import { buildingName } from "../../i18n/names";
 import { formatNumber } from "../format";
+import { Armory, EquipmentSlots } from "./Armory";
 import { selectActiveVillage, useGameStore } from "../../state/gameStore";
 import { t, useT } from "../../i18n/i18n";
 
@@ -171,6 +172,11 @@ export function CommanderView() {
                       },
                     )}
                   </div>
+                  <EquipmentSlots
+                    commanderId={commander.id}
+                    worn={commander.equipment ?? {}}
+                    onError={setMessage}
+                  />
                   <button
                     className="btn w-full mt-3"
                     disabled={isActive}
@@ -189,6 +195,7 @@ export function CommanderView() {
         })}
       </div>
       <p className="text-[11px] text-muted">{t("commanders.needPoint")}</p>
+      <Armory onError={setMessage} />
     </div>
   );
 }

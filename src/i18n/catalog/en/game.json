@@ -1363,6 +1363,31 @@
     "commanderCost": "Not enough resources",
     "commanderNotOwned": "Commander not recruited",
     "noCommanderSkillPoints": "No skill points",
-    "commanderSkillMaxed": "Skill at maximum"
+    "commanderSkillMaxed": "Skill at maximum",
+    "itemOwned": "Already forged",
+    "itemNeedsSmithy": "Smithy level {level} needed",
+    "itemCost": "Not enough resources"
+  },
+  "armory": {
+    "title": "Armory",
+    "intro": "Forged once, worn by one commander at a time. Paid from the selected village.",
+    "needs": "Smithy level {level}",
+    "forge": "Forge",
+    "owned": "Forged",
+    "none": "Empty",
+    "slot": {
+      "weapon": "Weapon",
+      "armor": "Armour",
+      "standard": "Standard"
+    },
+    "item": {
+      "iron_blade": "Iron blade",
+      "dawn_blade": "Dawn blade",
+      "padded_coat": "Padded coat",
+      "plate_harness": "Plate harness",
+      "pack_saddle": "Pack saddle",
+      "supply_banner": "Supply banner",
+      "war_chronicle": "War chronicle"
+    }
   }
 }

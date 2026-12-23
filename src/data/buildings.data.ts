@@ -5,6 +5,8 @@ import {
   BUILDING_ORDER as buildingOrder,
   CIVILIZATION_PERKS as civilizationPerks,
   COMMANDER_RULES as commanderRules,
+  ITEM_ORDER as itemOrder,
+  ITEM_RULES as itemRules,
   RESOURCE_BALANCE as resourceBalance,
 } from "./balance.json";
 import { BUILDING_IDS, type BuildingId } from "../engine/types";
@@ -47,3 +49,6 @@ export const BONUS_BALANCE = bonusBalance;
 export const CIVILIZATION_PERKS = civilizationPerks;
 /** Each commander's skills and what recruiting them takes. */
 export const COMMANDER_RULES = commanderRules;
+export const ITEM_ORDER = itemOrder;
+/** What each forgeable item does and costs. */
+export const ITEM_RULES = itemRules;

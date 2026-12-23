@@ -11,6 +11,7 @@ import { accrue } from "../engine/resources";
 import { COMBAT_BALANCE } from "../data/units.data";
 import { settleRecruitQueues } from "../engine/units";
 import type {
+  ItemSlot,
   BuildingId,
   BuildTemplate,
   FarmFilters,
@@ -113,6 +114,13 @@ export interface GameStore {
   ) => Promise<string | null>;
   setActiveCommander: (id: string) => Promise<string | null>;
   recruitCommander: (id: string, villageId: string) => Promise<string | null>;
+  forgeItem: (itemId: string, villageId: string) => Promise<string | null>;
+  /** An empty item id takes the slot's item off. */
+  equipItem: (
+    commanderId: string,
+    slot: ItemSlot,
+    itemId: string,
+  ) => Promise<string | null>;
   upgradeCommanderSkill: (
     id: string,
     skillIndex: number,
@@ -800,6 +808,10 @@ export const useGameStore = create<GameStore>()(
       setActiveCommander: (id) => run("set-active-commander", { id }),
       recruitCommander: (id, villageId) =>
         run("recruit-commander", { id, villageId }),
+      forgeItem: (itemId, villageId) =>
+        run("forge-item", { itemId, villageId }),
+      equipItem: (commanderId, slot, itemId) =>
+        run("equip-item", { commanderId, slot, itemId }),
       upgradeCommanderSkill: (id, skillIndex) =>
         run("upgrade-commander-skill", { id, skillIndex }),
       createAlliance: (name, tag) => run("create-alliance", { name, tag }),

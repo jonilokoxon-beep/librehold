@@ -51,19 +51,27 @@ func CommanderBonusesOf(progress *CommanderProgress) (b CommanderBonuses) {
 		return b
 	}
 	for i, skill := range CommanderRules[progress.ID].Skills {
-		v := float64(max(0, min(CommanderMaxSkillLevel, progress.SkillLevels[i]))) * skill.PerLevel
-		switch skill.Effect {
-		case EffectAttack:
-			b.Attack += v
-		case EffectLosses:
-			b.Losses += v
-		case EffectCarry:
-			b.Carry += v
-		case EffectXP:
-			b.XP += v
+		b.add(skill.Effect, float64(max(0, min(CommanderMaxSkillLevel, progress.SkillLevels[i])))*skill.PerLevel)
+	}
+	for _, id := range []string{progress.Equipment.Weapon, progress.Equipment.Armor, progress.Equipment.Standard} {
+		if item, ok := ItemRules[id]; ok {
+			b.add(item.Effect, item.Value)
 		}
 	}
 	return b
+}
+
+func (b *CommanderBonuses) add(effect CommanderEffect, v float64) {
+	switch effect {
+	case EffectAttack:
+		b.Attack += v
+	case EffectLosses:
+		b.Losses += v
+	case EffectCarry:
+		b.Carry += v
+	case EffectXP:
+		b.XP += v
+	}
 }
 
 // RecruitCommander pays from one of the player's villages, which must have the required building.

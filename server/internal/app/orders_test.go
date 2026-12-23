@@ -61,6 +61,8 @@ func orderBodies(d *duel) map[string]string {
 		"delete-read-reports":          ``,
 		"claim-quest":                  fmt.Sprintf(`{"questId":"nie_ma","villageId":%q}`, v),
 		"recruit-commander":            fmt.Sprintf(`{"id":"lyra","villageId":%q}`, v),
+		"forge-item":                   fmt.Sprintf(`{"itemId":"iron_blade","villageId":%q}`, v),
+		"equip-item":                   `{"commanderId":"aurelius","slot":"weapon","itemId":""}`,
 		"set-active-commander":         `{"id":"aurelius"}`,
 		"upgrade-commander-skill":      `{"id":"aurelius","skillIndex":0}`,
 		"create-alliance":              `{"name":"Dawn Council","tag":"DAWN"}`,

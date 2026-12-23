@@ -611,7 +611,10 @@ export interface CommanderProgress {
   xp: number;
   skillPoints: number;
   skillLevels: [number, number, number, number];
+  equipment?: Partial<Record<ItemSlot, string>>;
 }
+
+export type ItemSlot = "weapon" | "armor" | "standard";
 
 export interface AllianceMember {
   playerId: PlayerId;
@@ -638,6 +641,8 @@ export interface AllianceInvite {
 export interface GameState {
   commanders?: CommanderProgress[];
   activeCommanderId?: string;
+  /** Forged equipment. */
+  items?: string[];
   alliance?: AllianceState | null;
   allianceInvites?: AllianceInvite[];
   worldSeed: number;

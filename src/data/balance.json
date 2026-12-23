@@ -563,6 +563,94 @@
       "radius": 15
     }
   },
+  "ITEM_ORDER": [
+    "iron_blade",
+    "dawn_blade",
+    "padded_coat",
+    "plate_harness",
+    "pack_saddle",
+    "supply_banner",
+    "war_chronicle"
+  ],
+  "ITEM_RULES": {
+    "dawn_blade": {
+      "cost": {
+        "clay": 3000,
+        "iron": 6000,
+        "wood": 4000
+      },
+      "effect": "attack",
+      "slot": "weapon",
+      "smithy": 10,
+      "value": 0.04
+    },
+    "iron_blade": {
+      "cost": {
+        "clay": 600,
+        "iron": 1200,
+        "wood": 800
+      },
+      "effect": "attack",
+      "slot": "weapon",
+      "smithy": 1,
+      "value": 0.02
+    },
+    "pack_saddle": {
+      "cost": {
+        "clay": 600,
+        "iron": 600,
+        "wood": 1200
+      },
+      "effect": "carry",
+      "slot": "standard",
+      "smithy": 2,
+      "value": 0.03
+    },
+    "padded_coat": {
+      "cost": {
+        "clay": 900,
+        "iron": 700,
+        "wood": 900
+      },
+      "effect": "losses",
+      "slot": "armor",
+      "smithy": 3,
+      "value": 0.02
+    },
+    "plate_harness": {
+      "cost": {
+        "clay": 3500,
+        "iron": 6000,
+        "wood": 3500
+      },
+      "effect": "losses",
+      "slot": "armor",
+      "smithy": 12,
+      "value": 0.04
+    },
+    "supply_banner": {
+      "cost": {
+        "clay": 3000,
+        "iron": 3000,
+        "wood": 6000
+      },
+      "effect": "carry",
+      "slot": "standard",
+      "smithy": 10,
+      "value": 0.06
+    },
+    "war_chronicle": {
+      "cost": {
+        "clay": 2500,
+        "iron": 1000,
+        "wood": 2000
+      },
+      "effect": "xp",
+      "slot": "standard",
+      "smithy": 5,
+      "value": 0.1
+    }
+  },
   "MAP": {
     "bonusShare": 0.03,
     "crowdMinTileW": 80,

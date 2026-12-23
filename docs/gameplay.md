@@ -203,3 +203,11 @@ gives a skill point; each of the four skills has five levels and improves attack
 capacity or commander experience. The exact values are in `server/internal/game/commander_skills.go`. No skill changes
 travel time, and commanders do not yet help in defence.
 
+### Equipment
+
+The armory in the Commander Hall forges seven items, each once per player, paid from the selected village, which needs a
+high enough smithy. A commander has a weapon, an armour and a standard slot; an item is worn by one commander at a
+time and counts in the battles of attacks that commander leads, as it is worn when the battle is fought. Costs and
+effects are in `server/internal/game/items.go`. From one commander, combat never applies more than +15% attack power,
+−25% losses or +30% haul capacity.
+

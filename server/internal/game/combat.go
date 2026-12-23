@@ -226,8 +226,8 @@ func ResolveBattle(in BattleInput) BattleResult {
 		return resolveScout(in)
 	}
 	ap := attackPowerOf(in.Attacker)
-	attackBonus := math.Max(0, math.Min(0.15, in.CommanderAttackBonus))
-	lossReduction := math.Max(0, math.Min(0.25, in.CommanderLossReduction))
+	attackBonus := math.Max(0, math.Min(MaxCommanderAttack, in.CommanderAttackBonus))
+	lossReduction := math.Max(0, math.Min(MaxCommanderLosses, in.CommanderLossReduction))
 	attackEff := ap.total * (1 + in.Luck) * in.Morale * (1 + attackBonus)
 	shareInf, shareCav, shareArch := 1.0, 0.0, 0.0
 	if ap.total > 0 {
@@ -298,7 +298,7 @@ func ResolveBattle(in BattleInput) BattleResult {
 		for _, u := range UnitIDs {
 			res.HaulCapacity += float64(res.AttackerSurvivors[u]) * UnitDefs[u].Haul
 		}
-		res.HaulCapacity *= 1 + math.Max(0, math.Min(0.2, in.CommanderCarryBonus))
+		res.HaulCapacity *= 1 + math.Max(0, math.Min(MaxCommanderCarry, in.CommanderCarryBonus))
 		res.Haul = ComputeHaul(res.HaulCapacity, in.Defender.Resources, in.Defender.HideLevel)
 	}
 	return res

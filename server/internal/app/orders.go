@@ -299,6 +299,17 @@ type commanderRecruitIn struct {
 	VillageID string `json:"villageId"`
 }
 
+type forgeItemIn struct {
+	ItemID    string `json:"itemId"`
+	VillageID string `json:"villageId"`
+}
+
+type equipItemIn struct {
+	CommanderID string        `json:"commanderId"`
+	Slot        game.ItemSlot `json:"slot"`
+	ItemID      string        `json:"itemId"` // empty takes the item off
+}
+
 type commanderSkillIn struct {
 	ID         string `json:"id"`
 	SkillIndex int    `json:"skillIndex"`
@@ -475,6 +486,16 @@ var orders = map[string]orderSpec{
 	}),
 	"recruit-commander": order(func(w WorldTx, me game.PlayerID, in commanderRecruitIn) error {
 		return game.RecruitCommander(w, me, in.VillageID, in.ID)
+	}),
+	"forge-item": order(func(w WorldTx, me game.PlayerID, in forgeItemIn) error {
+		return game.ForgeItem(w, me, in.VillageID, in.ItemID)
+	}),
+	"equip-item": order(func(w WorldTx, me game.PlayerID, in equipItemIn) error {
+		h := w.Human(me)
+		if h == nil {
+			return &game.RuleError{Code: "invalid"}
+		}
+		return game.EquipItem(h, in.CommanderID, in.Slot, in.ItemID)
 	}),
 	"upgrade-commander-skill": order(func(w WorldTx, me game.PlayerID, in commanderSkillIn) error {
 		h := w.Human(me)

@@ -147,3 +147,27 @@ Implementation boundary:
 - Alliance records are mirrored in member HumanState records and synchronized transactionally. This bounded first implementation keeps the existing world persistence model; it should be migrated to a normalized world-level alliance aggregate before very large alliance counts or cross-world alliance networks.
 - No build, Go tests, TypeScript typecheck, browser test or CI result has been confirmed in this remote-edit session. The new lifecycle test is committed but not executed.
 
+
+## Verification checkpoint — 2026-12-22
+
+This replaces the "not yet run" notes above.
+
+Found and fixed (commit `789241d`): the server did not compile (`joinAs` callers), incoming attacks exposed the
+attacker's commander, the join log lost the civilization choice, and eight client tests failed.
+
+| Check | Result |
+|---|---|
+| `npm run format:check`, `typecheck`, `build:web` | pass |
+| `npm test` | 812 of 812 pass |
+| `go vet` (command, app, game, HTTP API) | pass |
+| `go test` for game, app, memory, httpapi, security, web, archtest, cmd | pass |
+| `go test` for the Postgres and Valkey adapters, `make e2e` | **not run**: module hosts blocked in that environment |
+
+Manual run against PostgreSQL 16 (the project targets 18) and Redis (it targets Valkey): two registered players
+joined with different civilizations; one founded an alliance and invited the other, who accepted on a 360 px
+screen. Civilization, alliance and active commander were present in the database afterwards.
+
+Still open: civilizations have no gameplay effect or own architecture; only one commander can be owned; two of his
+four doctrines do nothing (and can still be upgraded once a point is earned); alliances have no chat, territory or
+rallies; there is no inventory, store, VIP, season pass, events or tutorial for the new systems; the in-game art is
+still the original project's non-commercial art.

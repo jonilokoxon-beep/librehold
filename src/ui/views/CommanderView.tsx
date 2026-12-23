@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { useGameStore } from "../../state/gameStore";
+import { COMMANDER_RULES } from "../../data/buildings.data";
+import type { BuildingId } from "../../engine/types";
+import { buildingName } from "../../i18n/names";
+import { formatNumber } from "../format";
+import { selectActiveVillage, useGameStore } from "../../state/gameStore";
 import { t, useT } from "../../i18n/i18n";
 
 const DEFINITIONS = [
@@ -8,14 +12,13 @@ const DEFINITIONS = [
   { id: "darius", rarity: "epic" },
 ] as const;
 
-/** The server gives every commander four skill slots. */
-const SKILL_SLOTS = [0, 1, 2, 3];
-
 export function CommanderView() {
   useT();
   const game = useGameStore((s) => s.game);
   const setActive = useGameStore((s) => s.setActiveCommander);
   const upgrade = useGameStore((s) => s.upgradeCommanderSkill);
+  const recruit = useGameStore((s) => s.recruitCommander);
+  const village = useGameStore((s) => (s.game ? selectActiveVillage(s) : null));
   const [message, setMessage] = useState<string | null>(null);
   if (!game) return null;
   const roster = game.commanders ?? [];
@@ -68,9 +71,45 @@ export function CommanderView() {
                 {t(`commanders.${definition.id}Desc`)}
               </p>
               {!commander ? (
-                <div className="empire-locked-label">
-                  {t("commanders.locked")}
-                </div>
+                (() => {
+                  const need =
+                    definition.id === "aurelius"
+                      ? null
+                      : COMMANDER_RULES[definition.id].recruitment;
+                  if (!need || !village) return null;
+                  const building = need.building as BuildingId;
+                  const ready =
+                    village.buildings[building] >= need.level &&
+                    village.resources.wood >= need.cost.wood &&
+                    village.resources.clay >= need.cost.clay &&
+                    village.resources.iron >= need.cost.iron;
+                  return (
+                    <div className="text-xs space-y-2">
+                      <p>
+                        {t("commanders.needs", {
+                          building: buildingName(building),
+                          level: need.level,
+                        })}
+                      </p>
+                      <p>
+                        {t("commanders.cost", {
+                          wood: formatNumber(need.cost.wood),
+                          clay: formatNumber(need.cost.clay),
+                          iron: formatNumber(need.cost.iron),
+                        })}
+                      </p>
+                      <button
+                        className="btn w-full"
+                        disabled={!ready}
+                        onClick={async () =>
+                          setMessage(await recruit(definition.id, village.id))
+                        }
+                      >
+                        {t("commanders.recruit")}
+                      </button>
+                    </div>
+                  );
+                })()
               ) : (
                 <>
                   <div className="flex justify-between text-xs">
@@ -97,33 +136,40 @@ export function CommanderView() {
                     {t("commanders.skills")}
                   </h4>
                   <div className="space-y-2">
-                    {SKILL_SLOTS.map((index) => {
-                      const level = commander.skillLevels[index] ?? 0;
-                      return (
-                        <div key={index} className="empire-skill-row">
-                          <div className="min-w-0">
-                            {/* The doctrines are the starting commander's; only he can be owned today. */}
-                            <div className="text-xs font-semibold">
-                              {t(`commanders.skill${index + 1}`)}
+                    {COMMANDER_RULES[definition.id].skills.map(
+                      (skill, index) => {
+                        const level = commander.skillLevels[index] ?? 0;
+                        return (
+                          <div key={index} className="empire-skill-row">
+                            <div className="min-w-0">
+                              <div className="text-xs font-semibold">
+                                {t(
+                                  `commanders.skillName.${definition.id}.${index + 1}`,
+                                )}
+                              </div>
+                              <p className="text-[10px] text-muted">
+                                {t(`commanders.effect.${skill.effect}`, {
+                                  n: Math.round(skill.perLevel * 100),
+                                })}{" "}
+                                {t("commanders.perLevel")} ·{" "}
+                                {t("commanders.level")} {level}/5
+                              </p>
                             </div>
-                            <p className="text-[10px] text-muted">
-                              {t("commanders.level")} {level}/5
-                            </p>
+                            <button
+                              className="btn !text-[10px] !px-2"
+                              disabled={commander.skillPoints < 1 || level >= 5}
+                              onClick={async () =>
+                                setMessage(await upgrade(commander.id, index))
+                              }
+                            >
+                              {level >= 5
+                                ? t("commanders.maxed")
+                                : t("commanders.upgrade")}
+                            </button>
                           </div>
-                          <button
-                            className="btn !text-[10px] !px-2"
-                            disabled={commander.skillPoints < 1 || level >= 5}
-                            onClick={async () =>
-                              setMessage(await upgrade(commander.id, index))
-                            }
-                          >
-                            {level >= 5
-                              ? t("commanders.maxed")
-                              : t("commanders.upgrade")}
-                          </button>
-                        </div>
-                      );
-                    })}
+                        );
+                      },
+                    )}
                   </div>
                   <button
                     className="btn w-full mt-3"

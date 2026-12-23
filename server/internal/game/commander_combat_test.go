@@ -6,14 +6,26 @@ import (
 )
 
 func TestCommanderBattleBonuses(t *testing.T) {
-	progress := &CommanderProgress{SkillLevels: [CommanderSkillCount]int{3, 2, 5, 5}}
-	attack, losses := CommanderBattleBonuses(progress)
-	if math.Abs(attack-0.06) > 1e-9 || math.Abs(losses-0.02) > 1e-9 {
-		t.Fatalf("unexpected doctrine bonuses: attack=%v losses=%v", attack, losses)
+	progress := &CommanderProgress{ID: "aurelius", SkillLevels: [CommanderSkillCount]int{3, 2, 5, 5}}
+	got := CommanderBonusesOf(progress)
+	for name, pair := range map[string][2]float64{
+		"attack": {got.Attack, 0.06}, "losses": {got.Losses, 0.02}, "carry": {got.Carry, 0.10}, "xp": {got.XP, 0.25},
+	} {
+		if math.Abs(pair[0]-pair[1]) > 1e-9 {
+			t.Errorf("%s = %v, want %v", name, pair[0], pair[1])
+		}
 	}
-	attack, losses = CommanderBattleBonuses(nil)
-	if attack != 0 || losses != 0 {
-		t.Fatalf("nil commander must preserve baseline: %v %v", attack, losses)
+	if CommanderBonusesOf(nil) != (CommanderBonuses{}) {
+		t.Fatal("nil commander must preserve baseline")
+	}
+}
+
+func TestCommanderCarryRaisesTheHaul(t *testing.T) {
+	in := battleInput(battleOpts{attacker: UnitCounts{UAxe: 100}})
+	base := ResolveBattle(in)
+	in.CommanderCarryBonus = 0.1
+	if got := ResolveBattle(in); math.Abs(got.HaulCapacity-base.HaulCapacity*1.1) > 1e-9 {
+		t.Fatalf("capacity %v, want %v", got.HaulCapacity, base.HaulCapacity*1.1)
 	}
 }
 

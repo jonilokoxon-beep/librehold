@@ -1322,17 +1322,43 @@
     "aureliusDesc": "Zdyscyplinowany dowódca wzmacniający bezpośrednie ataki i chroniący zwycięskie oddziały.",
     "lyra": "Lyra Fen",
     "lyraTitle": "Strażniczka Zielonych Szlaków",
-    "lyraDesc": "Mobilna dowódczyni kawalerii i szlaków zaopatrzenia. Jeszcze nieodblokowana.",
+    "lyraDesc": "Ruchliwa dowódczyni, która przywozi więcej łupów.",
     "darius": "Darius Korr",
     "dariusTitle": "Żelazny Bastion",
-    "dariusDesc": "Dowódca twierdzy skupiony na dyscyplinie piechoty. Jeszcze nieodblokowany.",
-    "skill1": "Sztandar Świtu — siła ataku +2% za poziom.",
-    "skill2": "Mierzony Marsz — zmniejsza straty w zwycięskich atakach o 1% za poziom.",
-    "skill3": "Osłonięta Kolumna — efekt doktryny nie jest jeszcze zaimplementowany.",
-    "skill4": "Trwałe Postanowienie — efekt doktryny nie jest jeszcze zaimplementowany.",
+    "dariusDesc": "Kapitan twierdzy, który dba o to, by kolumna przeżyła.",
     "locked": "Nieodblokowany",
     "legendary": "Legendarny",
-    "epic": "Epicki"
+    "epic": "Epicki",
+    "effect": {
+      "attack": "Siła ataku +{n}%",
+      "losses": "Straty w wygranych atakach −{n}%",
+      "carry": "Udźwig łupów +{n}%",
+      "xp": "Doświadczenie dowódcy +{n}%"
+    },
+    "perLevel": "za poziom",
+    "recruit": "Zwerbuj",
+    "needs": "Wymaga budynku {building} na poziomie {level} w wybranej wiosce.",
+    "cost": "Koszt: drewno {wood}, glina {clay}, żelazo {iron}.",
+    "skillName": {
+      "aurelius": {
+        "1": "Sztandar Świtu",
+        "2": "Rozważny Marsz",
+        "3": "Osłonięta Kolumna",
+        "4": "Niezłomna Wola"
+      },
+      "lyra": {
+        "1": "Przewodniczka",
+        "2": "Rwący Nurt",
+        "3": "Żywe Tabory",
+        "4": "Zasadzka nad Rzeką"
+      },
+      "darius": {
+        "1": "Żelazny Szyk",
+        "2": "Trzymać Linię",
+        "3": "Dyscyplina Kuźni",
+        "4": "Niezdobyty Mur"
+      }
+    }
   },
   "alliance": {
     "title": "Sala Sojuszu",
@@ -1366,5 +1392,13 @@
     },
     "transfer": "Przekaż przywództwo",
     "transferBeforeLeave": "Przekaż przywództwo przed odejściem lub usuń pozostałych członków."
+  },
+  "errors": {
+    "commanderOwned": "Masz już tego dowódcę",
+    "commanderNeedsBuilding": "Potrzebny budynek na poziomie {level}",
+    "commanderCost": "Za mało surowców",
+    "commanderNotOwned": "Dowódca niezwerbowany",
+    "noCommanderSkillPoints": "Brak punktów umiejętności",
+    "commanderSkillMaxed": "Umiejętność na maksimum"
   }
 }

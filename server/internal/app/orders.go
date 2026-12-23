@@ -294,6 +294,11 @@ type commanderIn struct {
 	ID string `json:"id"`
 }
 
+type commanderRecruitIn struct {
+	ID        string `json:"id"`
+	VillageID string `json:"villageId"`
+}
+
 type commanderSkillIn struct {
 	ID         string `json:"id"`
 	SkillIndex int    `json:"skillIndex"`
@@ -467,6 +472,9 @@ var orders = map[string]orderSpec{
 			return game.Rule("humanStateMissing", nil)
 		}
 		return game.SetActiveCommander(h, in.ID)
+	}),
+	"recruit-commander": order(func(w WorldTx, me game.PlayerID, in commanderRecruitIn) error {
+		return game.RecruitCommander(w, me, in.VillageID, in.ID)
 	}),
 	"upgrade-commander-skill": order(func(w WorldTx, me game.PlayerID, in commanderSkillIn) error {
 		h := w.Human(me)

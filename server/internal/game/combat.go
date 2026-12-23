@@ -31,6 +31,7 @@ type BattleInput struct {
 	// Commander modifiers are server-derived; zero preserves the legacy combat formula.
 	CommanderAttackBonus   float64 `json:"-"`
 	CommanderLossReduction float64 `json:"-"`
+	CommanderCarryBonus    float64 `json:"-"`
 }
 
 type BattleResult struct {
@@ -297,6 +298,7 @@ func ResolveBattle(in BattleInput) BattleResult {
 		for _, u := range UnitIDs {
 			res.HaulCapacity += float64(res.AttackerSurvivors[u]) * UnitDefs[u].Haul
 		}
+		res.HaulCapacity *= 1 + math.Max(0, math.Min(0.2, in.CommanderCarryBonus))
 		res.Haul = ComputeHaul(res.HaulCapacity, in.Defender.Resources, in.Defender.HideLevel)
 	}
 	return res

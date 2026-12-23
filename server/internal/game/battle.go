@@ -159,14 +159,12 @@ func ResolveAttackArrival(w World, c *Command, target *Village) error {
 	defenderUnits := DefenderUnitsOf(target)
 	shares := DefenderShares(w, target)
 	loyaltyBefore := target.Loyalty
-	commanderAttackBonus, commanderLossReduction := 0.0, 0.0
+	var commander CommanderBonuses
 	if A := humanID(w, PlayerID(attackerOwner)); A != "" && c.CommanderID != "" {
-		if progress := FindCommander(w.Human(A), c.CommanderID); progress != nil {
-			commanderAttackBonus, commanderLossReduction = CommanderBattleBonuses(progress)
-		}
+		commander = CommanderBonusesOf(FindCommander(w.Human(A), c.CommanderID))
 	}
 	result := ResolveBattle(BattleInput{
-		CommanderAttackBonus: commanderAttackBonus, CommanderLossReduction: commanderLossReduction,
+		CommanderAttackBonus: commander.Attack, CommanderLossReduction: commander.Losses, CommanderCarryBonus: commander.Carry,
 		Attacker: BattleSide{Units: c.Units, Research: commandResearch(w, c)},
 		Defender: BattleDefender{
 			BattleSide: BattleSide{Units: defenderUnits, Research: UnitCounts(target.Research)},
@@ -187,6 +185,7 @@ func ResolveAttackArrival(w World, c *Command, target *Village) error {
 		if result.Outcome == "attackerWon" {
 			xp += 20
 		}
+		xp = int64(math.Round(float64(xp) * (1 + commander.XP)))
 		if _, err := AwardCommanderXP(w.Human(A), c.CommanderID, xp); err != nil {
 			return err
 		}

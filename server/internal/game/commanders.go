@@ -71,7 +71,7 @@ func FindCommander(h *HumanState, id string) *CommanderProgress {
 // SetActiveCommander only accepts a commander already owned by the player.
 func SetActiveCommander(h *HumanState, id string) error {
 	if _, ok := CommanderByID(id); !ok {
-		return Rule("unknownCommander", map[string]any{"id": id})
+		return Rule("invalid", nil)
 	}
 	if FindCommander(h, id) == nil {
 		return Rule("commanderNotOwned", map[string]any{"id": id})
@@ -123,10 +123,10 @@ func UpgradeCommanderSkill(h *HumanState, id string, skillIndex int) error {
 		return Rule("commanderNotOwned", map[string]any{"id": id})
 	}
 	if _, ok := CommanderByID(id); !ok {
-		return Rule("unknownCommander", map[string]any{"id": id})
+		return Rule("invalid", nil)
 	}
 	if skillIndex < 0 || skillIndex >= CommanderSkillCount {
-		return Rule("unknownCommanderSkill", nil)
+		return Rule("invalid", nil)
 	}
 	if commander.SkillPoints < 1 {
 		return Rule("noCommanderSkillPoints", nil)
@@ -137,16 +137,4 @@ func UpgradeCommanderSkill(h *HumanState, id string, skillIndex int) error {
 	commander.SkillLevels[skillIndex]++
 	commander.SkillPoints--
 	return nil
-}
-
-// CommanderBattleBonuses returns the two currently implemented village-battle doctrines.
-// Skill 1 adds up to 10% attack (2% per level); skill 2 reduces victorious
-// attack-march losses by up to 5% (1% per level). Other skills remain progression-only.
-func CommanderBattleBonuses(progress *CommanderProgress) (attackBonus, lossReduction float64) {
-	if progress == nil {
-		return 0, 0
-	}
-	attackLevels := max(0, min(CommanderMaxSkillLevel, progress.SkillLevels[0]))
-	lossLevels := max(0, min(CommanderMaxSkillLevel, progress.SkillLevels[1]))
-	return float64(attackLevels) * 0.02, float64(lossLevels) * 0.01
 }

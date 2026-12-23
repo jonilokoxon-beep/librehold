@@ -418,6 +418,86 @@
     "wallHpA": 0.27,
     "wallHpB": 0.7
   },
+  "COMMANDER_RULES": {
+    "aurelius": {
+      "skills": [
+        {
+          "effect": "attack",
+          "perLevel": 0.02
+        },
+        {
+          "effect": "losses",
+          "perLevel": 0.01
+        },
+        {
+          "effect": "carry",
+          "perLevel": 0.02
+        },
+        {
+          "effect": "xp",
+          "perLevel": 0.05
+        }
+      ]
+    },
+    "darius": {
+      "recruitment": {
+        "building": "barracks",
+        "cost": {
+          "clay": 2000,
+          "iron": 1500,
+          "wood": 1500
+        },
+        "level": 5
+      },
+      "skills": [
+        {
+          "effect": "attack",
+          "perLevel": 0.02
+        },
+        {
+          "effect": "losses",
+          "perLevel": 0.01
+        },
+        {
+          "effect": "xp",
+          "perLevel": 0.05
+        },
+        {
+          "effect": "losses",
+          "perLevel": 0.01
+        }
+      ]
+    },
+    "lyra": {
+      "recruitment": {
+        "building": "stable",
+        "cost": {
+          "clay": 1500,
+          "iron": 1500,
+          "wood": 2000
+        },
+        "level": 3
+      },
+      "skills": [
+        {
+          "effect": "xp",
+          "perLevel": 0.05
+        },
+        {
+          "effect": "losses",
+          "perLevel": 0.01
+        },
+        {
+          "effect": "carry",
+          "perLevel": 0.04
+        },
+        {
+          "effect": "attack",
+          "perLevel": 0.01
+        }
+      ]
+    }
+  },
   "COMMAND_BALANCE": {
     "cancelWindowMs": 600000,
     "merchantCapacity": 1000,

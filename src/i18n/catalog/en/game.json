@@ -1286,17 +1286,43 @@
     "aureliusDesc": "A disciplined commander who strengthens direct assaults and protects victorious columns.",
     "lyra": "Lyra Fen",
     "lyraTitle": "Warden of the Greenways",
-    "lyraDesc": "A mobile commander focused on cavalry and supply routes. Not yet recruited.",
+    "lyraDesc": "A mobile commander who brings home more loot.",
     "darius": "Darius Korr",
     "dariusTitle": "The Iron Bastion",
-    "dariusDesc": "A fortress commander focused on infantry discipline. Not yet recruited.",
-    "skill1": "Dawn Standard — attack power +2% per level.",
-    "skill2": "Measured Advance — reduces losses in victorious attacks by 1% per level.",
-    "skill3": "Shielded Column — doctrine effect not implemented yet.",
-    "skill4": "Lasting Resolve — doctrine effect not implemented yet.",
+    "dariusDesc": "A fortress captain who keeps the column alive.",
     "locked": "Not recruited",
     "legendary": "Legendary",
-    "epic": "Epic"
+    "epic": "Epic",
+    "effect": {
+      "attack": "Attack power +{n}%",
+      "losses": "Losses in won attacks −{n}%",
+      "carry": "Haul capacity +{n}%",
+      "xp": "Commander experience +{n}%"
+    },
+    "perLevel": "per level",
+    "recruit": "Recruit",
+    "needs": "Needs {building} level {level} in the selected village.",
+    "cost": "Cost: {wood} wood, {clay} clay, {iron} iron.",
+    "skillName": {
+      "aurelius": {
+        "1": "Dawn Standard",
+        "2": "Measured Advance",
+        "3": "Shielded Column",
+        "4": "Lasting Resolve"
+      },
+      "lyra": {
+        "1": "Wayfinder",
+        "2": "Swift Current",
+        "3": "Living Supply",
+        "4": "River Ambush"
+      },
+      "darius": {
+        "1": "Iron Formation",
+        "2": "Hold the Line",
+        "3": "Forge Discipline",
+        "4": "Unbroken Wall"
+      }
+    }
   },
   "alliance": {
     "title": "Alliance Hall",
@@ -1330,5 +1356,13 @@
     },
     "transfer": "Transfer leadership",
     "transferBeforeLeave": "Transfer leadership before leaving, or remove the remaining members."
+  },
+  "errors": {
+    "commanderOwned": "You already have this commander",
+    "commanderNeedsBuilding": "Building level {level} needed",
+    "commanderCost": "Not enough resources",
+    "commanderNotOwned": "Commander not recruited",
+    "noCommanderSkillPoints": "No skill points",
+    "commanderSkillMaxed": "Skill at maximum"
   }
 }

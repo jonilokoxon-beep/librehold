@@ -112,6 +112,7 @@ export interface GameStore {
     villageId?: string,
   ) => Promise<string | null>;
   setActiveCommander: (id: string) => Promise<string | null>;
+  recruitCommander: (id: string, villageId: string) => Promise<string | null>;
   upgradeCommanderSkill: (
     id: string,
     skillIndex: number,
@@ -797,6 +798,8 @@ export const useGameStore = create<GameStore>()(
           t("notice.rewardClaimed"),
         ),
       setActiveCommander: (id) => run("set-active-commander", { id }),
+      recruitCommander: (id, villageId) =>
+        run("recruit-commander", { id, villageId }),
       upgradeCommanderSkill: (id, skillIndex) =>
         run("upgrade-commander-skill", { id, skillIndex }),
       createAlliance: (name, tag) => run("create-alliance", { name, tag }),

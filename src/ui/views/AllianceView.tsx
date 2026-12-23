@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { HUMAN_ID } from "../../engine/types";
 import { useGameStore } from "../../state/gameStore";
 import { AllianceChat } from "./AllianceChat";
+import { AllianceHelpPanel } from "./AllianceHelpPanel";
 import { t, useT } from "../../i18n/i18n";
 
 export function AllianceView() {
@@ -283,6 +284,8 @@ export function AllianceView() {
               )}
             </div>
           </div>
+
+          <AllianceHelpPanel members={alliance.members} />
 
           <AllianceChat
             allianceId={alliance.id}

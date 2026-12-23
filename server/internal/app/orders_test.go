@@ -71,6 +71,8 @@ func orderBodies(d *duel) map[string]string {
 		"leave-alliance":               `{}`,
 		"kick-alliance-member":         `{"targetId":"h2"}`,
 		"mute-alliance-member":         `{"targetId":"h2","minutes":60}`,
+		"request-alliance-help":        fmt.Sprintf(`{"villageId":%q}`, v),
+		"help-ally":                    `{"targetId":"h2"}`,
 		"set-alliance-officer":         `{"targetId":"h2","officer":true}`,
 		"transfer-alliance-leadership": `{"targetId":"h2"}`,
 	}

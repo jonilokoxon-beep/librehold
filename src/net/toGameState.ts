@@ -88,6 +88,10 @@ export function toGameState(
           members: s.human.alliance.members.map((m) => ({
             ...m,
             playerId: toClientId(m.playerId, me),
+            help: m.help && {
+              ...m.help,
+              helpers: m.help.helpers.map((h) => toClientId(h, me)),
+            },
           })),
         }
       : null,

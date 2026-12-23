@@ -1420,7 +1420,12 @@
     "leaderMustTransferOrDisband": "Najpierw przekaż przywództwo",
     "notInAlliance": "Nie masz sojuszu",
     "targetAlreadyInAlliance": "Ten gracz należy już do sojuszu",
-    "tooManyAllianceInvites": "Ten gracz ma zbyt wiele zaproszeń"
+    "tooManyAllianceInvites": "Ten gracz ma zbyt wiele zaproszeń",
+    "helpNothing": "Nic się tam nie buduje",
+    "helpAsked": "Już o to poprosiłeś",
+    "helpGiven": "Już pomogłeś",
+    "helpFull": "Pomogło już wystarczająco sojuszników",
+    "helpOver": "Ta praca jest już skończona"
   },
   "armory": {
     "title": "Zbrojownia",
@@ -1455,5 +1460,16 @@
     "mute": "Wycisz na 1 h",
     "unmute": "Cofnij wyciszenie",
     "rules": "Zachowuj się przyzwoicie. Przywódca i oficerowie mogą usuwać wiadomości i wyciszać członków."
+  },
+  "allianceHelp": {
+    "title": "Wzajemna pomoc",
+    "intro": "Każdy sojusznik może skrócić twoją bieżącą budowę o 1%, maksymalnie 10 sojuszników.",
+    "ask": "Poproś o pomoc: {building}, poziom {level}",
+    "nothing": "Wybrana wioska niczego nie buduje.",
+    "line": "{name}: {building}, poziom {level}",
+    "count": "Pomogło {n} z 10",
+    "help": "Pomóż",
+    "helpFor": "Pomóż graczowi {name}",
+    "none": "Nikt teraz nie potrzebuje pomocy."
   }
 }

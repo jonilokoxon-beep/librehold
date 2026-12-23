@@ -219,4 +219,6 @@ Members have a shared chat. A message has at most 300 characters, one account ca
 of each alliance are kept. Authors can delete their own messages; the leader and officers can delete any and can mute
 a member (officers only mute members). Chat text is not part of the world state or the action log. Whoever runs a
 server with open registration is responsible for what players write there.
+A member can ask for help with the construction their village is building now; each of up to 10 allies can take 1% of
+its duration off (at least one second), once. Recruitment cannot be helped.
 

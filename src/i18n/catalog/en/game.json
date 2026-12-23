@@ -1384,7 +1384,12 @@
     "leaderMustTransferOrDisband": "Hand over leadership first",
     "notInAlliance": "You have no alliance",
     "targetAlreadyInAlliance": "That player already has an alliance",
-    "tooManyAllianceInvites": "That player has too many invitations"
+    "tooManyAllianceInvites": "That player has too many invitations",
+    "helpNothing": "Nothing is being built there",
+    "helpAsked": "You already asked for this one",
+    "helpGiven": "You already helped",
+    "helpFull": "Enough allies have helped",
+    "helpOver": "That work is already finished"
   },
   "armory": {
     "title": "Armory",
@@ -1419,5 +1424,16 @@
     "mute": "Mute 1 h",
     "unmute": "Unmute",
     "rules": "Be decent. Your leader and officers can delete messages and mute members."
+  },
+  "allianceHelp": {
+    "title": "Help each other",
+    "intro": "Each ally can take 1% off your current construction, up to 10 allies.",
+    "ask": "Ask for help with {building} level {level}",
+    "nothing": "The selected village is not building anything.",
+    "line": "{name}: {building} level {level}",
+    "count": "{n} of 10 helped",
+    "help": "Help",
+    "helpFor": "Help {name}",
+    "none": "Nobody needs help right now."
   }
 }

@@ -614,6 +614,16 @@ export interface CommanderProgress {
   equipment?: Partial<Record<ItemSlot, string>>;
 }
 
+/** A member's open call for help with the construction job their village is building. */
+export interface AllianceHelp {
+  villageId: string;
+  jobId: string;
+  building: BuildingId;
+  level: number;
+  completesAt: number;
+  helpers: string[];
+}
+
 export type ItemSlot = "weapon" | "armor" | "standard";
 
 export interface AllianceMember {
@@ -623,6 +633,7 @@ export interface AllianceMember {
   joinedAt: number;
   /** World ms until which the member cannot write in the chat. */
   mutedUntil?: number;
+  help?: AllianceHelp;
 }
 export interface AllianceState {
   id: string;

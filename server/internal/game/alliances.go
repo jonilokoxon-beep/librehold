@@ -17,7 +17,8 @@ type AllianceMember struct {
 	Role     string   `json:"role"` // leader | officer | member
 	JoinedAt int64    `json:"joinedAt"`
 	// MutedUntil is the world ms until which the member cannot write in the alliance chat.
-	MutedUntil int64 `json:"mutedUntil,omitempty"`
+	MutedUntil int64         `json:"mutedUntil,omitempty"`
+	Help       *AllianceHelp `json:"help,omitempty"`
 }
 
 type AllianceInvite struct {

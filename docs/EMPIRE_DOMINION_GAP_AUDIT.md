@@ -27,11 +27,11 @@ The current codebase is not an empty framework. It already contains a substantia
 | System | Works today | Missing |
 |---|---|---|
 | Civilizations | choice on joining, one trait each, kept in the database | own architecture, special units, changing it |
-| Commanders | 3 commanders, recruitment, levels, 4 skills each, one leads attacks | fragments, stars, talents, equipment, secondary commander, portraits, defence |
+| Commanders | 3 commanders, recruitment, levels, 4 skills each, one leads attacks | fragments, stars, talents, secondary commander, portraits, defence |
 | Alliances | create, invite, accept, leave, kick, officers, transfer leadership | chat, territory, shared help, rallies, technology, wars, rankings |
 | Capital and world map | the inherited village view and map | new capital view, fog, resource nodes, alliance territory |
 | Armies and combat | the inherited troops, marches, battles and reports | formations, two commanders, field battles led by commanders |
-| Inventory and equipment | nothing | all of it |
+| Inventory and equipment | 7 items forged and equipped on commanders, effects in battle | drops, materials, consumables, rarity and upgrades, item art |
 | Store, premium currency, VIP, season pass, offers | nothing (design notes only) | all of it |
 | Real payments | nothing | needs an authorised provider, its credentials and replaced artwork |
 | Events and live operations | inherited quests and world news | event framework, rewards, admin tools for them |
@@ -94,5 +94,5 @@ We should keep its proven economy, city construction, marches, battle calculatio
 
 ## 6. Next block
 
-Inventory and equipment: server-owned items, obtained by playing, equipped on commanders, with their effects in the
-battle formulas. The store and season pass depend on it.
+Alliance chat with server-side rate limits and moderation tools (remove a message, mute a member), then shared help
+and territory.

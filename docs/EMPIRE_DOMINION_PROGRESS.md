@@ -192,3 +192,24 @@ The costs, requirements and percentages are first values and have not been balan
 
 Still open: fragments, stars, talents, equipment, secondary commander, portraits, commanders in defence.
 
+## Armory: inventory and equipment — 2026-12-22
+
+- Seven items in three slots, forged for resources at a required smithy level; equipped per commander; effects apply in
+  battle. Server orders `forge-item` and `equip-item`; kept in the per-player record (no migration).
+- The haul bonus cap rose from 20% to 30% so that skills plus a banner are not wasted.
+
+| Check | Result |
+|---|---|
+| `npm run format:check`, `typecheck`, `build:web` | pass |
+| `npm test` | 822 of 822 pass |
+| `go test` for game, app, memory, httpapi, security, archtest, gen, cmd | pass |
+| Postgres and Valkey adapter tests, `make e2e` | **not run**: they cannot run in this environment |
+| Running game (PostgreSQL 16, Redis) | recruit, forge, equip, move an item and a refused order: pass; state found in the database |
+| 360 px | equipment lists fit; the resource bar overflows by 9 px with five-digit stock and capacity (**open**) |
+
+The running check set the smithy, stable and resources directly in a throwaway database. Item costs and effects are
+first values, not balance-tested.
+
+Still open: item drops from battles, materials, consumables (speed-ups, resource packs), rarity and upgrading items,
+original item artwork.
+

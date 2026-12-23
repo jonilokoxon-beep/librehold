@@ -1402,7 +1402,25 @@
     "commanderSkillMaxed": "Umiejętność na maksimum",
     "itemOwned": "Ten przedmiot już masz",
     "itemNeedsSmithy": "Potrzebna Kuźnia na poziomie {level}",
-    "itemCost": "Za mało surowców"
+    "itemCost": "Za mało surowców",
+    "chatMuted": "Jesteś wyciszony",
+    "allianceFull": "Sojusz jest pełny",
+    "allianceInviteExists": "Zaproszenie już wysłane",
+    "allianceInviteMissing": "Nie ma takiego zaproszenia",
+    "allianceMissing": "Nie masz sojuszu",
+    "allianceNameOrTagTaken": "Nazwa lub skrót są zajęte",
+    "allianceNoLongerExists": "Ten sojusz już nie istnieje",
+    "alliancePermissionDenied": "Twoja ranga na to nie pozwala",
+    "allianceTargetUnavailable": "Ten gracz jest niedostępny",
+    "alreadyInAlliance": "Należysz już do sojuszu",
+    "humanStateMissing": "Mogą to robić tylko aktywni gracze",
+    "invalidAllianceName": "Nazwa musi mieć od 3 do 24 znaków",
+    "invalidAllianceTag": "Skrót musi mieć od 2 do 5 liter lub cyfr",
+    "invalidAllianceTarget": "Nie można tego zrobić z tym członkiem",
+    "leaderMustTransferOrDisband": "Najpierw przekaż przywództwo",
+    "notInAlliance": "Nie masz sojuszu",
+    "targetAlreadyInAlliance": "Ten gracz należy już do sojuszu",
+    "tooManyAllianceInvites": "Ten gracz ma zbyt wiele zaproszeń"
   },
   "armory": {
     "title": "Zbrojownia",
@@ -1425,5 +1443,17 @@
       "supply_banner": "Chorągiew taborowa",
       "war_chronicle": "Kronika wojenna"
     }
+  },
+  "chat": {
+    "title": "Czat sojuszu",
+    "empty": "Nie ma jeszcze wiadomości.",
+    "write": "Wiadomość",
+    "send": "Wyślij",
+    "delete": "Usuń",
+    "deleteOf": "Usuń wiadomość od: {name}",
+    "muted": "Oficer na razie cię wyciszył.",
+    "mute": "Wycisz na 1 h",
+    "unmute": "Cofnij wyciszenie",
+    "rules": "Zachowuj się przyzwoicie. Przywódca i oficerowie mogą usuwać wiadomości i wyciszać członków."
   }
 }

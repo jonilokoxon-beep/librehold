@@ -192,7 +192,17 @@ export type {
   Profile,
 } from "../shared/ranking/types";
 
-export type Topic = "state" | "reports" | "map" | "ranking" | "news";
+/** One alliance chat message as the server keeps it. */
+export interface ChatMessage {
+  id: number;
+  senderId: string;
+  senderName: string;
+  /** Wall ms. */
+  at: number;
+  text: string;
+}
+
+export type Topic = "state" | "reports" | "map" | "ranking" | "news" | "chat";
 
 export type LiveMessage =
   | { type: "hello"; serverTime: number; worldNow: number }

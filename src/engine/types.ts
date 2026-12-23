@@ -621,6 +621,8 @@ export interface AllianceMember {
   name: string;
   role: "leader" | "officer" | "member";
   joinedAt: number;
+  /** World ms until which the member cannot write in the chat. */
+  mutedUntil?: number;
 }
 export interface AllianceState {
   id: string;

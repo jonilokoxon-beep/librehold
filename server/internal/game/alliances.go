@@ -16,6 +16,8 @@ type AllianceMember struct {
 	Name     string   `json:"name"`
 	Role     string   `json:"role"` // leader | officer | member
 	JoinedAt int64    `json:"joinedAt"`
+	// MutedUntil is the world ms until which the member cannot write in the alliance chat.
+	MutedUntil int64 `json:"mutedUntil,omitempty"`
 }
 
 type AllianceInvite struct {
@@ -299,6 +301,31 @@ func SetAllianceOfficer(w World, actor, target PlayerID, officer bool) error {
 		member.Role = "officer"
 	} else {
 		member.Role = "member"
+	}
+	syncAlliance(w, alliance)
+	return nil
+}
+
+// AllianceMaxMuteMinutes is one week.
+const AllianceMaxMuteMinutes = 7 * 24 * 60
+
+// MuteAllianceMember silences a member in the chat for some minutes; 0 lifts it. Officers may mute members only.
+func MuteAllianceMember(w World, actor, target PlayerID, minutes int) error {
+	ah := w.Human(actor)
+	if ah == nil || ah.Alliance == nil {
+		return Rule("allianceMissing", nil)
+	}
+	alliance := cloneAlliance(ah.Alliance)
+	member := allianceMember(alliance, target)
+	if member == nil || target == actor || member.Role == "leader" {
+		return Rule("invalidAllianceTarget", nil)
+	}
+	if !allianceCanManage(alliance, actor) || (member.Role == "officer" && !allianceIsLeader(alliance, actor)) {
+		return Rule("alliancePermissionDenied", nil)
+	}
+	member.MutedUntil = 0
+	if minutes > 0 {
+		member.MutedUntil = w.Now() + int64(min(minutes, AllianceMaxMuteMinutes))*MsPerMinute
 	}
 	syncAlliance(w, alliance)
 	return nil

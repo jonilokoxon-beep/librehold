@@ -211,3 +211,12 @@ time and counts in the battles of attacks that commander leads, as it is worn wh
 effects are in `server/internal/game/items.go`. From one commander, combat never applies more than +15% attack power,
 −25% losses or +30% haul capacity.
 
+## Alliances
+
+Players found an alliance, invite others, and appoint officers; an alliance holds up to 30 members.
+
+Members have a shared chat. A message has at most 300 characters, one account can send 12 a minute, and the newest 200
+of each alliance are kept. Authors can delete their own messages; the leader and officers can delete any and can mute
+a member (officers only mute members). Chat text is not part of the world state or the action log. Whoever runs a
+server with open registration is responsible for what players write there.
+

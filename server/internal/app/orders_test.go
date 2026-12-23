@@ -70,6 +70,7 @@ func orderBodies(d *duel) map[string]string {
 		"accept-alliance-invite":       `{"allianceId":"alliance_1"}`,
 		"leave-alliance":               `{}`,
 		"kick-alliance-member":         `{"targetId":"h2"}`,
+		"mute-alliance-member":         `{"targetId":"h2","minutes":60}`,
 		"set-alliance-officer":         `{"targetId":"h2","officer":true}`,
 		"transfer-alliance-leadership": `{"targetId":"h2"}`,
 	}

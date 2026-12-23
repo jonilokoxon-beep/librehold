@@ -1366,7 +1366,25 @@
     "commanderSkillMaxed": "Skill at maximum",
     "itemOwned": "Already forged",
     "itemNeedsSmithy": "Smithy level {level} needed",
-    "itemCost": "Not enough resources"
+    "itemCost": "Not enough resources",
+    "chatMuted": "You are muted",
+    "allianceFull": "The alliance is full",
+    "allianceInviteExists": "Already invited",
+    "allianceInviteMissing": "No such invitation",
+    "allianceMissing": "You have no alliance",
+    "allianceNameOrTagTaken": "Name or tag already taken",
+    "allianceNoLongerExists": "That alliance no longer exists",
+    "alliancePermissionDenied": "Your rank doesn't allow that",
+    "allianceTargetUnavailable": "That player is not available",
+    "alreadyInAlliance": "You are already in an alliance",
+    "humanStateMissing": "Only active players can do that",
+    "invalidAllianceName": "The name needs 3–24 characters",
+    "invalidAllianceTag": "The tag needs 2–5 letters or digits",
+    "invalidAllianceTarget": "Not possible for that member",
+    "leaderMustTransferOrDisband": "Hand over leadership first",
+    "notInAlliance": "You have no alliance",
+    "targetAlreadyInAlliance": "That player already has an alliance",
+    "tooManyAllianceInvites": "That player has too many invitations"
   },
   "armory": {
     "title": "Armory",
@@ -1389,5 +1407,17 @@
       "supply_banner": "Supply banner",
       "war_chronicle": "War chronicle"
     }
+  },
+  "chat": {
+    "title": "Alliance chat",
+    "empty": "No messages yet.",
+    "write": "Message",
+    "send": "Send",
+    "delete": "Delete",
+    "deleteOf": "Delete the message from {name}",
+    "muted": "An officer has muted you for now.",
+    "mute": "Mute 1 h",
+    "unmute": "Unmute",
+    "rules": "Be decent. Your leader and officers can delete messages and mute members."
   }
 }

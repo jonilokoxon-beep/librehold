@@ -13,6 +13,7 @@ const (
 	TopicMap     = "map"
 	TopicRanking = "ranking"
 	TopicNews    = "news"
+	TopicChat    = "chat"
 )
 
 // MaxUpdateVillages caps Update.VillageIDs so a notification fits Postgres' payload limit; past it the ids

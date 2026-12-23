@@ -328,6 +328,11 @@ type allianceIDIn struct {
 	AllianceID string `json:"allianceId"`
 }
 
+type allianceMuteIn struct {
+	TargetID game.PlayerID `json:"targetId"`
+	Minutes  int           `json:"minutes"`
+}
+
 type allianceRoleIn struct {
 	TargetID game.PlayerID `json:"targetId"`
 	Officer  bool          `json:"officer"`
@@ -518,6 +523,9 @@ var orders = map[string]orderSpec{
 	}),
 	"kick-alliance-member": order(func(w WorldTx, me game.PlayerID, in allianceTargetIn) error {
 		return game.KickAllianceMember(w, me, in.TargetID)
+	}),
+	"mute-alliance-member": order(func(w WorldTx, me game.PlayerID, in allianceMuteIn) error {
+		return game.MuteAllianceMember(w, me, in.TargetID, in.Minutes)
 	}),
 	"set-alliance-officer": order(func(w WorldTx, me game.PlayerID, in allianceRoleIn) error {
 		return game.SetAllianceOfficer(w, me, in.TargetID, in.Officer)

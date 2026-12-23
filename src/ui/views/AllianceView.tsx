@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { HUMAN_ID } from "../../engine/types";
 import { useGameStore } from "../../state/gameStore";
+import { AllianceChat } from "./AllianceChat";
 import { t, useT } from "../../i18n/i18n";
 
 export function AllianceView() {
@@ -11,6 +12,7 @@ export function AllianceView() {
   const accept = useGameStore((s) => s.acceptAllianceInvite);
   const leave = useGameStore((s) => s.leaveAlliance);
   const kick = useGameStore((s) => s.kickAllianceMember);
+  const mute = useGameStore((s) => s.muteAllianceMember);
   const setOfficer = useGameStore((s) => s.setAllianceOfficer);
   const transfer = useGameStore((s) => s.transferAllianceLeadership);
   const [name, setName] = useState("");
@@ -211,6 +213,26 @@ export function AllianceView() {
                               </button>
                             </>
                           )}
+                          {(isLeader || member.role === "member") && (
+                            <button
+                              className="btn !px-2 !text-[10px]"
+                              disabled={busy}
+                              onClick={() =>
+                                void act(() =>
+                                  mute(
+                                    member.playerId,
+                                    (member.mutedUntil ?? 0) > game.now
+                                      ? 0
+                                      : 60,
+                                  ),
+                                )
+                              }
+                            >
+                              {(member.mutedUntil ?? 0) > game.now
+                                ? t("chat.unmute")
+                                : t("chat.mute")}
+                            </button>
+                          )}
                           <button
                             className="btn btn-danger !px-2 !text-[10px]"
                             disabled={busy}
@@ -261,6 +283,12 @@ export function AllianceView() {
               )}
             </div>
           </div>
+
+          <AllianceChat
+            allianceId={alliance.id}
+            canModerate={canManage}
+            muted={(ownMember?.mutedUntil ?? 0) > game.now}
+          />
         </>
       )}
     </section>

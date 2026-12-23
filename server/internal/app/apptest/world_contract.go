@@ -83,6 +83,38 @@ func RunWorldStoreContract(t *testing.T, newBackend func(t *testing.T) WorldBack
 	ctx := context.Background()
 	newStore := func(t *testing.T) app.WorldStore { return newBackend(t).Store }
 
+	t.Run("TestAllianceChat", func(t *testing.T) {
+		s := newStore(t)
+		id := createWorld(t, s, 0)
+		for _, text := range []string{"one", "two", "three"} {
+			m := &app.ChatMessage{AllianceID: "a1", SenderID: "h1", SenderName: "ala", At: 5, Text: text}
+			if err := s.AddChat(ctx, id, m, 2, nil); err != nil || m.ID == 0 {
+				t.Fatal(m.ID, err)
+			}
+		}
+		got, err := s.Chat(ctx, id, "a1", 10)
+		if err != nil || len(got) != 2 || got[0].Text != "two" || got[1].Text != "three" || got[0].SenderName != "ala" {
+			t.Fatalf("%+v %v", got, err)
+		}
+		if other, err := s.Chat(ctx, id, "a2", 10); err != nil || len(other) != 0 {
+			t.Fatalf("another alliance sees %+v %v", other, err)
+		}
+		for _, wrong := range []struct {
+			alliance string
+			sender   game.PlayerID
+		}{{"a2", ""}, {"a1", "h2"}} {
+			if err := s.DeleteChat(ctx, id, wrong.alliance, got[0].ID, wrong.sender, nil); !errors.Is(err, app.ErrNotFound) {
+				t.Fatalf("deleted as %+v: %v", wrong, err)
+			}
+		}
+		if err := s.DeleteChat(ctx, id, "a1", got[0].ID, "h1", nil); err != nil {
+			t.Fatal(err)
+		}
+		if got, _ = s.Chat(ctx, id, "a1", 10); len(got) != 1 {
+			t.Fatalf("%+v", got)
+		}
+	})
+
 	t.Run("TestCreateAndReadBack", func(t *testing.T) {
 		s := newStore(t)
 		id := createWorld(t, s, 10)

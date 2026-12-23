@@ -184,6 +184,7 @@ type Update struct {
 }
 
 type WorldStore interface {
+	ChatStore
 	// Create inserts the row and runs init in the same unit of work; returns the new world's id.
 	Create(ctx context.Context, row WorldRow, init func(WorldTx) error) (int64, error)
 	// Run locks the world, runs fn, flushes, notifies and commits. It rolls back on an error or on a

@@ -29,6 +29,7 @@ import { connectLive } from "../net/live";
 import { MapCache } from "../net/mapCache";
 import { toGameState } from "../net/toGameState";
 import type {
+  ChatMessage,
   ConquestRow,
   DailyRow,
   HostedView,
@@ -115,6 +116,15 @@ export interface GameStore {
   setActiveCommander: (id: string) => Promise<string | null>;
   recruitCommander: (id: string, villageId: string) => Promise<string | null>;
   forgeItem: (itemId: string, villageId: string) => Promise<string | null>;
+  /** Alliance chat, oldest first; the sender of your own messages is HUMAN_ID. */
+  chat: ChatMessage[];
+  loadChat: () => Promise<void>;
+  sendChat: (text: string) => Promise<string | null>;
+  deleteChat: (id: number) => Promise<string | null>;
+  muteAllianceMember: (
+    targetId: string,
+    minutes: number,
+  ) => Promise<string | null>;
   /** An empty item id takes the slot's item off. */
   equipItem: (
     commanderId: string,
@@ -450,6 +460,28 @@ export const useGameStore = create<GameStore>()(
     const quietly = (p: Promise<unknown>) => {
       p.catch(() => undefined);
     };
+    const fetchChat = coalesced(async () => {
+      const messages = await api.get<ChatMessage[]>(
+        worldPath("/alliance/messages"),
+      );
+      const me = server.state?.me ?? "";
+      set((s) => {
+        s.chat = messages.map((m) => ({
+          ...m,
+          senderId: toClientId(m.senderId, me),
+        }));
+      });
+    });
+    /** A chat write: the server's push brings the new list, and a failed one says why. */
+    const chatWrite = async (write: () => Promise<unknown>) => {
+      try {
+        await write();
+        quietly(fetchChat());
+        return null;
+      } catch (e) {
+        return errorText(e);
+      }
+    };
 
     const onLive = (m: LiveMessage) => {
       if (m.type === "hello") {
@@ -459,6 +491,7 @@ export const useGameStore = create<GameStore>()(
           quietly(fetchState());
           quietly(fetchReports(true));
           quietly(fetchNews());
+          if (get().game?.alliance) quietly(fetchChat());
         }
         server.greeted = true;
         return;
@@ -468,6 +501,7 @@ export const useGameStore = create<GameStore>()(
         if (topic === "state") quietly(fetchState());
         if (topic === "reports") quietly(fetchReports());
         if (topic === "news") quietly(fetchNews());
+        if (topic === "chat") quietly(fetchChat());
         if (topic === "map") {
           server.map?.invalidate(m.villageIds ?? ["*"]);
           set((s) => {
@@ -527,6 +561,14 @@ export const useGameStore = create<GameStore>()(
       worldName: "",
       gameNumber: null,
       stateRev: 0,
+      chat: [],
+      loadChat: () => fetchChat().catch(() => undefined),
+      sendChat: (text) =>
+        chatWrite(() => api.post(worldPath("/alliance/messages"), { text })),
+      deleteChat: (id) =>
+        chatWrite(() => api.delete(worldPath(`/alliance/messages/${id}`))),
+      muteAllianceMember: (targetId, minutes) =>
+        run("mute-alliance-member", { targetId, minutes }),
       intel: {},
       devMode:
         typeof location !== "undefined" &&

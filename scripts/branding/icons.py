@@ -31,6 +31,17 @@ def alliance() -> Image.Image:
     return img
 
 
+def store() -> Image.Image:
+    """A small stack of crowns: coins with a gold rim."""
+    img = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for x, y in ((3, 20), (3, 15), (3, 10), (16, 22), (16, 17)):
+        d.ellipse((x, y, x + 12, y + 7), fill=GOLD, outline=EDGE)
+        d.line((x + 4, y + 3, x + 8, y + 3), fill=INK)
+    return img
+
+
 if __name__ == '__main__':
     commanders().save(OUT / 'nav-commanders.png', optimize=True)
     alliance().save(OUT / 'nav-alliance.png', optimize=True)
+    store().save(OUT / 'nav-store.png', optimize=True)

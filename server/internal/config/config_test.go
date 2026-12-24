@@ -31,7 +31,7 @@ func TestConfigRefusesPlaceholderPasswords(t *testing.T) {
 
 func TestConfigDefaultsAndOverrides(t *testing.T) {
 	t.Setenv("LH_DATABASE_URL", "postgres://x")
-	for _, k := range []string{"LH_HTTP_ADDR", "LH_WEB_DIR", "LH_COOKIE_SECURE", "LH_TRUSTED_PROXIES", "LH_VALKEY_URL", "LH_ADMIN_USERNAME", "LH_ADMIN_PASSWORD", "LH_RECORD_DECISIONS"} {
+	for _, k := range []string{"LH_HTTP_ADDR", "LH_WEB_DIR", "LH_TEST_STORE", "LH_COOKIE_SECURE", "LH_TRUSTED_PROXIES", "LH_VALKEY_URL", "LH_ADMIN_USERNAME", "LH_ADMIN_PASSWORD", "LH_RECORD_DECISIONS"} {
 		t.Setenv(k, "")
 	}
 	c, err := config.Load()

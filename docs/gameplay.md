@@ -224,3 +224,9 @@ its duration off (at least one second), once. Recruitment cannot be helped.
 A member can report another's message to the server's admin, who can remove it from the report list.
 Villages of your alliance have a gold frame with its tag on the map. An alliance's tag is public. The frame has no
 effect on the rules: there is no territory yet.
+
+## Test store
+
+A server started with `LH_TEST_STORE=true` has a Store tab. Crowns are free: 200 can be claimed once in 24 hours per
+world. A supply crate (100) adds 2,000 of each resource up to the storehouse; a builders' rush (60) takes a quarter off
+what remains of the construction in progress. No money is involved anywhere. It is off by default.

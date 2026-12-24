@@ -38,6 +38,8 @@ func BalanceExport() map[string]any {
 		"COMMANDER_RULES":      CommanderRules,
 		"ITEM_ORDER":           ItemOrder,
 		"ITEM_RULES":           ItemRules,
+		"STORE_OFFER_ORDER":    StoreOfferOrder,
+		"STORE_OFFERS":         StoreOffers,
 		"UNITS":                units,
 		"COMBAT_BALANCE":       CombatBalance,
 		"UNIT_BALANCE":         UnitBalance,

@@ -14,6 +14,7 @@ export type ViewId =
   | "ranking"
   | "commanders"
   | "alliance"
+  | "store"
   | "settings";
 export type AnimationMode = "full" | "limited" | "off";
 

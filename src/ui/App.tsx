@@ -14,6 +14,7 @@ import { QuestsView } from "./views/QuestsView";
 import { SettingsView } from "./views/SettingsView";
 import { CommanderView } from "./views/CommanderView";
 import { AllianceView } from "./views/AllianceView";
+import { StoreView } from "./views/StoreView";
 import { unreadReports } from "../engine/reports";
 import { claimableQuests } from "../engine/quests";
 import { ErrorToast } from "./components/ErrorToast";
@@ -80,7 +81,9 @@ function Shell() {
         return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tab = TABS.find((t) => t.key === e.key && t.enabled);
-      if (tab) navigate(tab.id);
+      const closed =
+        tab?.id === "store" && !useGameStore.getState().game?.testStore;
+      if (tab && !closed) navigate(tab.id);
       if (e.key === ",") useGameStore.getState().switchVillage(-1);
       if (e.key === ".") useGameStore.getState().switchVillage(1);
     };
@@ -123,6 +126,7 @@ function Shell() {
         {view === "ranking" && <RankingView />}
         {view === "commanders" && <CommanderView />}
         {view === "alliance" && <AllianceView />}
+        {view === "store" && <StoreView />}
         {view === "settings" && <SettingsView />}
       </main>
       {profileId && (

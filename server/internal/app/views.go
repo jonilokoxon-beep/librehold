@@ -29,6 +29,7 @@ type PlayerState struct {
 	Intel         map[string]*game.Intel         `json:"intel"`
 	Scheduled     []*game.ScheduledSend          `json:"scheduled"`
 	Human         *game.HumanState               `json:"human"`
+	TestStore     bool                           `json:"testStore,omitempty"`
 	UnreadReports int                            `json:"unreadReports"`
 	Instant       *InstantView                   `json:"instant,omitempty"`
 	Hosted        *HostedView                    `json:"hosted,omitempty"`
@@ -196,7 +197,7 @@ func (s *Service) playerState(w WorldTx, me game.PlayerID) *PlayerState {
 	st := &PlayerState{Me: me, WorldID: row.ID, WorldName: row.Name, GameNumber: row.GameNumber, Now: w.Now(), ServerTimeMs: s.clock.NowMs(),
 		ClockOrigin: w.ClockOrigin(), Paused: row.PausedAtMs != nil, Config: *w.Config(),
 		Villages: map[string]*game.Village{}, Players: map[game.PlayerID]PublicPlayer{}, Commands: []CommandView{},
-		Intel: w.IntelOf(me), Scheduled: w.ScheduledSendsOf(me), Human: humanView(w, me), Instant: instantView(w), Hosted: hostedView(w)}
+		Intel: w.IntelOf(me), Scheduled: w.ScheduledSendsOf(me), Human: humanView(w, me), Instant: instantView(w), Hosted: hostedView(w), TestStore: s.cfg.TestStore}
 	for _, p := range w.Players() {
 		pub := publicPlayer(p)
 		if p.IsHuman {

@@ -253,3 +253,9 @@ archtest pass; checked in a running game on PostgreSQL. Not run: Postgres contra
 Alliance tags are public and allied villages are framed on the map. It is a marker only, not territory with bonuses.
 `npm test` 832 of 832, `go test` for app, httpapi and archtest pass, checked in a running game.
 
+## Test store — 2026-12-23
+
+Server-side crowns, two offers, a purchase history; only with `LH_TEST_STORE=true`. No payments of any kind. Selling
+anything would need a payment provider, its credentials and replaced artwork (`LICENSE-ART.md`). `npm test` 834 of
+834; checked in a running game on PostgreSQL. Not run: Postgres contract test, `make e2e`.
+

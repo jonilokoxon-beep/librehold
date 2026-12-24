@@ -1295,6 +1295,20 @@
     "storageLevel0": 500,
     "storageWarningRatio": 0.9
   },
+  "STORE_OFFERS": {
+    "builders_rush": {
+      "buildCut": 0.25,
+      "crowns": 60
+    },
+    "supply_crate": {
+      "crowns": 100,
+      "resources": 2000
+    }
+  },
+  "STORE_OFFER_ORDER": [
+    "supply_crate",
+    "builders_rush"
+  ],
   "UNITS": {
     "archer": {
       "attack": 15,

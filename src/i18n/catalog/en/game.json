@@ -436,6 +436,10 @@
     "alliance": {
       "label": "Alliance",
       "short": "Alliance"
+    },
+    "store": {
+      "label": "Store",
+      "short": "Store"
     }
   },
   "resourceBar": {
@@ -1389,7 +1393,11 @@
     "helpAsked": "You already asked for this one",
     "helpGiven": "You already helped",
     "helpFull": "Enough allies have helped",
-    "helpOver": "That work is already finished"
+    "helpOver": "That work is already finished",
+    "storeClosed": "The store is closed on this server",
+    "storeClaimed": "Already claimed today",
+    "storeCrowns": "Not enough crowns",
+    "storeFull": "The storehouse is already full"
   },
   "armory": {
     "title": "Armory",
@@ -1438,5 +1446,23 @@
     "help": "Help",
     "helpFor": "Help {name}",
     "none": "Nobody needs help right now."
+  },
+  "store": {
+    "title": "Store (test mode)",
+    "notice": "Test mode: crowns are free and nothing costs real money.",
+    "crowns": "Crowns: {n}",
+    "claim": "Claim {n} test crowns",
+    "claimed": "Today's test crowns are claimed.",
+    "buy": "Buy for {n}",
+    "buyOf": "Buy {name} for {n} crowns",
+    "history": "Recent purchases",
+    "offer": {
+      "supply_crate": "Supply crate",
+      "builders_rush": "Builders' rush"
+    },
+    "what": {
+      "supply_crate": "Adds {n} of each resource to the selected village, up to its storehouse.",
+      "builders_rush": "Takes {n}% off what remains of the selected village's construction."
+    }
   }
 }

@@ -83,6 +83,8 @@ export function toGameState(
   return {
     commanders: s.human.commanders ?? [],
     items: s.human.items ?? [],
+    store: s.human.store,
+    testStore: s.testStore,
     activeCommanderId: s.human.activeCommanderId ?? "",
     alliance: s.human.alliance
       ? {

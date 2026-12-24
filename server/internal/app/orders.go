@@ -7,6 +7,7 @@ import (
 	"maps"
 	"regexp"
 	"slices"
+	"strings"
 
 	"librehold/internal/game"
 )
@@ -299,6 +300,11 @@ type commanderRecruitIn struct {
 	VillageID string `json:"villageId"`
 }
 
+type storeBuyIn struct {
+	OfferID   string `json:"offerId"`
+	VillageID string `json:"villageId"`
+}
+
 type forgeItemIn struct {
 	ItemID    string `json:"itemId"`
 	VillageID string `json:"villageId"`
@@ -496,6 +502,12 @@ var orders = map[string]orderSpec{
 	"recruit-commander": order(func(w WorldTx, me game.PlayerID, in commanderRecruitIn) error {
 		return game.RecruitCommander(w, me, in.VillageID, in.ID)
 	}),
+	"store-claim": order(func(w WorldTx, me game.PlayerID, _ struct{}) error {
+		return game.ClaimTestCrowns(w, me)
+	}),
+	"store-buy": order(func(w WorldTx, me game.PlayerID, in storeBuyIn) error {
+		return game.BuyOffer(w, me, in.VillageID, in.OfferID)
+	}),
 	"forge-item": order(func(w WorldTx, me game.PlayerID, in forgeItemIn) error {
 		return game.ForgeItem(w, me, in.VillageID, in.ItemID)
 	}),
@@ -566,6 +578,9 @@ func (s *Service) Order(ctx context.Context, acct *Account, worldID int64, name 
 		var seen json.RawMessage
 		if s.cfg.RecordDecisions {
 			seen = s.observe(w, me, name, body)
+		}
+		if strings.HasPrefix(name, "store-") && !s.cfg.TestStore {
+			return game.Rule("storeClosed", nil)
 		}
 		if err := run(w, me); err != nil {
 			return err

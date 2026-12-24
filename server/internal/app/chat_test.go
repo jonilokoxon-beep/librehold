@@ -168,3 +168,10 @@ func TestAllianceTagIsPublic(t *testing.T) {
 		}
 	}
 }
+
+func TestStoreIsClosedUnlessTheHostOpensIt(t *testing.T) {
+	d := newDuel(t)
+	if err := d.order(t, ala, "store-claim", `{}`); ruleCode(err) != "storeClosed" {
+		t.Fatalf("%v", err)
+	}
+}

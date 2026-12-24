@@ -427,6 +427,7 @@ type HumanState struct {
 	Commanders        []CommanderProgress `json:"commanders,omitempty"`
 	ActiveCommanderID string              `json:"activeCommanderId,omitempty"`
 	Items             []string            `json:"items,omitempty"` // forged equipment
+	Store             *StoreState         `json:"store,omitempty"`
 	Alliance          *AllianceState      `json:"alliance,omitempty"`
 	AllianceInvites   []AllianceInvite    `json:"allianceInvites,omitempty"`
 }

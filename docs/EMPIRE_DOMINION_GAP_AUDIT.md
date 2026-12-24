@@ -32,7 +32,8 @@ The current codebase is not an empty framework. It already contains a substantia
 | Capital and world map | the inherited village view and map | new capital view, fog, resource nodes, alliance territory |
 | Armies and combat | the inherited troops, marches, battles and reports | formations, two commanders, field battles led by commanders |
 | Inventory and equipment | 7 items forged and equipped on commanders, effects in battle | drops, materials, consumables, rarity and upgrades, item art |
-| Store, premium currency, VIP, season pass, offers | nothing (design notes only) | all of it |
+| Store and premium currency | test mode only: free crowns, two offers, history | real catalogue, balance review |
+| VIP, season pass, offers | nothing | all of it |
 | Real payments | nothing | needs an authorised provider, its credentials and replaced artwork |
 | Events and live operations | inherited quests and world news | event framework, rewards, admin tools for them |
 | Tutorial for the new systems | nothing | all of it |
@@ -94,4 +95,4 @@ We should keep its proven economy, city construction, marches, battle calculatio
 
 ## 6. Next block
 
-Store in clearly labelled test mode: a server-side premium currency ledger and a catalogue, with no real payments.
+Season pass with a free track, progressed by playing.

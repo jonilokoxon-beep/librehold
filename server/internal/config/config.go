@@ -17,6 +17,7 @@ type Config struct {
 	HTTPAddr     string
 	WebDir       string
 	CookieSecure bool
+	TestStore    bool // LH_TEST_STORE: the store with free test crowns
 	// TrustedProxies are the reverse proxies whose X-Forwarded-For names the client; empty trusts none.
 	TrustedProxies []netip.Prefix
 	// ValkeyURL is where the limits are counted, shared by every server process; empty counts them in this one.
@@ -82,6 +83,9 @@ func Load() (Config, error) {
 		return c, errors.New("LH_DATABASE_URL is required")
 	}
 	var err error
+	if c.TestStore, err = boolEnv("LH_TEST_STORE", false); err != nil {
+		return c, err
+	}
 	if c.CookieSecure, err = boolEnv("LH_COOKIE_SECURE", true); err != nil {
 		return c, err
 	}

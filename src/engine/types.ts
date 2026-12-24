@@ -626,6 +626,12 @@ export interface AllianceHelp {
   helpers: string[];
 }
 
+export interface StoreState {
+  crowns: number;
+  claimedAt?: number;
+  purchases?: { offer: string; crowns: number; at: number }[];
+}
+
 export type ItemSlot = "weapon" | "armor" | "standard";
 
 export interface AllianceMember {
@@ -656,6 +662,9 @@ export interface AllianceInvite {
 export interface GameState {
   commanders?: CommanderProgress[];
   activeCommanderId?: string;
+  /** The server offers the test store, and what the player has in it. */
+  testStore?: boolean;
+  store?: StoreState;
   /** Forged equipment. */
   items?: string[];
   alliance?: AllianceState | null;

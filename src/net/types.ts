@@ -15,6 +15,7 @@ import type {
   QuestState,
   Report,
   ScheduledSend,
+  StoreState,
   TraderState,
   UnitId,
   Village,
@@ -42,6 +43,7 @@ export interface CommanderProgress {
 }
 
 export interface HumanState {
+  store?: StoreState;
   items?: string[];
   commanders?: CommanderProgress[];
   activeCommanderId?: string;
@@ -148,6 +150,7 @@ export interface InstantView {
 }
 
 export interface PlayerState {
+  testStore?: boolean;
   me: PlayerId;
   worldId: number;
   worldName: string;

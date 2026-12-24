@@ -123,6 +123,8 @@ export interface GameStore {
   deleteChat: (id: number) => Promise<string | null>;
   reportChat: (id: number) => Promise<string | null>;
   requestAllianceHelp: (villageId: string) => Promise<string | null>;
+  claimTestCrowns: () => Promise<string | null>;
+  buyOffer: (offerId: string, villageId: string) => Promise<string | null>;
   helpAlly: (targetId: string) => Promise<string | null>;
   muteAllianceMember: (
     targetId: string,
@@ -570,6 +572,9 @@ export const useGameStore = create<GameStore>()(
         chatWrite(() => api.post(worldPath("/alliance/messages"), { text })),
       deleteChat: (id) =>
         chatWrite(() => api.delete(worldPath(`/alliance/messages/${id}`))),
+      claimTestCrowns: () => run("store-claim", {}),
+      buyOffer: (offerId, villageId) =>
+        run("store-buy", { offerId, villageId }),
       requestAllianceHelp: (villageId) =>
         run("request-alliance-help", { villageId }),
       helpAlly: (targetId) => run("help-ally", { targetId }),

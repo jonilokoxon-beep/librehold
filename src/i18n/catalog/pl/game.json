@@ -464,6 +464,10 @@
     "alliance": {
       "label": "Sojusz",
       "short": "Sojusz"
+    },
+    "store": {
+      "label": "Sklep",
+      "short": "Sklep"
     }
   },
   "resourceBar": {
@@ -1425,7 +1429,11 @@
     "helpAsked": "Już o to poprosiłeś",
     "helpGiven": "Już pomogłeś",
     "helpFull": "Pomogło już wystarczająco sojuszników",
-    "helpOver": "Ta praca jest już skończona"
+    "helpOver": "Ta praca jest już skończona",
+    "storeClosed": "Sklep na tym serwerze jest zamknięty",
+    "storeClaimed": "Dzisiaj już odebrane",
+    "storeCrowns": "Za mało koron",
+    "storeFull": "Spichlerz jest już pełny"
   },
   "armory": {
     "title": "Zbrojownia",
@@ -1474,5 +1482,23 @@
     "help": "Pomóż",
     "helpFor": "Pomóż graczowi {name}",
     "none": "Nikt teraz nie potrzebuje pomocy."
+  },
+  "store": {
+    "title": "Sklep (tryb testowy)",
+    "notice": "Tryb testowy: korony są darmowe i nic nie kosztuje prawdziwych pieniędzy.",
+    "crowns": "Korony: {n}",
+    "claim": "Odbierz {n} testowych koron",
+    "claimed": "Dzisiejsze testowe korony są już odebrane.",
+    "buy": "Kup za {n}",
+    "buyOf": "Kup: {name} za {n} koron",
+    "history": "Ostatnie zakupy",
+    "offer": {
+      "supply_crate": "Skrzynia zaopatrzenia",
+      "builders_rush": "Zryw budowniczych"
+    },
+    "what": {
+      "supply_crate": "Dodaje po {n} każdego surowca do wybranej wioski, do pojemności spichlerza.",
+      "builders_rush": "Skraca o {n}% to, co zostało z budowy w wybranej wiosce."
+    }
   }
 }

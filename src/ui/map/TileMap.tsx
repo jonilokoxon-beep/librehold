@@ -164,6 +164,14 @@ function Tile({
       onClick={() => onSelect(x, y, t.kind === "village")}
     >
       <TileArt village={village} dot={dot} tw={tw} th={th} />
+      {t.kind === "village" && t.ally && (
+        <span
+          className="pointer-events-none absolute inset-0 border-2 border-gold text-[9px] leading-none font-bold text-gold"
+          data-ally
+        >
+          {t.allianceTag}
+        </span>
+      )}
     </div>
   );
 }

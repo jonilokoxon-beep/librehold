@@ -81,6 +81,8 @@ type PublicPlayer struct {
 	Points     int               `json:"points"`
 	VillageIDs []string          `json:"villageIds"`
 	IsBot      bool              `json:"isBot"`
+	// AllianceTag is public: allies are marked on everyone's map.
+	AllianceTag string `json:"allianceTag,omitempty"`
 }
 
 func publicPlayer(p *game.Player) PublicPlayer {
@@ -196,7 +198,13 @@ func (s *Service) playerState(w WorldTx, me game.PlayerID) *PlayerState {
 		Villages: map[string]*game.Village{}, Players: map[game.PlayerID]PublicPlayer{}, Commands: []CommandView{},
 		Intel: w.IntelOf(me), Scheduled: w.ScheduledSendsOf(me), Human: humanView(w, me), Instant: instantView(w), Hosted: hostedView(w)}
 	for _, p := range w.Players() {
-		st.Players[p.ID] = publicPlayer(p)
+		pub := publicPlayer(p)
+		if p.IsHuman {
+			if a := game.AllianceOf(w.Human(p.ID)); a != nil {
+				pub.AllianceTag = a.Tag
+			}
+		}
+		st.Players[p.ID] = pub
 	}
 	if st.Scheduled == nil {
 		st.Scheduled = []*game.ScheduledSend{}

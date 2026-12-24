@@ -1,5 +1,5 @@
 import { hashSeed } from "../../engine/rng";
-import type { GameState } from "../../engine/types";
+import { HUMAN_ID, type GameState } from "../../engine/types";
 import type { TileInfo } from "../../engine/world";
 import { mapCache } from "../../state/gameStore";
 
@@ -22,6 +22,10 @@ export function tileAt(g: GameState, x: number, y: number): TileInfo {
       ownerIsBot: owner ? !owner.isHuman : undefined,
       ownerStatus: owner?.status ?? null,
       ownerColor: owner?.color,
+      allianceTag: owner?.allianceTag,
+      ally:
+        !!owner?.allianceTag &&
+        owner.allianceTag === g.players[HUMAN_ID]?.allianceTag,
       name: known.name,
       points: known.points,
       bonus: known.bonus,

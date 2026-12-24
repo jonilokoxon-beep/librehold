@@ -366,6 +366,8 @@ export interface Player {
   protectedUntil: number;
   joinAt: number;
   status: PlayerStatus;
+  /** Public: humans in an alliance. */
+  allianceTag?: string;
   /** Bots only. */
   brain?: BotBrain;
   /** Points from the last hourly ranking recount (public). */

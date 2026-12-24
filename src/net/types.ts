@@ -65,6 +65,7 @@ export interface PublicPlayer {
   points: number;
   villageIds: string[];
   isBot: boolean;
+  allianceTag?: string;
 }
 
 /** A command as this player sees it: someone else's command coming at them has no `units`. */

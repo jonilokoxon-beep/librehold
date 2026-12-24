@@ -155,3 +155,16 @@ func TestReportedChatMessageReachesTheAdminWhoRemovesIt(t *testing.T) {
 		t.Fatalf("still there: %+v", got)
 	}
 }
+
+func TestAllianceTagIsPublic(t *testing.T) {
+	d := allied(t)
+	st, err := d.svc.State(context.Background(), ala, d.world)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []game.PlayerID{"h1", "h2"} {
+		if got := st.Players[id].AllianceTag; got != "DAWN" {
+			t.Fatalf("%s: %q", id, got)
+		}
+	}
+}

@@ -27,6 +27,7 @@ function publicAsPlayer(p: PlayerState["players"][string], id: string): Player {
     joinAt: 0,
     status: p.status,
     points: p.points,
+    allianceTag: p.allianceTag,
     history: { hourly: [], daily: [] },
   };
 }
@@ -60,6 +61,7 @@ export function toGameState(
   }
   players[HUMAN_ID] = {
     ...players[HUMAN_ID],
+    allianceTag: s.players[me]?.allianceTag,
     ...s.player,
     id: HUMAN_ID,
     isHuman: true,

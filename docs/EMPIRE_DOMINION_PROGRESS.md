@@ -247,3 +247,9 @@ Still open: help for recruitment, rewards for helping.
 A member reports another's message; the server copies it into the admin's existing report list, where the admin can
 erase the message (migration `0018_chat_reports.sql`). `npm test` 831 of 831; `go test` for app, memory, httpapi and
 archtest pass; checked in a running game on PostgreSQL. Not run: Postgres contract test, `make e2e`.
+
+## Allies on the map — 2026-12-23
+
+Alliance tags are public and allied villages are framed on the map. It is a marker only, not territory with bonuses.
+`npm test` 832 of 832, `go test` for app, httpapi and archtest pass, checked in a running game.
+

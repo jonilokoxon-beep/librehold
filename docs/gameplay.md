@@ -222,3 +222,5 @@ server with open registration is responsible for what players write there.
 A member can ask for help with the construction their village is building now; each of up to 10 allies can take 1% of
 its duration off (at least one second), once. Recruitment cannot be helped.
 A member can report another's message to the server's admin, who can remove it from the report list.
+Villages of your alliance have a gold frame with its tag on the map. An alliance's tag is public. The frame has no
+effect on the rules: there is no territory yet.

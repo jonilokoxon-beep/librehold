@@ -21,6 +21,9 @@ export type TileInfo =
       ownerName?: string;
       ownerStatus: PlayerStatus | null;
       ownerColor?: string;
+      /** The owner's alliance tag, and whether it is the player's own alliance. */
+      allianceTag?: string;
+      ally?: boolean;
       ownerIsBot?: boolean;
       name: string;
       points: number;

@@ -224,7 +224,7 @@ func RunAccountStoreContract(t *testing.T, newStore func(t *testing.T) app.Accou
 			t.Fatal(err)
 		}
 		mine := &app.ProblemReport{CreatedAt: t0, Kind: "bug", Text: "The map does not load", AccountID: ala.ID,
-			WorldID: 4, WorldName: "Game #4", Screen: "map", Build: "abc123", UserAgent: "Firefox"}
+			WorldID: 4, WorldName: "Game #4", Screen: "map", Build: "abc123", UserAgent: "Firefox", ChatID: 7}
 		visitor := &app.ProblemReport{CreatedAt: t0.Add(time.Minute), Kind: "question", Text: "How do I start?", Email: "x@y.pl"}
 		for _, r := range []*app.ProblemReport{mine, visitor} {
 			if err := s.AddProblemReport(ctx, r); err != nil {
@@ -244,7 +244,7 @@ func RunAccountStoreContract(t *testing.T, newStore func(t *testing.T) app.Accou
 			t.Fatalf("visitor's %+v", v)
 		}
 		if m.ID != mine.ID || m.Username != "Ala" || m.AccountID != ala.ID || m.Kind != "bug" || m.Text != mine.Text ||
-			m.WorldID != 4 || m.WorldName != "Game #4" || m.Screen != "map" || m.Build != "abc123" || m.UserAgent != "Firefox" {
+			m.WorldID != 4 || m.WorldName != "Game #4" || m.Screen != "map" || m.Build != "abc123" || m.UserAgent != "Firefox" || m.ChatID != 7 || v.ChatID != 0 {
 			t.Fatalf("Ala's %+v", m)
 		}
 		if one, err := s.ProblemReports(ctx, 1); err != nil || len(one) != 1 || one[0].ID != visitor.ID {

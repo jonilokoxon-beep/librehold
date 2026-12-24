@@ -1423,7 +1423,10 @@
     "muted": "An officer has muted you for now.",
     "mute": "Mute 1 h",
     "unmute": "Unmute",
-    "rules": "Be decent. Your leader and officers can delete messages and mute members."
+    "rules": "Be decent. Your leader and officers can delete messages and mute members.",
+    "report": "Report",
+    "reportOf": "Report the message from {name}",
+    "reported": "Reported"
   },
   "allianceHelp": {
     "title": "Help each other",

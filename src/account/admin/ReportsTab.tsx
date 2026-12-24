@@ -12,6 +12,8 @@ export function ReportsTab() {
   const t = useT();
   const [list, setList] = useState<ProblemReport[] | null>(null);
   const [error, setError] = useState("");
+  const [removed, setRemoved] = useState<number[]>([]);
+  const [removeError, setRemoveError] = useState("");
   const load = useCallback(() => {
     adminApi.problemReports().then(setList, (err) => setError(errorText(err)));
   }, []);
@@ -22,6 +24,15 @@ export function ReportsTab() {
       load();
     } catch (err) {
       setError(errorText(err));
+    }
+  };
+  const removeMessage = async (id: number) => {
+    try {
+      await adminApi.removeReportedChat(id);
+      setRemoved((ids) => [...ids, id]);
+      setRemoveError("");
+    } catch (err) {
+      setRemoveError(errorText(err));
     }
   };
   const date = new Intl.DateTimeFormat(getLocale(), {
@@ -38,60 +49,77 @@ export function ReportsTab() {
   if (list.length === 0)
     return <p className="muted">{t("admin.reports.empty")}</p>;
   return (
-    <table className="reports-table">
-      <thead>
-        <tr>
-          {["date", "kind", "sender", "world", "text", "email", "status"].map(
-            (k) => (
-              <th key={k}>{t(`admin.reports.${k}`)}</th>
-            ),
-          )}
-        </tr>
-      </thead>
-      <tbody>
-        {list.map((r) => (
-          <tr key={r.id}>
-            <td>{date.format(new Date(r.createdAt))}</td>
-            <td>
-              {REPORT_KIND_KEYS[r.kind as ReportKind]
-                ? t(REPORT_KIND_KEYS[r.kind as ReportKind])
-                : r.kind}
-            </td>
-            <td>{r.username || t("admin.reports.visitor")}</td>
-            <td>{r.worldName || (r.worldId ?? "")}</td>
-            <td>
-              <span className="report-text">{r.text}</span>
-              {(r.screen || r.build || r.userAgent) && (
-                <details>
-                  <summary>{t("admin.reports.details")}</summary>
-                  <div>{r.screen}</div>
-                  <div>{r.build}</div>
-                  <div>{r.userAgent}</div>
-                </details>
-              )}
-            </td>
-            <td>{r.email}</td>
-            <td>
-              <select
-                value={r.status}
-                aria-label={t("admin.reports.status")}
-                onChange={(e) =>
-                  void setStatus(
-                    r.id,
-                    e.target.value as ProblemReport["status"],
-                  )
-                }
-              >
-                {STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {t(`admin.reports.statuses.${s}`)}
-                  </option>
-                ))}
-              </select>
-            </td>
+    <>
+      {removeError && (
+        <p className="error" role="alert">
+          {removeError}
+        </p>
+      )}
+      <table className="reports-table">
+        <thead>
+          <tr>
+            {["date", "kind", "sender", "world", "text", "email", "status"].map(
+              (k) => (
+                <th key={k}>{t(`admin.reports.${k}`)}</th>
+              ),
+            )}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {list.map((r) => (
+            <tr key={r.id}>
+              <td>{date.format(new Date(r.createdAt))}</td>
+              <td>
+                {REPORT_KIND_KEYS[r.kind as ReportKind]
+                  ? t(REPORT_KIND_KEYS[r.kind as ReportKind])
+                  : r.kind}
+              </td>
+              <td>{r.username || t("admin.reports.visitor")}</td>
+              <td>{r.worldName || (r.worldId ?? "")}</td>
+              <td>
+                <span className="report-text">{r.text}</span>
+                {r.chatId &&
+                  (removed.includes(r.id) ? (
+                    <div className="muted">{t("admin.reports.removed")}</div>
+                  ) : (
+                    <div>
+                      <button type="button" onClick={() => removeMessage(r.id)}>
+                        {t("admin.reports.removeMessage")}
+                      </button>
+                    </div>
+                  ))}
+                {(r.screen || r.build || r.userAgent) && (
+                  <details>
+                    <summary>{t("admin.reports.details")}</summary>
+                    <div>{r.screen}</div>
+                    <div>{r.build}</div>
+                    <div>{r.userAgent}</div>
+                  </details>
+                )}
+              </td>
+              <td>{r.email}</td>
+              <td>
+                <select
+                  value={r.status}
+                  aria-label={t("admin.reports.status")}
+                  onChange={(e) =>
+                    void setStatus(
+                      r.id,
+                      e.target.value as ProblemReport["status"],
+                    )
+                  }
+                >
+                  {STATUSES.map((s) => (
+                    <option key={s} value={s}>
+                      {t(`admin.reports.statuses.${s}`)}
+                    </option>
+                  ))}
+                </select>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }

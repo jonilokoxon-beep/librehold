@@ -1459,7 +1459,10 @@
     "muted": "Oficer na razie cię wyciszył.",
     "mute": "Wycisz na 1 h",
     "unmute": "Cofnij wyciszenie",
-    "rules": "Zachowuj się przyzwoicie. Przywódca i oficerowie mogą usuwać wiadomości i wyciszać członków."
+    "rules": "Zachowuj się przyzwoicie. Przywódca i oficerowie mogą usuwać wiadomości i wyciszać członków.",
+    "report": "Zgłoś",
+    "reportOf": "Zgłoś wiadomość od: {name}",
+    "reported": "Zgłoszono"
   },
   "allianceHelp": {
     "title": "Wzajemna pomoc",

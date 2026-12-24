@@ -48,15 +48,21 @@ func (s *Worlds) Chat(_ context.Context, worldID int64, allianceID string, limit
 func (s *Worlds) DeleteChat(_ context.Context, worldID int64, allianceID string, id int64, sender game.PlayerID,
 	notify []game.PlayerID) error {
 	s.chats.mu.Lock()
-	room := chatRoom{worldID, allianceID}
-	all := s.chats.byRoom[room]
-	i := slices.IndexFunc(all, func(m app.ChatMessage) bool { return m.ID == id && (sender == "" || m.SenderID == sender) })
-	if i < 0 {
-		s.chats.mu.Unlock()
+	found := false
+	for room, all := range s.chats.byRoom {
+		if room.world != worldID || (allianceID != "" && room.alliance != allianceID) {
+			continue
+		}
+		i := slices.IndexFunc(all, func(m app.ChatMessage) bool { return m.ID == id && (sender == "" || m.SenderID == sender) })
+		if i >= 0 {
+			s.chats.byRoom[room], found = slices.Delete(all, i, i+1), true
+			break
+		}
+	}
+	s.chats.mu.Unlock()
+	if !found {
 		return app.ErrNotFound
 	}
-	s.chats.byRoom[room] = slices.Delete(all, i, i+1)
-	s.chats.mu.Unlock()
 	s.chatChanged(worldID, notify)
 	return nil
 }

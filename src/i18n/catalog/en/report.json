@@ -47,7 +47,9 @@
         "new": "new",
         "read": "read",
         "done": "done"
-      }
+      },
+      "removeMessage": "Remove message",
+      "removed": "Message removed"
     }
   },
   "privacy": {

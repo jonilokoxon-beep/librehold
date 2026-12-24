@@ -122,3 +122,36 @@ func TestAllianceChatIsRateLimited(t *testing.T) {
 		t.Fatalf("no limit: %v", err)
 	}
 }
+
+func TestReportedChatMessageReachesTheAdminWhoRemovesIt(t *testing.T) {
+	d := allied(t)
+	ctx := context.Background()
+	if err := d.svc.SendAllianceChat(ctx, bartek, d.world, "something vile"); err != nil {
+		t.Fatal(err)
+	}
+	got, _ := d.svc.AllianceChat(ctx, ala, d.world)
+	if err := d.svc.ReportAllianceChat(ctx, bartek, d.world, got[0].ID); !errors.Is(err, app.ErrNotFound) {
+		t.Fatalf("reported their own: %v", err)
+	}
+	if err := d.svc.ReportAllianceChat(ctx, ala, d.world, got[0].ID+1); !errors.Is(err, app.ErrNotFound) {
+		t.Fatalf("reported nothing: %v", err)
+	}
+	if err := d.svc.ReportAllianceChat(ctx, ala, d.world, got[0].ID); err != nil {
+		t.Fatal(err)
+	}
+	admin := &app.Account{ID: 99, IsAdmin: true}
+	list, err := d.svc.ProblemReports(ctx, admin)
+	if err != nil || len(list) != 1 || list[0].Kind != "player" || list[0].ChatID != got[0].ID ||
+		!strings.Contains(list[0].Text, "something vile") || !strings.Contains(list[0].Text, "h2") {
+		t.Fatalf("%+v %v", list, err)
+	}
+	if err := d.svc.RemoveReportedChat(ctx, bartek, list[0].ID); !errors.Is(err, app.ErrForbidden) {
+		t.Fatalf("a player used the admin action: %v", err)
+	}
+	if err := d.svc.RemoveReportedChat(ctx, admin, list[0].ID); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ = d.svc.AllianceChat(ctx, ala, d.world); len(got) != 0 {
+		t.Fatalf("still there: %+v", got)
+	}
+}

@@ -241,3 +241,9 @@ Still open: a way for players to report a message, a server admin view of chats,
 
 Still open: help for recruitment, rewards for helping.
 
+
+## Chat reports — 2026-12-23
+
+A member reports another's message; the server copies it into the admin's existing report list, where the admin can
+erase the message (migration `0018_chat_reports.sql`). `npm test` 831 of 831; `go test` for app, memory, httpapi and
+archtest pass; checked in a running game on PostgreSQL. Not run: Postgres contract test, `make e2e`.

@@ -47,7 +47,9 @@
         "new": "nowe",
         "read": "przeczytane",
         "done": "zamknięte"
-      }
+      },
+      "removeMessage": "Usuń wiadomość",
+      "removed": "Wiadomość usunięta"
     }
   },
   "privacy": {

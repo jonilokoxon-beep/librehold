@@ -23,6 +23,8 @@ export const adminApi = {
   resumeWorld: (id: number) =>
     call<void>("POST", `/api/v1/admin/worlds/${id}/resume`),
   problemReports: () => call<ProblemReport[]>("GET", "/api/v1/admin/reports"),
+  removeReportedChat: (id: number) =>
+    call<void>("DELETE", `/api/v1/admin/reports/${id}/message`),
   setProblemReportStatus: (id: number, status: "new" | "read" | "done") =>
     call<void>("PATCH", `/api/v1/admin/reports/${id}`, { status }),
 };

@@ -17,6 +17,8 @@ export function AllianceChat({
   const load = useGameStore((s) => s.loadChat);
   const send = useGameStore((s) => s.sendChat);
   const remove = useGameStore((s) => s.deleteChat);
+  const report = useGameStore((s) => s.reportChat);
+  const [reported, setReported] = useState<number[]>([]);
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -51,6 +53,22 @@ export function AllianceChat({
                 <br />
                 {m.text}
               </p>
+              {m.senderId !== HUMAN_ID &&
+                (reported.includes(m.id) ? (
+                  <span className="text-muted">{t("chat.reported")}</span>
+                ) : (
+                  <button
+                    className="btn !px-2 !text-[10px]"
+                    aria-label={t("chat.reportOf", { name: m.senderName })}
+                    onClick={async () => {
+                      const failed = await report(m.id);
+                      setError(failed);
+                      if (!failed) setReported((ids) => [...ids, m.id]);
+                    }}
+                  >
+                    {t("chat.report")}
+                  </button>
+                ))}
               {(canModerate || m.senderId === HUMAN_ID) && (
                 <button
                   className="btn !px-2 !text-[10px]"

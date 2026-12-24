@@ -230,6 +230,7 @@ export interface ProblemReport {
   build: string;
   userAgent: string;
   status: "new" | "read" | "done";
+  chatId?: number;
   closedAt?: string;
 }
 export interface LiveStrip {

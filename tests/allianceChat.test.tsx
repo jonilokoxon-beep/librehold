@@ -1,6 +1,12 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { HUMAN_ID } from "../src/engine/types";
 import { setLocale } from "../src/i18n/i18n";
 import { errorMessage } from "../src/i18n/names";
@@ -49,6 +55,20 @@ describe("alliance chat", () => {
   it("lets an officer delete anyone's", () => {
     chat(true);
     expect(screen.getAllByRole("button", { name: /^Delete/ })).toHaveLength(2);
+  });
+
+  it("reports only other members' messages", async () => {
+    const reportChat = vi.fn(async () => null);
+    chat(false);
+    act(() => useGameStore.setState({ reportChat }));
+    expect(
+      screen.queryByRole("button", { name: "Report the message from me" }),
+    ).toBeNull();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Report the message from bartek" }),
+    );
+    expect(reportChat).toHaveBeenCalledWith(2);
+    expect(await screen.findByText("Reported")).toBeTruthy();
   });
 
   it("sends what was typed", () => {

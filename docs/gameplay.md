@@ -221,4 +221,4 @@ a member (officers only mute members). Chat text is not part of the world state 
 server with open registration is responsible for what players write there.
 A member can ask for help with the construction their village is building now; each of up to 10 allies can take 1% of
 its duration off (at least one second), once. Recruitment cannot be helped.
-
+A member can report another's message to the server's admin, who can remove it from the report list.

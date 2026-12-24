@@ -1,3 +1,3 @@
 {
-  "privacyChat": "Wiadomości z czatu sojuszu są zapisywane na serwerze razem z twoim pseudonimem: 200 najnowszych w każdym sojuszu, do czasu ich usunięcia lub usunięcia świata, także gdy wcześniej usuniesz konto. W grze czyta je twój sojusz, a osoba prowadząca serwer ma dostęp do bazy danych."
+  "privacyChat": "Wiadomości z czatu sojuszu są zapisywane na serwerze razem z twoim pseudonimem: 200 najnowszych w każdym sojuszu, do czasu ich usunięcia lub usunięcia świata, także gdy wcześniej usuniesz konto. W grze czyta je twój sojusz, a osoba prowadząca serwer ma dostęp do bazy danych. Zgłoszona wiadomość jest kopiowana do administratora serwera i przechowywana razem ze zgłoszeniem."
 }

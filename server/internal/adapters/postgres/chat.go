@@ -51,7 +51,7 @@ func (s *Worlds) DeleteChat(ctx context.Context, worldID int64, allianceID strin
 	notify []game.PlayerID) error {
 	return pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
 		tag, err := tx.Exec(ctx, `delete from alliance_messages
-			where world_id = $1 and alliance_id = $2 and id = $3 and ($4 = '' or sender_id = $4)`,
+			where world_id = $1 and ($2 = '' or alliance_id = $2) and id = $3 and ($4 = '' or sender_id = $4)`,
 			worldID, allianceID, id, string(sender))
 		if err != nil {
 			return err

@@ -2,6 +2,9 @@ package app
 
 import (
 	"context"
+	"errors"
+	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -35,7 +38,8 @@ type ChatStore interface {
 	AddChat(ctx context.Context, worldID int64, m *ChatMessage, keep int, notify []game.PlayerID) error
 	// Chat is the alliance's newest messages, oldest first.
 	Chat(ctx context.Context, worldID int64, allianceID string, limit int) ([]ChatMessage, error)
-	// DeleteChat erases one message; a non-empty sender limits it to that player's own. ErrNotFound otherwise.
+	// DeleteChat erases one message; a non-empty sender limits it to that player's own, and an empty alliance, for
+	// the admin, matches any. ErrNotFound otherwise.
 	DeleteChat(ctx context.Context, worldID int64, allianceID string, id int64, sender game.PlayerID, notify []game.PlayerID) error
 }
 
@@ -130,4 +134,52 @@ func (s *Service) DeleteAllianceChat(ctx context.Context, acct *Account, worldID
 		only = ""
 	}
 	return s.worlds.DeleteChat(ctx, worldID, c.alliance, id, only, c.members)
+}
+
+// ReportAllianceChat sends a copy of another member's message to the admin. The server writes the copy, so a reporter
+// cannot put words in anyone's mouth.
+func (s *Service) ReportAllianceChat(ctx context.Context, acct *Account, worldID, id int64) error {
+	c, err := s.chatter(ctx, acct, worldID)
+	if err != nil {
+		return err
+	}
+	list, err := s.worlds.Chat(ctx, worldID, c.alliance, ChatKeep)
+	if err != nil {
+		return err
+	}
+	i := slices.IndexFunc(list, func(m ChatMessage) bool { return m.ID == id && m.SenderID != c.me })
+	if i < 0 {
+		return ErrNotFound
+	}
+	key := "chat:" + strconv.FormatInt(acct.ID, 10)
+	switch ok, err := s.take(ctx, reportLimit, key); {
+	case err != nil:
+		return err
+	case !ok:
+		return ErrTooManyReports
+	}
+	r := &ProblemReport{CreatedAt: s.wall(), Kind: "player", AccountID: acct.ID, WorldID: worldID, ChatID: id,
+		Screen: "alliance chat",
+		Text:   fmt.Sprintf("Reported chat message by %s (%s):\n%s", list[i].SenderName, list[i].SenderID, list[i].Text)}
+	if row, err := s.worlds.Get(ctx, worldID); err == nil {
+		r.WorldName = row.Name
+	}
+	if err := s.accounts.AddProblemReport(ctx, r); err != nil {
+		return errors.Join(err, s.giveBack(ctx, reportLimit, key))
+	}
+	return nil
+}
+
+// RemoveReportedChat lets the admin erase the message a report is about.
+func (s *Service) RemoveReportedChat(ctx context.Context, actor *Account, reportID int64) error {
+	list, err := s.ProblemReports(ctx, actor)
+	if err != nil {
+		return err
+	}
+	for _, r := range list {
+		if r.ID == reportID && r.ChatID != 0 {
+			return s.worlds.DeleteChat(ctx, r.WorldID, "", r.ChatID, "", nil)
+		}
+	}
+	return ErrNotFound
 }

@@ -627,6 +627,8 @@ export interface AllianceHelp {
 }
 
 export interface StoreState {
+  owned?: string[];
+  bonusUsed?: boolean;
   crowns: number;
   spent?: number;
   claimedAt?: number;

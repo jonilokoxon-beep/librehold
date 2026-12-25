@@ -269,3 +269,8 @@ payments. `npm test` 837 of 837. Not checked in a running game; Postgres contrac
 
 Three rotating events with server-side progress and claims (orders `join-challenge`, `claim-challenge`), shown in
 Quests. No new migration. Not run: Postgres contract test, `make e2e`.
+
+## Starter pack and first purchase — 2026-12-25
+
+One-time offer and a first-purchase bonus in the test store. Added `docker-compose.play.yml` and `docs/COMO_PROBAR.md`
+to play the branch locally. The image build was not run (Docker Hub unreachable); `docker compose config` passes.

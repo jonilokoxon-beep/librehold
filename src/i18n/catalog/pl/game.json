@@ -1441,7 +1441,8 @@
     "eventJoined": "Bierzesz już udział",
     "eventNotJoined": "Najpierw dołącz do wydarzenia",
     "eventNotReached": "Cel to {n}",
-    "eventClaimed": "Już odebrane"
+    "eventClaimed": "Już odebrane",
+    "storeOnce": "Już kupione; można kupić tylko raz"
   },
   "armory": {
     "title": "Zbrojownia",
@@ -1503,14 +1504,18 @@
     "offer": {
       "supply_crate": "Skrzynia zaopatrzenia",
       "builders_rush": "Zryw budowniczych",
-      "season_pass": "Przepustka sezonowa"
+      "season_pass": "Przepustka sezonowa",
+      "starter_pack": "Pakiet startowy"
     },
     "what": {
       "supply_crate": "Dodaje po {n} każdego surowca do wybranej wioski, do pojemności spichlerza.",
-      "builders_rush": "Skraca o {n}% to, co zostało z budowy w wybranej wiosce."
+      "builders_rush": "Skraca o {n}% to, co zostało z budowy w wybranej wiosce.",
+      "starter_pack": "Dodaje po {n} każdego surowca do wybranej wioski, do pojemności spichlerza. Tylko raz."
     },
     "vip": "Poziom VIP {level}: {n}% taniej w sklepie.",
-    "vipNext": "Wydaj jeszcze {n} koron, aby zdobyć następny poziom."
+    "vipNext": "Wydaj jeszcze {n} koron, aby zdobyć następny poziom.",
+    "firstBonus": "Przy pierwszym zakupie dostaniesz dodatkowo po {n} surowców.",
+    "owned": "Kupione"
   },
   "season": {
     "title": "Przepustka sezonowa",

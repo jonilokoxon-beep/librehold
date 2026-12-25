@@ -68,3 +68,28 @@ func TestBuildersRush(t *testing.T) {
 		t.Fatalf("event %d %v", at, ok)
 	}
 }
+
+func TestStarterPackOnceAndFirstPurchaseBonus(t *testing.T) {
+	w, v := gametest.NewTestWorld(1)
+	me := game.PlayerID(v.OwnerID)
+	v.Resources = game.Resources{}
+	w.Human(me).Store = &game.StoreState{Crowns: 1000}
+	pack := game.StoreOffers["starter_pack"]
+	if err := game.BuyOffer(w, me, v.ID, "starter_pack"); err != nil {
+		t.Fatal(err)
+	}
+	want := min(pack.Resources+game.FirstPurchaseBonus, game.VillageStorageCapacity(v))
+	if v.Resources.Wood != want {
+		t.Fatalf("got %+v, want %v", v.Resources, want)
+	}
+	v.Resources = game.Resources{}
+	if err := game.BuyOffer(w, me, v.ID, "starter_pack"); err == nil {
+		t.Fatal("bought the starter pack twice")
+	}
+	if err := game.BuyOffer(w, me, v.ID, "supply_crate"); err != nil {
+		t.Fatal(err)
+	}
+	if v.Resources.Wood != min(game.StoreOffers["supply_crate"].Resources, game.VillageStorageCapacity(v)) {
+		t.Fatalf("the bonus was given twice: %+v", v.Resources)
+	}
+}

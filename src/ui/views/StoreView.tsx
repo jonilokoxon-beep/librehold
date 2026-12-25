@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  FIRST_PURCHASE_BONUS,
   STORE_OFFER_ORDER,
   STORE_OFFERS,
   VIP_DISCOUNT,
@@ -60,6 +61,11 @@ export function StoreView() {
             n: formatNumber(next - (store?.spent ?? 0)),
           })}
       </p>
+      {!store?.bonusUsed && (
+        <p className="text-sm">
+          {t("store.firstBonus", { n: formatNumber(FIRST_PURCHASE_BONUS) })}
+        </p>
+      )}
       <button
         className="btn"
         disabled={busy || claimed}
@@ -72,6 +78,7 @@ export function StoreView() {
           const id = key as OfferId;
           const full = STORE_OFFERS[id].crowns;
           const price = full - Math.floor((full * discount) / 100);
+          const owned = store?.owned?.includes(id);
           return (
             <li key={id} className="empire-skill-row">
               <div className="min-w-0 text-xs">
@@ -80,14 +87,14 @@ export function StoreView() {
               </div>
               <button
                 className="btn"
-                disabled={busy || crowns < price}
+                disabled={busy || owned || crowns < price}
                 aria-label={t("store.buyOf", {
                   name: t(`store.offer.${id}`),
                   n: price,
                 })}
                 onClick={() => void act(() => buy(id, village.id))}
               >
-                {t("store.buy", { n: price })}
+                {owned ? t("store.owned") : t("store.buy", { n: price })}
               </button>
             </li>
           );

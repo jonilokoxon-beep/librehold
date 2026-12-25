@@ -96,5 +96,6 @@ We should keep its proven economy, city construction, marches, battle calculatio
 
 ## 6. Next block
 
-Offers and packs with a first-purchase reward, then a guided tutorial.
+A guided tutorial.
+Offers: a one-time starter pack and a first-purchase bonus exist in the test store; no timed or rotating offers.
 Events: three rotate and are counted server-side; no alliance or ranked events and no admin scheduling yet.

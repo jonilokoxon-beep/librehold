@@ -9,6 +9,7 @@ import {
   ITEM_RULES as itemRules,
   STORE_OFFER_ORDER as storeOfferOrder,
   STORE_OFFERS as storeOffers,
+  FIRST_PURCHASE_BONUS as firstPurchaseBonus,
   SEASON_TIERS as seasonTiers,
   CHALLENGES as challenges,
   CHALLENGE_REWARDS as challengeRewards,
@@ -60,6 +61,7 @@ export const COMMANDER_RULES = commanderRules;
 export const ITEM_ORDER = itemOrder;
 export const STORE_OFFER_ORDER = storeOfferOrder;
 export const STORE_OFFERS = storeOffers;
+export const FIRST_PURCHASE_BONUS = firstPurchaseBonus;
 export const SEASON_TIERS = seasonTiers;
 export const CHALLENGES = challenges;
 export const CHALLENGE_REWARDS = challengeRewards;

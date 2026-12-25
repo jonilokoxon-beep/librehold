@@ -237,6 +237,11 @@ Three events take turns: Warpath (battles won), Watchers (scouts sent) and Carav
 hours at world speed 1, shorter on faster worlds but never under 10 minutes. A player joins in Quests, only what they
 do after joining counts, and each of three goals gives 300, 800 or 2000 of each resource to the selected village.
 
+## Test store offers
+
+The starter pack (3000 of each resource, 50 test crowns) can be bought once per world. The first offer a player buys
+also adds 500 of each resource. All of it exists only with `LH_TEST_STORE=true`.
+
 ## Season pass and VIP
 
 The season lasts as long as the world and is moved by village points. Eight tiers, from 60 to 10,000 points, each give

@@ -1405,7 +1405,8 @@
     "eventJoined": "You have already joined",
     "eventNotJoined": "Join the event first",
     "eventNotReached": "The goal is {n}",
-    "eventClaimed": "Already claimed"
+    "eventClaimed": "Already claimed",
+    "storeOnce": "Already bought; it can be bought once"
   },
   "armory": {
     "title": "Armory",
@@ -1467,14 +1468,18 @@
     "offer": {
       "supply_crate": "Supply crate",
       "builders_rush": "Builders' rush",
-      "season_pass": "Season pass"
+      "season_pass": "Season pass",
+      "starter_pack": "Starter pack"
     },
     "what": {
       "supply_crate": "Adds {n} of each resource to the selected village, up to its storehouse.",
-      "builders_rush": "Takes {n}% off what remains of the selected village's construction."
+      "builders_rush": "Takes {n}% off what remains of the selected village's construction.",
+      "starter_pack": "Adds {n} of each resource to the selected village, up to its storehouse. Once only."
     },
     "vip": "VIP level {level}: {n}% off in the store.",
-    "vipNext": "Spend {n} more crowns for the next level."
+    "vipNext": "Spend {n} more crowns for the next level.",
+    "firstBonus": "Your first purchase adds {n} of each resource.",
+    "owned": "Bought"
   },
   "season": {
     "title": "Season pass",

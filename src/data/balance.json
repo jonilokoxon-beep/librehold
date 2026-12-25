@@ -597,6 +597,7 @@
       "radius": 15
     }
   },
+  "FIRST_PURCHASE_BONUS": 500,
   "ITEM_ORDER": [
     "iron_blade",
     "dawn_blade",
@@ -1377,12 +1378,18 @@
       "buildCut": 0.25,
       "crowns": 60
     },
+    "starter_pack": {
+      "crowns": 50,
+      "once": true,
+      "resources": 3000
+    },
     "supply_crate": {
       "crowns": 100,
       "resources": 2000
     }
   },
   "STORE_OFFER_ORDER": [
+    "starter_pack",
     "supply_crate",
     "builders_rush"
   ],

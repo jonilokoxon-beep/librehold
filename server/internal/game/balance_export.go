@@ -41,6 +41,7 @@ func BalanceExport() map[string]any {
 		"STORE_OFFER_ORDER":    StoreOfferOrder,
 		"STORE_OFFERS":         StoreOffers,
 		"SEASON_TIERS":         SeasonTiers,
+		"FIRST_PURCHASE_BONUS": FirstPurchaseBonus,
 		"CHALLENGES":           ChallengeDefs,
 		"CHALLENGE_REWARDS":    ChallengeRewards,
 		"SEASON_PASS_CROWNS":   SeasonPassCrowns,

@@ -1,5 +1,7 @@
 package game
 
+import "slices"
+
 // The store is a test mode: crowns are handed out for free and no money exists anywhere. A server offers it only
 // when its host switches it on. Selling crowns would need a payment provider and artwork that allows it.
 
@@ -8,6 +10,8 @@ const (
 	TestCrownsPerDay = 200
 	storeClaimEvery  = 24 * 60 * MsPerMinute
 	storeKeep        = 20 // purchases remembered per player
+	// FirstPurchaseBonus is added of each resource with the first offer a player buys.
+	FirstPurchaseBonus = 500.0
 )
 
 type StoreOffer struct {
@@ -16,11 +20,14 @@ type StoreOffer struct {
 	Resources float64 `json:"resources,omitempty"`
 	// BuildCut takes this share off what remains of the construction in progress.
 	BuildCut float64 `json:"buildCut,omitempty"`
+	// Once means a player can buy it only one time in a world.
+	Once bool `json:"once,omitempty"`
 }
 
-var StoreOfferOrder = []string{"supply_crate", "builders_rush"}
+var StoreOfferOrder = []string{"starter_pack", "supply_crate", "builders_rush"}
 
 var StoreOffers = map[string]StoreOffer{
+	"starter_pack":  {Crowns: 50, Resources: 3000, Once: true},
 	"supply_crate":  {Crowns: 100, Resources: 2000},
 	"builders_rush": {Crowns: 60, BuildCut: 0.25},
 }
@@ -36,6 +43,8 @@ type StoreState struct {
 	Crowns    int        `json:"crowns"`
 	Spent     int        `json:"spent,omitempty"` // lifetime, for the VIP level
 	ClaimedAt *int64     `json:"claimedAt,omitempty"`
+	Owned     []string   `json:"owned,omitempty"` // one-time offers bought
+	BonusUsed bool       `json:"bonusUsed,omitempty"`
 	Purchases []Purchase `json:"purchases,omitempty"`
 }
 
@@ -70,6 +79,9 @@ func BuyOffer(w World, actor PlayerID, villageID, offerID string) error {
 	if h == nil || !ok {
 		return Rule("invalid", nil)
 	}
+	if offer.Once && h.Store != nil && slices.Contains(h.Store.Owned, offerID) {
+		return Rule("storeOnce", nil)
+	}
 	price := VIPPrice(h.Store, offer.Crowns)
 	if h.Store == nil || h.Store.Crowns < price {
 		return Rule("storeCrowns", nil)
@@ -89,7 +101,18 @@ func BuyOffer(w World, actor PlayerID, villageID, offerID string) error {
 		RescheduleBuildQueue(v, w.Now(), w.Config())
 		ScheduleBuildHead(w, v)
 	}
-	return spendCrowns(w, h, offerID, price)
+	if err := spendCrowns(w, h, offerID, price); err != nil {
+		return err
+	}
+	// spendCrowns left h with its own copy of the store.
+	if offer.Once {
+		h.Store.Owned = append(slices.Clone(h.Store.Owned), offerID)
+	}
+	if !h.Store.BonusUsed {
+		h.Store.BonusUsed = true
+		addResources(v, FirstPurchaseBonus) // lost if the storehouse is already full
+	}
+	return nil
 }
 
 // addResources puts the same amount of each resource into a village, up to the storehouse; false if none fits.

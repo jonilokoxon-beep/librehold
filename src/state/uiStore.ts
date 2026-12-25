@@ -36,6 +36,8 @@ export interface UiPrefs {
   showBuildPlan: boolean;
   /** Buildings that are not yet available are listed on the Village tab; the Town Hall always lists them. */
   showLockedBuildings: boolean;
+  /** The next step of the guide is shown above the village. */
+  showGuide: boolean;
 }
 
 const PREFS_KEY = "lh-ui-prefs";
@@ -51,6 +53,7 @@ function defaultPrefs(): UiPrefs {
     lockedOpen: true,
     showBuildPlan: true,
     showLockedBuildings: true,
+    showGuide: true,
   };
 }
 

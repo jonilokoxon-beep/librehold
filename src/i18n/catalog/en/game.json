@@ -883,7 +883,8 @@
     "today": "Today: attacks / loot",
     "title": "Settings",
     "lobby": "Lobby",
-    "logout": "Log out"
+    "logout": "Log out",
+    "showGuide": "Show the guide above the village"
   },
   "overview": {
     "addEverywhere": "Add {building} +1 in all ({n})",
@@ -1503,8 +1504,12 @@
       "commander": "Recruit a second commander",
       "item": "Forge a piece of equipment",
       "alliance": "Found or join an alliance",
-      "season": "Claim a season reward"
-    }
+      "season": "Claim a season reward",
+      "quest": "Claim a quest reward",
+      "event": "Join the current event"
+    },
+    "guide": "Guide: step {n} of {total}",
+    "hide": "Hide the guide"
   },
   "event": {
     "join": "Join",

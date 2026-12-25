@@ -106,6 +106,13 @@ function InterfaceSettings() {
           onChange={(e) => setPrefs({ showLockedBuildings: e.target.checked })}
         />
       </Field>
+      <Field label={t("settings.showGuide")}>
+        <input
+          type="checkbox"
+          checked={prefs.showGuide}
+          onChange={(e) => setPrefs({ showGuide: e.target.checked })}
+        />
+      </Field>
       <Field label={t("settings.sound")}>
         <input
           type="checkbox"

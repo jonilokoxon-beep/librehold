@@ -915,7 +915,8 @@
     "today": "Dzisiaj: ataki / łup",
     "title": "Ustawienia",
     "lobby": "Lobby",
-    "logout": "Wyloguj"
+    "logout": "Wyloguj",
+    "showGuide": "Pokazuj przewodnik nad wioską"
   },
   "overview": {
     "addEverywhere": "Dodaj {building} +1 we wszystkich ({n})",
@@ -1539,8 +1540,12 @@
       "commander": "Zwerbuj drugiego dowódcę",
       "item": "Wykuj element ekwipunku",
       "alliance": "Załóż sojusz lub dołącz do niego",
-      "season": "Odbierz nagrodę sezonową"
-    }
+      "season": "Odbierz nagrodę sezonową",
+      "quest": "Odbierz nagrodę za zadanie",
+      "event": "Dołącz do trwającego wydarzenia"
+    },
+    "guide": "Przewodnik: krok {n} z {total}",
+    "hide": "Ukryj przewodnik"
   },
   "event": {
     "join": "Dołącz",

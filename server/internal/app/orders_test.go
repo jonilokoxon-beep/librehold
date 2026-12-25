@@ -65,6 +65,8 @@ func orderBodies(d *duel) map[string]string {
 		"equip-item":                   `{"commanderId":"aurelius","slot":"weapon","itemId":""}`,
 		"claim-season":                 fmt.Sprintf(`{"villageId":%q,"tier":0,"premium":false}`, v),
 		"store-season-pass":            `{}`,
+		"join-challenge":               `{}`,
+		"claim-challenge":              fmt.Sprintf(`{"villageId":%q,"goal":0}`, v),
 		"store-claim":                  `{}`,
 		"store-buy":                    fmt.Sprintf(`{"offerId":"supply_crate","villageId":%q}`, v),
 		"set-active-commander":         `{"id":"aurelius"}`,

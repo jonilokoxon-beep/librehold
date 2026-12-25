@@ -429,6 +429,7 @@ type HumanState struct {
 	Items             []string            `json:"items,omitempty"` // forged equipment
 	Store             *StoreState         `json:"store,omitempty"`
 	Season            *SeasonState        `json:"season,omitempty"`
+	Challenge         *ChallengeState     `json:"challenge,omitempty"`
 	Alliance          *AllianceState      `json:"alliance,omitempty"`
 	AllianceInvites   []AllianceInvite    `json:"allianceInvites,omitempty"`
 }

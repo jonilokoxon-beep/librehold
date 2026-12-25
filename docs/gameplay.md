@@ -231,6 +231,12 @@ A server started with `LH_TEST_STORE=true` has a Store tab. Crowns are free: 200
 world. A supply crate (100) adds 2,000 of each resource up to the storehouse; a builders' rush (60) takes a quarter off
 what remains of the construction in progress. No money is involved anywhere. It is off by default.
 
+## Events
+
+Three events take turns: Warpath (battles won), Watchers (scouts sent) and Caravans (merchants sent). One runs for 72
+hours at world speed 1, shorter on faster worlds but never under 10 minutes. A player joins in Quests, only what they
+do after joining counts, and each of three goals gives 300, 800 or 2000 of each resource to the selected village.
+
 ## Season pass and VIP
 
 The season lasts as long as the world and is moved by village points. Eight tiers, from 60 to 10,000 points, each give

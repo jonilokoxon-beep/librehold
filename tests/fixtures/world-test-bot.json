@@ -3907,6 +3907,12 @@
     }
   ],
   "state": {
+    "challenge": {
+      "endsAt": 259200000,
+      "index": 0,
+      "joined": false,
+      "progress": 0
+    },
     "clockOriginLocalMs": 1700003600000,
     "commands": [],
     "config": {

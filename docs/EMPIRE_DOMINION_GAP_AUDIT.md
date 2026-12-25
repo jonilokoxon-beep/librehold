@@ -96,4 +96,5 @@ We should keep its proven economy, city construction, marches, battle calculatio
 
 ## 6. Next block
 
-Events with server-side progress and rewards.
+Offers and packs with a first-purchase reward, then a guided tutorial.
+Events: three rotate and are counted server-side; no alliance or ranked events and no admin scheduling yet.

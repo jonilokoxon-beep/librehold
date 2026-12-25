@@ -10,6 +10,8 @@ import {
   STORE_OFFER_ORDER as storeOfferOrder,
   STORE_OFFERS as storeOffers,
   SEASON_TIERS as seasonTiers,
+  CHALLENGES as challenges,
+  CHALLENGE_REWARDS as challengeRewards,
   SEASON_PASS_CROWNS as seasonPassCrowns,
   VIP_SPEND as vipSpend,
   VIP_DISCOUNT as vipDiscount,
@@ -59,6 +61,8 @@ export const ITEM_ORDER = itemOrder;
 export const STORE_OFFER_ORDER = storeOfferOrder;
 export const STORE_OFFERS = storeOffers;
 export const SEASON_TIERS = seasonTiers;
+export const CHALLENGES = challenges;
+export const CHALLENGE_REWARDS = challengeRewards;
 export const SEASON_PASS_CROWNS = seasonPassCrowns;
 export const VIP_SPEND = vipSpend;
 export const VIP_DISCOUNT = vipDiscount;

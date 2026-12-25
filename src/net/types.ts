@@ -1,6 +1,7 @@
 import type { HostedCard } from "../account/api";
 import type { Locale } from "../i18n/i18n";
 import type {
+  ChallengeView,
   AllianceInvite,
   AllianceState,
   BuildTemplate,
@@ -153,6 +154,7 @@ export interface InstantView {
 
 export interface PlayerState {
   testStore?: boolean;
+  challenge?: ChallengeView;
   me: PlayerId;
   worldId: number;
   worldName: string;

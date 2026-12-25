@@ -666,6 +666,14 @@ export interface AllianceInvite {
   at: number;
 }
 
+export interface ChallengeView {
+  index: number;
+  endsAt: number;
+  joined: boolean;
+  progress: number;
+  claimed?: number[];
+}
+
 export interface GameState {
   commanders?: CommanderProgress[];
   activeCommanderId?: string;
@@ -673,6 +681,8 @@ export interface GameState {
   testStore?: boolean;
   store?: StoreState;
   season?: SeasonState;
+  /** The event running now, with this player's progress. */
+  challenge?: ChallengeView;
   /** Forged equipment. */
   items?: string[];
   alliance?: AllianceState | null;

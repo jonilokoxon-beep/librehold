@@ -385,6 +385,40 @@
     "hide",
     "wall"
   ],
+  "CHALLENGES": [
+    {
+      "goals": [
+        3,
+        10,
+        25
+      ],
+      "id": "warpath",
+      "metric": "battles"
+    },
+    {
+      "goals": [
+        3,
+        8,
+        20
+      ],
+      "id": "watchers",
+      "metric": "scouting"
+    },
+    {
+      "goals": [
+        3,
+        8,
+        20
+      ],
+      "id": "caravans",
+      "metric": "trade"
+    }
+  ],
+  "CHALLENGE_REWARDS": [
+    300,
+    800,
+    2000
+  ],
   "CIVILIZATION_PERKS": {
     "aurelian": {
       "buildTime": 1,

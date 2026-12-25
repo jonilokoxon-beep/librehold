@@ -264,3 +264,8 @@ anything would need a payment provider, its credentials and replaced artwork (`L
 Season tiers claimed server-side, premium track for test crowns, VIP discount, a first-steps list in Quests. No real
 payments. `npm test` 837 of 837. Not checked in a running game; Postgres contract test and `make e2e` not run.
 
+
+## Events — 2026-12-25
+
+Three rotating events with server-side progress and claims (orders `join-challenge`, `claim-challenge`), shown in
+Quests. No new migration. Not run: Postgres contract test, `make e2e`.

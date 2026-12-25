@@ -1401,7 +1401,11 @@
     "seasonOwned": "You already have the pass",
     "seasonLocked": "The pass is needed",
     "seasonNotReached": "{points} points needed",
-    "seasonClaimed": "Already claimed"
+    "seasonClaimed": "Already claimed",
+    "eventJoined": "You have already joined",
+    "eventNotJoined": "Join the event first",
+    "eventNotReached": "The goal is {n}",
+    "eventClaimed": "Already claimed"
   },
   "armory": {
     "title": "Armory",
@@ -1496,5 +1500,19 @@
       "alliance": "Found or join an alliance",
       "season": "Claim a season reward"
     }
+  },
+  "event": {
+    "join": "Join",
+    "ends": "Ends in",
+    "intro": "Events take turns. Only what you do after joining counts. Each reward goes to the selected village.",
+    "progress": "Your progress: {n}",
+    "goal": "Goal: {n}",
+    "reward": "{n} of each",
+    "claim": "Claim",
+    "claimOf": "Claim the reward for goal {n}",
+    "claimed": "Claimed",
+    "warpath": "Warpath: win battles",
+    "watchers": "Watchers: send scouts",
+    "caravans": "Caravans: send merchants"
   }
 }

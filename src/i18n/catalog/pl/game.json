@@ -1437,7 +1437,11 @@
     "seasonOwned": "Masz już przepustkę",
     "seasonLocked": "Potrzebna jest przepustka",
     "seasonNotReached": "Potrzeba {points} pkt",
-    "seasonClaimed": "Już odebrane"
+    "seasonClaimed": "Już odebrane",
+    "eventJoined": "Bierzesz już udział",
+    "eventNotJoined": "Najpierw dołącz do wydarzenia",
+    "eventNotReached": "Cel to {n}",
+    "eventClaimed": "Już odebrane"
   },
   "armory": {
     "title": "Zbrojownia",
@@ -1532,5 +1536,19 @@
       "alliance": "Załóż sojusz lub dołącz do niego",
       "season": "Odbierz nagrodę sezonową"
     }
+  },
+  "event": {
+    "join": "Dołącz",
+    "ends": "Koniec za",
+    "intro": "Wydarzenia następują po sobie. Liczy się tylko to, co zrobisz po dołączeniu. Nagroda trafia do wybranej wioski.",
+    "progress": "Twój postęp: {n}",
+    "goal": "Cel: {n}",
+    "reward": "po {n} surowców",
+    "claim": "Odbierz",
+    "claimOf": "Odbierz nagrodę za cel {n}",
+    "claimed": "Odebrane",
+    "warpath": "Szlak wojenny: wygrywaj bitwy",
+    "watchers": "Czujki: wysyłaj zwiadowców",
+    "caravans": "Karawany: wysyłaj kupców"
   }
 }

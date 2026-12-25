@@ -428,6 +428,7 @@ type HumanState struct {
 	ActiveCommanderID string              `json:"activeCommanderId,omitempty"`
 	Items             []string            `json:"items,omitempty"` // forged equipment
 	Store             *StoreState         `json:"store,omitempty"`
+	Season            *SeasonState        `json:"season,omitempty"`
 	Alliance          *AllianceState      `json:"alliance,omitempty"`
 	AllianceInvites   []AllianceInvite    `json:"allianceInvites,omitempty"`
 }

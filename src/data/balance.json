@@ -1295,6 +1295,49 @@
     "storageLevel0": 500,
     "storageWarningRatio": 0.9
   },
+  "SEASON_PASS_CROWNS": 300,
+  "SEASON_TIERS": [
+    {
+      "free": 200,
+      "points": 60,
+      "premium": 300
+    },
+    {
+      "free": 300,
+      "points": 150,
+      "premium": 450
+    },
+    {
+      "free": 500,
+      "points": 350,
+      "premium": 750
+    },
+    {
+      "free": 800,
+      "points": 700,
+      "premium": 1200
+    },
+    {
+      "free": 1200,
+      "points": 1500,
+      "premium": 1800
+    },
+    {
+      "free": 2000,
+      "points": 3000,
+      "premium": 3000
+    },
+    {
+      "free": 3000,
+      "points": 6000,
+      "premium": 4500
+    },
+    {
+      "free": 5000,
+      "points": 10000,
+      "premium": 7500
+    }
+  ],
   "STORE_OFFERS": {
     "builders_rush": {
       "buildCut": 0.25,
@@ -1644,6 +1687,16 @@
     ],
     "researchTimePerResourceSec": 0.3
   },
+  "VIP_DISCOUNT": [
+    5,
+    10,
+    15
+  ],
+  "VIP_SPEND": [
+    300,
+    800,
+    2000
+  ],
   "WORLD_LIMITS": {
     "beginnerProtectionDays": {
       "max": 30,

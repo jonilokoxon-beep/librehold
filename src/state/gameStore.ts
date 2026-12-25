@@ -124,6 +124,12 @@ export interface GameStore {
   reportChat: (id: number) => Promise<string | null>;
   requestAllianceHelp: (villageId: string) => Promise<string | null>;
   claimTestCrowns: () => Promise<string | null>;
+  buySeasonPass: () => Promise<string | null>;
+  claimSeason: (
+    tier: number,
+    premium: boolean,
+    villageId: string,
+  ) => Promise<string | null>;
   buyOffer: (offerId: string, villageId: string) => Promise<string | null>;
   helpAlly: (targetId: string) => Promise<string | null>;
   muteAllianceMember: (
@@ -573,6 +579,9 @@ export const useGameStore = create<GameStore>()(
       deleteChat: (id) =>
         chatWrite(() => api.delete(worldPath(`/alliance/messages/${id}`))),
       claimTestCrowns: () => run("store-claim", {}),
+      buySeasonPass: () => run("store-season-pass", {}),
+      claimSeason: (tier, premium, villageId) =>
+        run("claim-season", { tier, premium, villageId }),
       buyOffer: (offerId, villageId) =>
         run("store-buy", { offerId, villageId }),
       requestAllianceHelp: (villageId) =>

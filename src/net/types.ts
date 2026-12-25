@@ -16,6 +16,7 @@ import type {
   Report,
   ScheduledSend,
   StoreState,
+  SeasonState,
   TraderState,
   UnitId,
   Village,
@@ -44,6 +45,7 @@ export interface CommanderProgress {
 
 export interface HumanState {
   store?: StoreState;
+  season?: SeasonState;
   items?: string[];
   commanders?: CommanderProgress[];
   activeCommanderId?: string;

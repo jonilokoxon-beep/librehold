@@ -230,3 +230,10 @@ effect on the rules: there is no territory yet.
 A server started with `LH_TEST_STORE=true` has a Store tab. Crowns are free: 200 can be claimed once in 24 hours per
 world. A supply crate (100) adds 2,000 of each resource up to the storehouse; a builders' rush (60) takes a quarter off
 what remains of the construction in progress. No money is involved anywhere. It is off by default.
+
+## Season pass and VIP
+
+The season lasts as long as the world and is moved by village points. Eight tiers, from 60 to 10,000 points, each give
+resources to a village, once. On a server with the test store, a pass for 300 test crowns opens a second, premium track.
+Crowns spent raise a VIP level (300, 800, 2,000) that makes store offers 5, 10 or 15% cheaper. The Quests tab also
+lists the first steps of commanders, equipment, alliances and the season.

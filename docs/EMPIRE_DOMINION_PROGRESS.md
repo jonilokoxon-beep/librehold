@@ -259,3 +259,8 @@ Server-side crowns, two offers, a purchase history; only with `LH_TEST_STORE=tru
 anything would need a payment provider, its credentials and replaced artwork (`LICENSE-ART.md`). `npm test` 834 of
 834; checked in a running game on PostgreSQL. Not run: Postgres contract test, `make e2e`.
 
+## Season pass, VIP and first steps — 2026-12-24
+
+Season tiers claimed server-side, premium track for test crowns, VIP discount, a first-steps list in Quests. No real
+payments. `npm test` 837 of 837. Not checked in a running game; Postgres contract test and `make e2e` not run.
+

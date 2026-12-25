@@ -628,8 +628,15 @@ export interface AllianceHelp {
 
 export interface StoreState {
   crowns: number;
+  spent?: number;
   claimedAt?: number;
   purchases?: { offer: string; crowns: number; at: number }[];
+}
+
+export interface SeasonState {
+  premium?: boolean;
+  claimedFree?: number[];
+  claimedPremium?: number[];
 }
 
 export type ItemSlot = "weapon" | "armor" | "standard";
@@ -665,6 +672,7 @@ export interface GameState {
   /** The server offers the test store, and what the player has in it. */
   testStore?: boolean;
   store?: StoreState;
+  season?: SeasonState;
   /** Forged equipment. */
   items?: string[];
   alliance?: AllianceState | null;

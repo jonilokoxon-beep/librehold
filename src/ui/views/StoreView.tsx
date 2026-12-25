@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { STORE_OFFER_ORDER, STORE_OFFERS } from "../../data/buildings.data";
+import {
+  STORE_OFFER_ORDER,
+  STORE_OFFERS,
+  VIP_DISCOUNT,
+  VIP_SPEND,
+} from "../../data/buildings.data";
 import { useT, t } from "../../i18n/i18n";
 import { selectActiveVillage, useGameStore } from "../../state/gameStore";
 import { formatNumber } from "../format";
@@ -30,6 +35,9 @@ export function StoreView() {
   if (!open || !village) return null;
 
   const crowns = store?.crowns ?? 0;
+  const vip = VIP_SPEND.filter((need) => (store?.spent ?? 0) >= need).length;
+  const discount = vip > 0 ? VIP_DISCOUNT[vip - 1]! : 0;
+  const next = VIP_SPEND[vip];
   const claimed =
     store?.claimedAt !== undefined && now - store.claimedAt < DAY_MS;
   const act = async (action: () => Promise<string | null>) => {
@@ -45,6 +53,13 @@ export function StoreView() {
       <p className="font-semibold">
         {t("store.crowns", { n: formatNumber(crowns) })}
       </p>
+      <p className="text-xs text-muted">
+        {t("store.vip", { level: vip, n: discount })}{" "}
+        {next !== undefined &&
+          t("store.vipNext", {
+            n: formatNumber(next - (store?.spent ?? 0)),
+          })}
+      </p>
       <button
         className="btn"
         disabled={busy || claimed}
@@ -55,7 +70,8 @@ export function StoreView() {
       <ul className="grid gap-2 sm:grid-cols-2">
         {STORE_OFFER_ORDER.map((key) => {
           const id = key as OfferId;
-          const price = STORE_OFFERS[id].crowns;
+          const full = STORE_OFFERS[id].crowns;
+          const price = full - Math.floor((full * discount) / 100);
           return (
             <li key={id} className="empire-skill-row">
               <div className="min-w-0 text-xs">

@@ -1433,7 +1433,11 @@
     "storeClosed": "Sklep na tym serwerze jest zamknięty",
     "storeClaimed": "Dzisiaj już odebrane",
     "storeCrowns": "Za mało koron",
-    "storeFull": "Spichlerz jest już pełny"
+    "storeFull": "Spichlerz jest już pełny",
+    "seasonOwned": "Masz już przepustkę",
+    "seasonLocked": "Potrzebna jest przepustka",
+    "seasonNotReached": "Potrzeba {points} pkt",
+    "seasonClaimed": "Już odebrane"
   },
   "armory": {
     "title": "Zbrojownia",
@@ -1494,11 +1498,39 @@
     "history": "Ostatnie zakupy",
     "offer": {
       "supply_crate": "Skrzynia zaopatrzenia",
-      "builders_rush": "Zryw budowniczych"
+      "builders_rush": "Zryw budowniczych",
+      "season_pass": "Przepustka sezonowa"
     },
     "what": {
       "supply_crate": "Dodaje po {n} każdego surowca do wybranej wioski, do pojemności spichlerza.",
       "builders_rush": "Skraca o {n}% to, co zostało z budowy w wybranej wiosce."
+    },
+    "vip": "Poziom VIP {level}: {n}% taniej w sklepie.",
+    "vipNext": "Wydaj jeszcze {n} koron, aby zdobyć następny poziom."
+  },
+  "season": {
+    "title": "Przepustka sezonowa",
+    "intro": "Sezon trwa tak długo jak świat, a posuwają go punkty wiosek. Każda nagroda trafia do wybranej wioski.",
+    "points": "Twoje punkty: {n}",
+    "tier": "{n} pkt",
+    "free": "Darmowa",
+    "premium": "Premium",
+    "each": "po {n}",
+    "claim": "Odbierz",
+    "claimOf": "Odbierz nagrodę {track} za {n} pkt",
+    "claimed": "Odebrane",
+    "buy": "Odblokuj premium za {n} testowych koron"
+  },
+  "firstSteps": {
+    "title": "Twoje królestwo: pierwsze kroki",
+    "done": "Zrobione",
+    "go": "Przejdź",
+    "goTo": "Przejdź: {step}",
+    "step": {
+      "commander": "Zwerbuj drugiego dowódcę",
+      "item": "Wykuj element ekwipunku",
+      "alliance": "Załóż sojusz lub dołącz do niego",
+      "season": "Odbierz nagrodę sezonową"
     }
   }
 }

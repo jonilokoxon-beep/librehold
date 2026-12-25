@@ -1397,7 +1397,11 @@
     "storeClosed": "The store is closed on this server",
     "storeClaimed": "Already claimed today",
     "storeCrowns": "Not enough crowns",
-    "storeFull": "The storehouse is already full"
+    "storeFull": "The storehouse is already full",
+    "seasonOwned": "You already have the pass",
+    "seasonLocked": "The pass is needed",
+    "seasonNotReached": "{points} points needed",
+    "seasonClaimed": "Already claimed"
   },
   "armory": {
     "title": "Armory",
@@ -1458,11 +1462,39 @@
     "history": "Recent purchases",
     "offer": {
       "supply_crate": "Supply crate",
-      "builders_rush": "Builders' rush"
+      "builders_rush": "Builders' rush",
+      "season_pass": "Season pass"
     },
     "what": {
       "supply_crate": "Adds {n} of each resource to the selected village, up to its storehouse.",
       "builders_rush": "Takes {n}% off what remains of the selected village's construction."
+    },
+    "vip": "VIP level {level}: {n}% off in the store.",
+    "vipNext": "Spend {n} more crowns for the next level."
+  },
+  "season": {
+    "title": "Season pass",
+    "intro": "Village points move the season, which lasts as long as the world. Each reward goes to the selected village.",
+    "points": "Your points: {n}",
+    "tier": "{n} points",
+    "free": "Free",
+    "premium": "Premium",
+    "each": "{n} of each",
+    "claim": "Claim",
+    "claimOf": "Claim the {track} reward at {n} points",
+    "claimed": "Claimed",
+    "buy": "Unlock premium for {n} test crowns"
+  },
+  "firstSteps": {
+    "title": "Your kingdom: first steps",
+    "done": "Done",
+    "go": "Go",
+    "goTo": "Go: {step}",
+    "step": {
+      "commander": "Recruit a second commander",
+      "item": "Forge a piece of equipment",
+      "alliance": "Found or join an alliance",
+      "season": "Claim a season reward"
     }
   }
 }

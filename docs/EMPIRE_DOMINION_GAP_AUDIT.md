@@ -33,10 +33,11 @@ The current codebase is not an empty framework. It already contains a substantia
 | Armies and combat | the inherited troops, marches, battles and reports | formations, two commanders, field battles led by commanders |
 | Inventory and equipment | 7 items forged and equipped on commanders, effects in battle | drops, materials, consumables, rarity and upgrades, item art |
 | Store and premium currency | test mode only: free crowns, two offers, history | real catalogue, balance review |
-| VIP, season pass, offers | nothing | all of it |
+| VIP and season pass | test mode: eight tiers, two tracks, three VIP levels | balance, timed seasons |
+| Offers | nothing | all of it |
 | Real payments | nothing | needs an authorised provider, its credentials and replaced artwork |
 | Events and live operations | inherited quests and world news | event framework, rewards, admin tools for them |
-| Tutorial for the new systems | nothing | all of it |
+| Tutorial for the new systems | a first-steps list | guided walkthrough |
 | Original commercial art | name and emblem | in-game art is still under `LICENSE-ART.md` (non-commercial, no paid items) |
 
 ## 3. Important product distinction
@@ -95,4 +96,4 @@ We should keep its proven economy, city construction, marches, battle calculatio
 
 ## 6. Next block
 
-Season pass with a free track, progressed by playing.
+Events with server-side progress and rewards.

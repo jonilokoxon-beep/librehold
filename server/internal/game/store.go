@@ -34,6 +34,7 @@ type Purchase struct {
 // StoreState is one player's crowns in one world.
 type StoreState struct {
 	Crowns    int        `json:"crowns"`
+	Spent     int        `json:"spent,omitempty"` // lifetime, for the VIP level
 	ClaimedAt *int64     `json:"claimedAt,omitempty"`
 	Purchases []Purchase `json:"purchases,omitempty"`
 }
@@ -69,18 +70,16 @@ func BuyOffer(w World, actor PlayerID, villageID, offerID string) error {
 	if h == nil || !ok {
 		return Rule("invalid", nil)
 	}
-	if h.Store == nil || h.Store.Crowns < offer.Crowns {
+	price := VIPPrice(h.Store, offer.Crowns)
+	if h.Store == nil || h.Store.Crowns < price {
 		return Rule("storeCrowns", nil)
 	}
 	Touch(w, v)
 	switch {
 	case offer.Resources > 0:
-		full := VillageStorageCapacity(v)
-		if v.Resources.Wood >= full && v.Resources.Clay >= full && v.Resources.Iron >= full {
+		if !addResources(v, offer.Resources) {
 			return Rule("storeFull", nil)
 		}
-		add := func(have float64) float64 { return max(have, min(full, have+offer.Resources)) }
-		v.Resources = Resources{add(v.Resources.Wood), add(v.Resources.Clay), add(v.Resources.Iron)}
 	case offer.BuildCut > 0:
 		if len(v.BuildQueue) == 0 || v.BuildQueue[0].CompletesAt <= w.Now() {
 			return Rule("helpNothing", nil)
@@ -90,9 +89,28 @@ func BuyOffer(w World, actor PlayerID, villageID, offerID string) error {
 		RescheduleBuildQueue(v, w.Now(), w.Config())
 		ScheduleBuildHead(w, v)
 	}
+	return spendCrowns(w, h, offerID, price)
+}
+
+// addResources puts the same amount of each resource into a village, up to the storehouse; false if none fits.
+func addResources(v *Village, amount float64) bool {
+	full := VillageStorageCapacity(v)
+	if v.Resources.Wood >= full && v.Resources.Clay >= full && v.Resources.Iron >= full {
+		return false
+	}
+	add := func(have float64) float64 { return max(have, min(full, have+amount)) }
+	v.Resources = Resources{add(v.Resources.Wood), add(v.Resources.Clay), add(v.Resources.Iron)}
+	return true
+}
+
+func spendCrowns(w World, h *HumanState, what string, price int) error {
+	if h.Store == nil || h.Store.Crowns < price {
+		return Rule("storeCrowns", nil)
+	}
 	next := *h.Store
-	next.Crowns -= offer.Crowns
-	all := append(append([]Purchase{}, next.Purchases...), Purchase{Offer: offerID, Crowns: offer.Crowns, At: w.Now()})
+	next.Crowns -= price
+	next.Spent += price
+	all := append(append([]Purchase{}, next.Purchases...), Purchase{Offer: what, Crowns: price, At: w.Now()})
 	next.Purchases = all[max(0, len(all)-storeKeep):]
 	h.Store = &next
 	return nil

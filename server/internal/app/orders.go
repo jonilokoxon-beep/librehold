@@ -305,6 +305,12 @@ type storeBuyIn struct {
 	VillageID string `json:"villageId"`
 }
 
+type seasonClaimIn struct {
+	VillageID string `json:"villageId"`
+	Tier      int    `json:"tier"`
+	Premium   bool   `json:"premium"`
+}
+
 type forgeItemIn struct {
 	ItemID    string `json:"itemId"`
 	VillageID string `json:"villageId"`
@@ -507,6 +513,12 @@ var orders = map[string]orderSpec{
 	}),
 	"store-buy": order(func(w WorldTx, me game.PlayerID, in storeBuyIn) error {
 		return game.BuyOffer(w, me, in.VillageID, in.OfferID)
+	}),
+	"claim-season": order(func(w WorldTx, me game.PlayerID, in seasonClaimIn) error {
+		return game.ClaimSeasonReward(w, me, in.VillageID, in.Tier, in.Premium)
+	}),
+	"store-season-pass": order(func(w WorldTx, me game.PlayerID, _ struct{}) error {
+		return game.BuySeasonPass(w, me)
 	}),
 	"forge-item": order(func(w WorldTx, me game.PlayerID, in forgeItemIn) error {
 		return game.ForgeItem(w, me, in.VillageID, in.ItemID)

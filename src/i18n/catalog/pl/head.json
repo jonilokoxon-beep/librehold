@@ -38,36 +38,36 @@
       "ended": {
         "title": "{name} — wygrywa {winner} · {players}, {conquests}",
         "titleBot": "{name} — wygrywa {winner} (bot) · {players}, {conquests}",
-        "description": "Zakończona szybka gra w LibreHold: końcowy ranking, podboje i mapa. Zacznij własną partię jednym kliknięciem."
+        "description": "Zakończona szybka gra w Empire Dominion: końcowy ranking, podboje i mapa. Zacznij własną partię jednym kliknięciem."
       },
       "running": {
         "title": "{name} — trwa teraz · {players}, {bots}",
-        "description": "Szybka gra w LibreHold, która toczy się właśnie teraz. Wskocz do następnej jednym kliknięciem, bez zakładania konta."
+        "description": "Szybka gra w Empire Dominion, która toczy się właśnie teraz. Wskocz do następnej jednym kliknięciem, bez zakładania konta."
       }
     },
     "player": {
       "title": "{name} — {games}, {wins}, {conquests}",
-      "description": "{name} w LibreHold: rozegrane gry, wygrane i przejęte wioski."
+      "description": "{name} w Empire Dominion: rozegrane gry, wygrane i przejęte wioski."
     },
     "world": {
       "title": "{name} — dzień {day} · {players} i {bots}",
-      "description": "Długi świat Osad: ranking, mapa i najnowsze podboje. Dołącz i zbuduj swoją wioskę."
+      "description": "Długi świat Empire Dominion: ranking, mapa i najnowsze podboje. Dołącz i zbuduj swoją wioskę."
     },
     "worlds": {
-      "title": "Światy — LibreHold",
+      "title": "Światy — Empire Dominion",
       "description": "Wszystkie światy Osad: długie, trwające tygodniami, i szybkie partie na godzinę."
     },
     "join": {
       "title": "{name} — dołącz do gry",
-      "description": "{host} zaprasza cię do prywatnej gry w LibreHold. Dołączasz jednym kliknięciem."
+      "description": "{host} zaprasza cię do prywatnej gry w Empire Dominion. Dołączasz jednym kliknięciem."
     },
     "instantWorld": {
       "title": "{name} — trwa · {players} i {bots}",
-      "description": "Trwająca szybka gra w LibreHold: jej ustawienia, ranking i wszyscy gracze."
+      "description": "Trwająca szybka gra w Empire Dominion: jej ustawienia, ranking i wszyscy gracze."
     },
     "worldPlayer": {
       "title": "{name} — {world} · {points} pkt",
-      "description": "Pozycja, punkty, wioski i podboje gracza {name} w świecie {world} w LibreHold."
+      "description": "Pozycja, punkty, wioski i podboje gracza {name} w świecie {world} w Empire Dominion."
     }
   }
 }

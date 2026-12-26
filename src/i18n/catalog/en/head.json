@@ -28,36 +28,36 @@
       "ended": {
         "title": "{name} — won by {winner} · {players}, {conquests}",
         "titleBot": "{name} — won by {winner} (bot) · {players}, {conquests}",
-        "description": "A finished instant game of LibreHold: the final ranking, the conquests and the map. Start your own game in one click."
+        "description": "A finished instant game of Empire Dominion: the final ranking, the conquests and the map. Start your own game in one click."
       },
       "running": {
         "title": "{name} — live now · {players}, {bots}",
-        "description": "An instant game of LibreHold being played right now. Join the next one in one click, no sign-up needed."
+        "description": "An instant game of Empire Dominion being played right now. Join the next one in one click, no sign-up needed."
       }
     },
     "player": {
       "title": "{name} — {games}, {wins}, {conquests}",
-      "description": "{name} in LibreHold: games played, wins and villages conquered."
+      "description": "{name} in Empire Dominion: games played, wins and villages conquered."
     },
     "world": {
       "title": "{name} — day {day} · {players} and {bots}",
-      "description": "A long-running world of LibreHold: the ranking, the map and the latest conquests. Join and build your village."
+      "description": "A long-running world of Empire Dominion: the ranking, the map and the latest conquests. Join and build your village."
     },
     "worlds": {
-      "title": "Worlds — LibreHold",
-      "description": "Every world of LibreHold: long worlds that run for weeks and instant games that last an hour."
+      "title": "Worlds — Empire Dominion",
+      "description": "Every world of Empire Dominion: long worlds that run for weeks and instant games that last an hour."
     },
     "join": {
       "title": "{name} — join the game",
-      "description": "{host} invites you to a private game of LibreHold. Join in one click."
+      "description": "{host} invites you to a private game of Empire Dominion. Join in one click."
     },
     "instantWorld": {
       "title": "{name} — live · {players} and {bots}",
-      "description": "A running instant game of LibreHold: its settings, the ranking and every player."
+      "description": "A running instant game of Empire Dominion: its settings, the ranking and every player."
     },
     "worldPlayer": {
       "title": "{name} in {world} — {points} points",
-      "description": "{name}'s rank, points, villages and conquests in {world}, a LibreHold world."
+      "description": "{name}'s rank, points, villages and conquests in {world}, a Empire Dominion world."
     }
   }
 }

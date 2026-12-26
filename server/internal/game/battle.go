@@ -159,7 +159,12 @@ func ResolveAttackArrival(w World, c *Command, target *Village) error {
 	defenderUnits := DefenderUnitsOf(target)
 	shares := DefenderShares(w, target)
 	loyaltyBefore := target.Loyalty
+	var commander CommanderBonuses
+	if A := humanID(w, PlayerID(attackerOwner)); A != "" && c.CommanderID != "" {
+		commander = ArmyBonuses(FindCommander(w.Human(A), c.CommanderID), FindCommander(w.Human(A), c.DeputyID))
+	}
 	result := ResolveBattle(BattleInput{
+		CommanderAttackBonus: commander.Attack, CommanderLossReduction: commander.Losses, CommanderCarryBonus: commander.Carry,
 		Attacker: BattleSide{Units: c.Units, Research: commandResearch(w, c)},
 		Defender: BattleDefender{
 			BattleSide: BattleSide{Units: defenderUnits, Research: UnitCounts(target.Research)},
@@ -173,6 +178,23 @@ func ResolveAttackArrival(w World, c *Command, target *Village) error {
 	attackerLost, defenderLost := result.AttackerLosses.Total(), result.DefenderLosses.Total()
 	targetOwner := target.OwnerID
 	A, D := humanID(w, PlayerID(attackerOwner)), humanOwner(w, target)
+	// Award commander XP only from a resolved, non-scout battle. The amount is derived
+	// from server-calculated battle results and capped to prevent oversized single-battle grants.
+	if A != "" && c.CommanderID != "" && result.Kind != "scout" {
+		xp := int64(20 + min(defenderLost, 50)*2)
+		if result.Outcome == "attackerWon" {
+			xp += 20
+		}
+		xp = int64(math.Round(float64(xp) * (1 + commander.XP)))
+		if _, err := AwardCommanderXP(w.Human(A), c.CommanderID, xp); err != nil {
+			return err
+		}
+		if c.DeputyID != "" {
+			if _, err := AwardCommanderXP(w.Human(A), c.DeputyID, xp/2); err != nil {
+				return err
+			}
+		}
+	}
 	if A != "" {
 		s := &w.Human(A).Stats
 		s.UnitsLost += attackerLost

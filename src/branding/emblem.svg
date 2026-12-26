@@ -1,0 +1,6 @@
+<!-- Empire Dominion emblem: a crowned keep on a shield. Original work for this project. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M8 6h48v30c0 12-10 19-24 24C18 55 8 48 8 36z" fill="#7c1f24" stroke="#e8bb55" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M19 44V27h5v5h5v-5h6v5h5v-5h5v17H36v-6a4 4 0 0 0-8 0v6z" fill="#faecc8"/>
+  <path d="M21 22l-2-9 7 4 6-7 6 7 7-4-2 9z" fill="#e8bb55"/>
+</svg>

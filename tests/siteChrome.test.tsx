@@ -38,7 +38,7 @@ describe("site header", () => {
     expect(href("Worlds")).toBe(pathFor("worlds", "en"));
     expect(href("FAQ")).toBe(pathFor("faq", "en"));
     expect(href("Log in")).toBe(pathFor("login", "en"));
-    expect(href("LibreHold")).toBe("/");
+    expect(href("Empire Dominion")).toBe("/");
     expect(screen.queryByRole("button", { name: "Log out" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Lobby" })).toBeNull();
   });
@@ -68,7 +68,7 @@ describe("site header", () => {
       "/pl/faq",
       "/pl/logowanie",
     ]);
-    expect(href("LibreHold")).toBe("/pl/");
+    expect(href("Empire Dominion")).toBe("/pl/");
   });
 });
 
@@ -95,7 +95,7 @@ describe("site footer", () => {
       setLocale(locale);
       render(<SiteFooter />);
       expect(href(name), locale).toBe(
-        "https://github.com/librehold-game/librehold/blob/main/CHANGELOG.md",
+        "https://github.com/jonilokoxon-beep/librehold/blob/empire-dominion-dev/CHANGELOG.md",
       );
       cleanup();
     }
@@ -106,13 +106,13 @@ describe("site footer", () => {
       [
         "en",
         "© 2026 Szymon Kocur and contributors",
-        "Hosted by TomcatFlow",
+        "Modified version based on LibreHold by Szymon Kocur",
         "Source code (AGPL-3.0)",
       ],
       [
         "pl",
         "© 2026 Szymon Kocur i współautorzy",
-        "Hostowane przez TomcatFlow",
+        "Zmodyfikowana wersja oparta na LibreHold, którego autorem jest Szymon Kocur",
         "Kod źródłowy (AGPL-3.0)",
       ],
     ] as const) {
@@ -122,9 +122,13 @@ describe("site footer", () => {
       expect(line.textContent).toBe(`${notice} · ${operator} · ${source}`);
       const href = (name: string) =>
         within(line).getByRole("link", { name }).getAttribute("href");
-      expect(href("Szymon Kocur")).toBe("https://szymonkocur.com");
-      expect(href("TomcatFlow")).toBe("https://tomcatflow.com");
-      expect(href(source)).toBe("https://github.com/librehold-game/librehold");
+      for (const a of within(line).getAllByRole("link", {
+        name: "Szymon Kocur",
+      }))
+        expect(a.getAttribute("href")).toBe("https://szymonkocur.com");
+      expect(href(source)).toBe(
+        "https://github.com/jonilokoxon-beep/librehold/tree/empire-dominion-dev",
+      );
       for (const a of line.querySelectorAll("a"))
         expect(a.getAttribute("rel")).toBeNull();
       cleanup();

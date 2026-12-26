@@ -10,6 +10,9 @@ import { useGameStore } from "../../state/gameStore";
 import { ProgressBar } from "../components/ProgressBar";
 import { ResourceIcon } from "../components/ResourceIcon";
 import { formatNumber } from "../format";
+import { ChallengePanel } from "./ChallengePanel";
+import { SeasonPanel } from "./SeasonPanel";
+import { FirstSteps } from "./FirstSteps";
 
 function RewardLabel({ reward }: { reward: QuestReward }) {
   const t = useT();
@@ -165,6 +168,9 @@ export function QuestsView() {
           </ul>
         )}
       </section>
+      <FirstSteps />
+      <ChallengePanel />
+      <SeasonPanel />
     </div>
   );
 }

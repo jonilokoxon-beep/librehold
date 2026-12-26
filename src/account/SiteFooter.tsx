@@ -1,4 +1,4 @@
-import { AUTHOR, CHANGELOG_URL, OPERATOR, SOURCE_URL } from "./maker";
+import { AUTHOR, CHANGELOG_URL, SOURCE_URL } from "./maker";
 import { Link } from "./router";
 import { pathFor, type RouteId } from "./routes";
 import { useLocale, useT } from "../i18n/i18n";
@@ -49,7 +49,7 @@ export function SiteFooter() {
       </nav>
       <p className="made-by">
         {linked(t("site.footer.copyright"), "author", AUTHOR)} ·{" "}
-        {linked(t("site.footer.operator"), "operator", OPERATOR)}
+        {linked(t("site.footer.origin"), "author", AUTHOR)}
         {" · "}
         <a href={SOURCE_URL}>{t("site.footer.source")}</a>
       </p>

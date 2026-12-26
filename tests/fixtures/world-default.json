@@ -3934,6 +3934,12 @@
     }
   ],
   "state": {
+    "challenge": {
+      "endsAt": 32400000,
+      "index": 0,
+      "joined": false,
+      "progress": 0
+    },
     "clockOriginLocalMs": 1700003600000,
     "commands": [],
     "config": {
@@ -3965,7 +3971,36 @@
       "unitSpeed": 1,
       "worldSpeed": 8
     },
+    "deposits": {
+      "v:90:71": [
+        {
+          "amount": 3700,
+          "endsAt": 2700000,
+          "resource": "clay",
+          "taken": false,
+          "x": 95,
+          "y": 66
+        },
+        {
+          "amount": 3700,
+          "endsAt": 2700000,
+          "resource": "clay",
+          "taken": false,
+          "x": 88,
+          "y": 74
+        },
+        {
+          "amount": 2200,
+          "endsAt": 2700000,
+          "resource": "iron",
+          "taken": false,
+          "x": 93,
+          "y": 77
+        }
+      ]
+    },
     "human": {
+      "activeCommanderId": "aurelius",
       "aggressorUntil": 0,
       "buildTemplates": [
         {
@@ -4067,6 +4102,20 @@
           ]
         }
       ],
+      "commanders": [
+        {
+          "id": "aurelius",
+          "level": 1,
+          "skillLevels": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "skillPoints": 0,
+          "xp": 0
+        }
+      ],
       "farmAssistant": {
         "autoFarmEnabled": false,
         "autoFarmUnlocked": false,
@@ -4154,6 +4203,7 @@
     "paused": false,
     "player": {
       "buildQueueSlots": 2,
+      "civilization": "aurelian",
       "coins": 0,
       "color": "#d23b2f",
       "history": {
@@ -5307,6 +5357,7 @@
           "wood": 0,
           "workshop": 0
         },
+        "civilization": "aurelian",
         "id": "v:90:71",
         "loyalty": 100,
         "loyaltyUpdatedAt": 0,

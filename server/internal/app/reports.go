@@ -34,7 +34,8 @@ type ProblemReport struct {
 	Screen    string     `json:"screen"`
 	Build     string     `json:"build"`
 	UserAgent string     `json:"userAgent"`
-	Status    string     `json:"status"` // new | read | done
+	Status    string     `json:"status"`           // new | read | done
+	ChatID    int64      `json:"chatId,omitempty"` // the reported alliance chat message
 	ClosedAt  *time.Time `json:"closedAt,omitempty"`
 }
 

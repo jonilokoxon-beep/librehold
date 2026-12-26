@@ -456,6 +456,18 @@
     "settings": {
       "label": "Ustawienia",
       "short": "Ustaw."
+    },
+    "commanders": {
+      "label": "Dowódcy",
+      "short": "Dowódcy"
+    },
+    "alliance": {
+      "label": "Sojusz",
+      "short": "Sojusz"
+    },
+    "store": {
+      "label": "Sklep",
+      "short": "Sklep"
     }
   },
   "resourceBar": {
@@ -636,7 +648,7 @@
     "ptsShort": "pkt",
     "help1": "Kliknij wioskę, by otworzyć jej menu (Esc zamyka). Mapę przeciągasz myszą lub palcem, przybliżasz kółkiem albo szczyptą dwoma palcami.",
     "help2": "Osada rośnie z punktami: chata (< 300) → osada z płotem (300) → palisada (1 000) → mur kamienny (3 000) → warownia (9 000) → zamek (11 000).",
-    "help3": "Ciemne łupkowe dachy = barbarzyńcy · czerwone dachy = ty · dachy w kolorze gracza = inni gracze · szare dachy = nieaktywni (porzucone konta) · złota obwódka i niebieska chorągiew = aktywna · złota chorągiew = bonusowa · kropka w rogu = komenda w drodze.",
+    "help3": "Ciemne łupkowe dachy = barbarzyńcy · czerwone dachy = ty · dachy w kolorze gracza = inni gracze · szare dachy = nieaktywni (porzucone konta) · złota obwódka i niebieska chorągiew = aktywna · złota chorągiew = bonusowa · kropka w rogu = komenda w drodze · złota ramka ze skrótem = twój sojusz.",
     "army": {
       "ownAttack": "Twój atak",
       "ownSupport": "Twoje wsparcie",
@@ -881,7 +893,7 @@
     "testAlarm": "Test: alarm",
     "shortcuts": "Skróty: <b>1</b>–<b>9</b> widoki, <b>,</b> / <b>.</b> poprzednia / następna wioska.",
     "credits": "Grafika: własny pixel art; kroje MedievalSharp i Cinzel (SIL OFL 1.1). Pełna lista w pliku ASSETS.md.",
-    "legal": "© 2026 {author} i współautorzy. LibreHold to wolne oprogramowanie na licencji GNU AGPL 3.0, udostępniane bez żadnej gwarancji.",
+    "legal": "© 2026 {author} i współautorzy. Empire Dominion to zmodyfikowana wersja oparta na LibreHold, wolne oprogramowanie na licencji GNU AGPL 3.0, udostępniane bez żadnej gwarancji.",
     "source": "Kod źródłowy (AGPL-3.0)",
     "licence": "Licencja",
     "chartEmpty": "Za mało danych — wykres pojawi się po kilku ukończonych budowach.",
@@ -903,7 +915,8 @@
     "today": "Dzisiaj: ataki / łup",
     "title": "Ustawienia",
     "lobby": "Lobby",
-    "logout": "Wyloguj"
+    "logout": "Wyloguj",
+    "showGuide": "Pokazuj przewodnik nad wioską"
   },
   "overview": {
     "addEverywhere": "Dodaj {building} +1 we wszystkich ({n})",
@@ -1129,7 +1142,8 @@
       "support": "Wsparcie",
       "return": "Powrót",
       "trade": "Handel",
-      "intercept": "Przechwycenie"
+      "intercept": "Przechwycenie",
+      "gather": "Zbieranie"
     },
     "incoming": "NADCHODZĄCY ",
     "turnBack": "Zawróć wojsko",
@@ -1293,6 +1307,277 @@
       "support": "Wsparcie",
       "return": "Powrót",
       "intercept": "Przechwycenie"
+    }
+  },
+  "commanders": {
+    "title": "Sala Dowódców",
+    "subtitle": "Twoi dowódcy, ich rozwój i doktryny bitewne.",
+    "active": "Aktywny dowódca",
+    "selected": "Obecnie prowadzi twoje armie",
+    "select": "Przypisz dowódcę",
+    "level": "Poziom",
+    "experience": "Doświadczenie",
+    "skillPoints": "Wolne punkty umiejętności",
+    "skills": "Umiejętności dowódcy",
+    "upgrade": "Ulepsz umiejętność",
+    "maxed": "MAKS.",
+    "needPoint": "Zdobywaj punkty umiejętności, rozwijając dowódców w bitwach.",
+    "noCommanders": "Nie masz jeszcze dowódców.",
+    "aurelius": "Aurelius Vane",
+    "aureliusTitle": "Marszałek Świtu",
+    "aureliusDesc": "Zdyscyplinowany dowódca wzmacniający bezpośrednie ataki i chroniący zwycięskie oddziały.",
+    "lyra": "Lyra Fen",
+    "lyraTitle": "Strażniczka Zielonych Szlaków",
+    "lyraDesc": "Ruchliwa dowódczyni, która przywozi więcej łupów.",
+    "darius": "Darius Korr",
+    "dariusTitle": "Żelazny Bastion",
+    "dariusDesc": "Kapitan twierdzy, który dba o to, by kolumna przeżyła.",
+    "locked": "Nieodblokowany",
+    "legendary": "Legendarny",
+    "epic": "Epicki",
+    "effect": {
+      "attack": "Siła ataku +{n}%",
+      "losses": "Straty w wygranych atakach −{n}%",
+      "carry": "Udźwig łupów +{n}%",
+      "xp": "Doświadczenie dowódcy +{n}%"
+    },
+    "perLevel": "za poziom",
+    "recruit": "Zwerbuj",
+    "needs": "Wymaga budynku {building} na poziomie {level} w wybranej wiosce.",
+    "cost": "Koszt: drewno {wood}, glina {clay}, żelazo {iron}.",
+    "skillName": {
+      "aurelius": {
+        "1": "Sztandar Świtu",
+        "2": "Rozważny Marsz",
+        "3": "Osłonięta Kolumna",
+        "4": "Niezłomna Wola"
+      },
+      "lyra": {
+        "1": "Przewodniczka",
+        "2": "Rwący Nurt",
+        "3": "Żywe Tabory",
+        "4": "Zasadzka nad Rzeką"
+      },
+      "darius": {
+        "1": "Żelazny Szyk",
+        "2": "Trzymać Linię",
+        "3": "Dyscyplina Kuźni",
+        "4": "Niezdobyty Mur"
+      }
+    },
+    "makeDeputy": "Mianuj zastępcą",
+    "dismissDeputy": "Odwołaj zastępcę",
+    "deputyRule": "Zastępca wyrusza z dowódcą: armia dostaje połowę jego umiejętności, bez ekwipunku, a zastępca zdobywa połowę doświadczenia."
+  },
+  "alliance": {
+    "title": "Sala Sojuszu",
+    "subtitle": "Buduj koalicję, wyznaczaj oficerów i koordynuj swoje królestwo.",
+    "createTitle": "Załóż sojusz",
+    "createHelp": "Wybierz oryginalną nazwę i unikalny tag o długości 2–5 znaków.",
+    "name": "Nazwa sojuszu",
+    "tag": "Tag sojuszu",
+    "create": "Załóż sojusz",
+    "invitations": "Zaproszenia",
+    "noInvitations": "Brak oczekujących zaproszeń.",
+    "invitedBy": "Zaprosił",
+    "accept": "Akceptuj",
+    "guildIdentity": "Koalicja królestwa",
+    "members": "członków",
+    "roster": "Lista sojuszu",
+    "leave": "Opuść sojusz",
+    "inviteTitle": "Rekrutuj sojuszników",
+    "inviteHelp": "Zaproś aktywnych graczy w tym świecie.",
+    "choosePlayer": "Wybierz gracza",
+    "sendInvite": "Wyślij zaproszenie",
+    "noInvitePermission": "Tylko przywódca i oficerowie mogą zapraszać graczy.",
+    "promote": "Mianuj oficerem",
+    "demote": "Odbierz rangę oficera",
+    "remove": "Usuń",
+    "actionComplete": "Polecenie sojuszu wykonane.",
+    "role": {
+      "leader": "Przywódca sojuszu",
+      "officer": "Oficer",
+      "member": "Członek"
+    },
+    "transfer": "Przekaż przywództwo",
+    "transferBeforeLeave": "Przekaż przywództwo przed odejściem lub usuń pozostałych członków."
+  },
+  "errors": {
+    "commanderOwned": "Masz już tego dowódcę",
+    "commanderNeedsBuilding": "Potrzebny budynek na poziomie {level}",
+    "commanderCost": "Za mało surowców",
+    "commanderNotOwned": "Dowódca niezwerbowany",
+    "noCommanderSkillPoints": "Brak punktów umiejętności",
+    "commanderSkillMaxed": "Umiejętność na maksimum",
+    "itemOwned": "Ten przedmiot już masz",
+    "itemNeedsSmithy": "Potrzebna Kuźnia na poziomie {level}",
+    "itemCost": "Za mało surowców",
+    "chatMuted": "Jesteś wyciszony",
+    "allianceFull": "Sojusz jest pełny",
+    "allianceInviteExists": "Zaproszenie już wysłane",
+    "allianceInviteMissing": "Nie ma takiego zaproszenia",
+    "allianceMissing": "Nie masz sojuszu",
+    "allianceNameOrTagTaken": "Nazwa lub skrót są zajęte",
+    "allianceNoLongerExists": "Ten sojusz już nie istnieje",
+    "alliancePermissionDenied": "Twoja ranga na to nie pozwala",
+    "allianceTargetUnavailable": "Ten gracz jest niedostępny",
+    "alreadyInAlliance": "Należysz już do sojuszu",
+    "humanStateMissing": "Mogą to robić tylko aktywni gracze",
+    "invalidAllianceName": "Nazwa musi mieć od 3 do 24 znaków",
+    "invalidAllianceTag": "Skrót musi mieć od 2 do 5 liter lub cyfr",
+    "invalidAllianceTarget": "Nie można tego zrobić z tym członkiem",
+    "leaderMustTransferOrDisband": "Najpierw przekaż przywództwo",
+    "notInAlliance": "Nie masz sojuszu",
+    "targetAlreadyInAlliance": "Ten gracz należy już do sojuszu",
+    "tooManyAllianceInvites": "Ten gracz ma zbyt wiele zaproszeń",
+    "helpNothing": "Nic się tam nie buduje",
+    "helpAsked": "Już o to poprosiłeś",
+    "helpGiven": "Już pomogłeś",
+    "helpFull": "Pomogło już wystarczająco sojuszników",
+    "helpOver": "Ta praca jest już skończona",
+    "storeClosed": "Sklep na tym serwerze jest zamknięty",
+    "storeClaimed": "Dzisiaj już odebrane",
+    "storeCrowns": "Za mało koron",
+    "storeFull": "Spichlerz jest już pełny",
+    "seasonOwned": "Masz już przepustkę",
+    "seasonLocked": "Potrzebna jest przepustka",
+    "seasonNotReached": "Potrzeba {points} pkt",
+    "seasonClaimed": "Już odebrane",
+    "eventJoined": "Bierzesz już udział",
+    "eventNotJoined": "Najpierw dołącz do wydarzenia",
+    "eventNotReached": "Cel to {n}",
+    "eventClaimed": "Już odebrane",
+    "storeOnce": "Już kupione; można kupić tylko raz",
+    "gatherUnits": "Potrzebujesz w wiosce wojska, które może nieść łupy",
+    "gatherTaken": "To złoże zostało już zebrane"
+  },
+  "armory": {
+    "title": "Zbrojownia",
+    "intro": "Przedmiot wykuwasz raz; nosi go jeden dowódca naraz. Płaci wybrana wioska.",
+    "needs": "Kuźnia na poziomie {level}",
+    "forge": "Wykuj",
+    "owned": "Wykute",
+    "none": "Puste",
+    "slot": {
+      "weapon": "Broń",
+      "armor": "Zbroja",
+      "standard": "Proporzec"
+    },
+    "item": {
+      "iron_blade": "Żelazne ostrze",
+      "dawn_blade": "Ostrze świtu",
+      "padded_coat": "Przeszywanica",
+      "plate_harness": "Zbroja płytowa",
+      "pack_saddle": "Juczne siodło",
+      "supply_banner": "Chorągiew taborowa",
+      "war_chronicle": "Kronika wojenna"
+    }
+  },
+  "chat": {
+    "title": "Czat sojuszu",
+    "empty": "Nie ma jeszcze wiadomości.",
+    "write": "Wiadomość",
+    "send": "Wyślij",
+    "delete": "Usuń",
+    "deleteOf": "Usuń wiadomość od: {name}",
+    "muted": "Oficer na razie cię wyciszył.",
+    "mute": "Wycisz na 1 h",
+    "unmute": "Cofnij wyciszenie",
+    "rules": "Zachowuj się przyzwoicie. Przywódca i oficerowie mogą usuwać wiadomości i wyciszać członków.",
+    "report": "Zgłoś",
+    "reportOf": "Zgłoś wiadomość od: {name}",
+    "reported": "Zgłoszono"
+  },
+  "allianceHelp": {
+    "title": "Wzajemna pomoc",
+    "intro": "Każdy sojusznik może skrócić twoją bieżącą budowę o 1%, maksymalnie 10 sojuszników.",
+    "ask": "Poproś o pomoc: {building}, poziom {level}",
+    "nothing": "Wybrana wioska niczego nie buduje.",
+    "line": "{name}: {building}, poziom {level}",
+    "count": "Pomogło {n} z 10",
+    "help": "Pomóż",
+    "helpFor": "Pomóż graczowi {name}",
+    "none": "Nikt teraz nie potrzebuje pomocy."
+  },
+  "store": {
+    "title": "Sklep (tryb testowy)",
+    "notice": "Tryb testowy: korony są darmowe i nic nie kosztuje prawdziwych pieniędzy.",
+    "crowns": "Korony: {n}",
+    "claim": "Odbierz {n} testowych koron",
+    "claimed": "Dzisiejsze testowe korony są już odebrane.",
+    "buy": "Kup za {n}",
+    "buyOf": "Kup: {name} za {n} koron",
+    "history": "Ostatnie zakupy",
+    "offer": {
+      "supply_crate": "Skrzynia zaopatrzenia",
+      "builders_rush": "Zryw budowniczych",
+      "season_pass": "Przepustka sezonowa",
+      "starter_pack": "Pakiet startowy"
+    },
+    "what": {
+      "supply_crate": "Dodaje po {n} każdego surowca do wybranej wioski, do pojemności spichlerza.",
+      "builders_rush": "Skraca o {n}% to, co zostało z budowy w wybranej wiosce.",
+      "starter_pack": "Dodaje po {n} każdego surowca do wybranej wioski, do pojemności spichlerza. Tylko raz."
+    },
+    "vip": "Poziom VIP {level}: {n}% taniej w sklepie.",
+    "vipNext": "Wydaj jeszcze {n} koron, aby zdobyć następny poziom.",
+    "firstBonus": "Przy pierwszym zakupie dostaniesz dodatkowo po {n} surowców.",
+    "owned": "Kupione"
+  },
+  "season": {
+    "title": "Przepustka sezonowa",
+    "intro": "Sezon trwa tak długo jak świat, a posuwają go punkty wiosek. Każda nagroda trafia do wybranej wioski.",
+    "points": "Twoje punkty: {n}",
+    "tier": "{n} pkt",
+    "free": "Darmowa",
+    "premium": "Premium",
+    "each": "po {n}",
+    "claim": "Odbierz",
+    "claimOf": "Odbierz nagrodę {track} za {n} pkt",
+    "claimed": "Odebrane",
+    "buy": "Odblokuj premium za {n} testowych koron"
+  },
+  "firstSteps": {
+    "title": "Twoje królestwo: pierwsze kroki",
+    "done": "Zrobione",
+    "go": "Przejdź",
+    "goTo": "Przejdź: {step}",
+    "step": {
+      "commander": "Zwerbuj drugiego dowódcę",
+      "item": "Wykuj element ekwipunku",
+      "alliance": "Załóż sojusz lub dołącz do niego",
+      "season": "Odbierz nagrodę sezonową",
+      "quest": "Odbierz nagrodę za zadanie",
+      "event": "Dołącz do trwającego wydarzenia"
+    },
+    "guide": "Przewodnik: krok {n} z {total}",
+    "hide": "Ukryj przewodnik"
+  },
+  "event": {
+    "join": "Dołącz",
+    "ends": "Koniec za",
+    "intro": "Wydarzenia następują po sobie. Liczy się tylko to, co zrobisz po dołączeniu. Nagroda trafia do wybranej wioski.",
+    "progress": "Twój postęp: {n}",
+    "goal": "Cel: {n}",
+    "reward": "po {n} surowców",
+    "claim": "Odbierz",
+    "claimOf": "Odbierz nagrodę za cel {n}",
+    "claimed": "Odebrane",
+    "warpath": "Szlak wojenny: wygrywaj bitwy",
+    "watchers": "Czujki: wysyłaj zwiadowców",
+    "caravans": "Karawany: wysyłaj kupców"
+  },
+  "deposits": {
+    "title": "Złoża w pobliżu wioski",
+    "intro": "Wyślij wojsko po surowce. Nie ma go przez drogę w obie strony i czas pracy, a w polu można je napotkać.",
+    "ends": "Nowe złoża za",
+    "send": "Zbieraj",
+    "sendTo": "Zbieraj na {x}|{y}",
+    "taken": "Zebrane",
+    "kind": {
+      "wood": "Drewno: {n}",
+      "clay": "Glina: {n}",
+      "iron": "Żelazo: {n}"
     }
   }
 }

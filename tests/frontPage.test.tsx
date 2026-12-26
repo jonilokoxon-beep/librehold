@@ -261,7 +261,7 @@ describe("front page", () => {
     await waitFor(() => expect(assign).toHaveBeenCalledWith("/game/?world=3"));
     expect(
       calls.find((c) => c.key === "POST /api/v1/worlds/3/join")!.body,
-    ).toEqual({ quadrant: "random" });
+    ).toEqual({ quadrant: "random", civilization: "aurelian" });
   });
 
   it("registering with a world joins it straight away", async () => {
@@ -292,7 +292,7 @@ describe("front page", () => {
     await waitFor(() => expect(assign).toHaveBeenCalledWith("/game/?world=3"));
     expect(
       calls.find((c) => c.key === "POST /api/v1/worlds/3/join")!.body,
-    ).toEqual({ quadrant: "random" });
+    ).toEqual({ quadrant: "random", civilization: "aurelian" });
     expect(onLogin).not.toHaveBeenCalled();
   });
 

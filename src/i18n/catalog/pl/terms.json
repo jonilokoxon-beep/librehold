@@ -1,13 +1,13 @@
 {
   "terms": {
-    "title": "Regulamin — LibreHold",
+    "title": "Regulamin — Empire Dominion",
     "description": "Zasady Osad prostymi słowami: kto prowadzi grę, konta i goście, uczciwa gra, moderacja, koniec światów, brak gwarancji i kontakt.",
     "heading": "Regulamin",
     "updated": "Wersja robocza, 21 października 2026",
     "sections": {
       "operator": {
         "title": "Kto prowadzi grę",
-        "body": "LibreHold to darmowa strategiczna gra w przeglądarce, prowadzona przez tomcatflow.com. To projekt hobbystyczny: zaczął się jako gra dla znajomych, a teraz może do niego dołączyć każdy, kto ma ochotę.\n\nNiczego tu nie kupisz. W grze nie ma żadnych płatności ani reklam i nikt nie może zapłacić za przewagę nad innymi. Gdyby to się kiedyś zmieniło, najpierw zmieni się ten regulamin, a w dzienniku zmian pojawi się o tym wpis.\n\nGrając, zgadzasz się na zasady z tej strony. Są celowo krótkie i napisane zwykłym językiem."
+        "body": "Empire Dominion to darmowa strategiczna gra w przeglądarce, prowadzona przez tego, kto utrzymuje ten serwer. To projekt hobbystyczny, który wciąż powstaje.\n\nNiczego tu nie kupisz. W grze nie ma żadnych płatności ani reklam i nikt nie może zapłacić za przewagę nad innymi. Gdyby to się kiedyś zmieniło, najpierw zmieni się ten regulamin, a w dzienniku zmian pojawi się o tym wpis.\n\nGrając, zgadzasz się na zasady z tej strony. Są celowo krótkie i napisane zwykłym językiem."
       },
       "accounts": {
         "title": "Konta i goście",
@@ -15,7 +15,7 @@
       },
       "fairPlay": {
         "title": "Uczciwa gra",
-        "body": "LibreHold daje frajdę tylko wtedy, gdy wszyscy grają według tych samych zasad.\n\nJedno konto na osobę. Nie zakładaj dodatkowych kont, żeby przerzucać z nich surowce albo wojsko na główne, i nie dziel konta z nikim innym.\n\nBez automatów. Każdy rozkaz w grze wydaje człowiek: żadnych skryptów, botów, makr, rozszerzeń przeglądarki, które grają za ciebie, ani narzędzi, które same wysyłają rozkazy na serwer. Boty na mapie są częścią gry i zawsze mają etykietę; własnych przyprowadzać nie wolno.\n\nBez wykorzystywania błędów. Jeśli trafisz na coś, co daje surowce, wojsko albo szybkość ponad to, na co pozwalają zasady, nie korzystaj z tego, tylko to zgłoś. Za zgłoszenie błędu nigdy nie spotkają cię kłopoty."
+        "body": "Empire Dominion daje frajdę tylko wtedy, gdy wszyscy grają według tych samych zasad.\n\nJedno konto na osobę. Nie zakładaj dodatkowych kont, żeby przerzucać z nich surowce albo wojsko na główne, i nie dziel konta z nikim innym.\n\nBez automatów. Każdy rozkaz w grze wydaje człowiek: żadnych skryptów, botów, makr, rozszerzeń przeglądarki, które grają za ciebie, ani narzędzi, które same wysyłają rozkazy na serwer. Boty na mapie są częścią gry i zawsze mają etykietę; własnych przyprowadzać nie wolno.\n\nBez wykorzystywania błędów. Jeśli trafisz na coś, co daje surowce, wojsko albo szybkość ponad to, na co pozwalają zasady, nie korzystaj z tego, tylko to zgłoś. Za zgłoszenie błędu nigdy nie spotkają cię kłopoty."
       },
       "moderation": {
         "title": "Nazwy i moderacja",
@@ -27,7 +27,7 @@
       },
       "warranty": {
         "title": "Bez gwarancji",
-        "body": "LibreHold jest darmowy i udostępniany taki, jaki jest, bez żadnej gwarancji. Gra powstaje i działa dzięki wolnemu czasowi.\n\nCzasem gra może być niedostępna: z powodu aktualizacji, naprawy albo awarii. Jej zasady, liczby i wygląd mogą się zmienić w każdej chwili, także w długim świecie, a postęp może przepaść przez błąd albo awarię.\n\nGraj dlatego, że to frajda, a nie dlatego, że od tego coś zależy."
+        "body": "Empire Dominion jest darmowy i udostępniany taki, jaki jest, bez żadnej gwarancji. Gra powstaje i działa dzięki wolnemu czasowi.\n\nCzasem gra może być niedostępna: z powodu aktualizacji, naprawy albo awarii. Jej zasady, liczby i wygląd mogą się zmienić w każdej chwili, także w długim świecie, a postęp może przepaść przez błąd albo awarię.\n\nGraj dlatego, że to frajda, a nie dlatego, że od tego coś zależy."
       },
       "contact": {
         "title": "Kontakt",

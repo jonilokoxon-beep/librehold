@@ -246,6 +246,60 @@ func TestStrangerCannotWithdraw(t *testing.T) {
 	}
 }
 
+func TestHumanMarchUsesActiveCommander(t *testing.T) {
+	w, v1, v2 := twoHumans(t)
+	h := w.Human("h1")
+	if h == nil || game.FindCommander(h, game.StartingCommanderID) == nil {
+		t.Fatal("new human must receive the starter commander")
+	}
+	c := mustSend(t, w, v1, v2.X, v2.Y, game.UnitCounts{game.USpear: 5}, "support")
+	if c.CommanderID != game.StartingCommanderID {
+		t.Fatalf("march commander %q, want %q", c.CommanderID, game.StartingCommanderID)
+	}
+}
+
+func TestCommanderProgressionAndSkillSpending(t *testing.T) {
+	h := game.NewHumanState()
+	gained, err := game.AwardCommanderXP(h, game.StartingCommanderID, 100)
+	if err != nil || gained != 1 {
+		t.Fatalf("XP award: levels=%d err=%v", gained, err)
+	}
+	commander := game.FindCommander(h, game.StartingCommanderID)
+	if commander.Level != 2 || commander.SkillPoints != 1 {
+		t.Fatalf("commander progression: %+v", commander)
+	}
+	if err := game.UpgradeCommanderSkill(h, game.StartingCommanderID, 0); err != nil {
+		t.Fatal(err)
+	}
+	if commander.SkillLevels[0] != 1 || commander.SkillPoints != 0 {
+		t.Fatalf("skill upgrade did not spend point: %+v", commander)
+	}
+	if err := game.UpgradeCommanderSkill(h, game.StartingCommanderID, 0); err == nil {
+		t.Fatal("skill upgrade without points should fail")
+	}
+}
+
+func TestActiveCommanderCanBeChangedOnlyToOwnedCommander(t *testing.T) {
+	h := game.NewHumanState()
+	if err := game.SetActiveCommander(h, game.StartingCommanderID); err != nil {
+		t.Fatal(err)
+	}
+	if err := game.SetActiveCommander(h, "lyra"); err == nil {
+		t.Fatal("unowned commander must not become active")
+	}
+	if h.ActiveCommanderID != game.StartingCommanderID {
+		t.Fatalf("active commander changed after rejected selection: %q", h.ActiveCommanderID)
+	}
+}
+
+func TestCommanderCannotBeAssignedIfNotOwned(t *testing.T) {
+	w, v1, v2 := twoHumans(t)
+	_, err := game.SendCommand(w, "h1", v1.ID, v2.X, v2.Y, game.UnitCounts{game.USpear: 5}, "support", game.SendOpts{CommanderID: "lyra"})
+	if err == nil {
+		t.Fatal("unowned commander must not be assignable")
+	}
+}
+
 func TestSendFromForeignVillageRejected(t *testing.T) {
 	w, v1, v2 := twoHumans(t)
 	_, err := game.SendCommand(w, "h2", v1.ID, v2.X, v2.Y, game.UnitCounts{game.USpear: 5}, "support", game.SendOpts{})

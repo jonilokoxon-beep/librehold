@@ -17,9 +17,13 @@ func (s *Accounts) AddProblemReport(ctx context.Context, r *app.ProblemReport) e
 	if r.WorldID != 0 {
 		world = &r.WorldID
 	}
+	var chat *int64
+	if r.ChatID != 0 {
+		chat = &r.ChatID
+	}
 	err := s.pool.QueryRow(ctx, `insert into problem_reports (created_at, kind, text, email, account_id, world_id, world_name,
-			screen, build, user_agent) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) returning id`,
-		r.CreatedAt, r.Kind, r.Text, r.Email, account, world, r.WorldName, r.Screen, r.Build, r.UserAgent).Scan(&r.ID)
+			screen, build, user_agent, chat_id) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) returning id`,
+		r.CreatedAt, r.Kind, r.Text, r.Email, account, world, r.WorldName, r.Screen, r.Build, r.UserAgent, chat).Scan(&r.ID)
 	if err != nil {
 		return err
 	}
@@ -29,7 +33,8 @@ func (s *Accounts) AddProblemReport(ctx context.Context, r *app.ProblemReport) e
 
 func (s *Accounts) ProblemReports(ctx context.Context, limit int) ([]app.ProblemReport, error) {
 	rows, err := s.pool.Query(ctx, `select r.id, r.created_at, r.kind, r.text, r.email, coalesce(r.account_id, 0),
-			coalesce(a.username, ''), coalesce(r.world_id, 0), r.world_name, r.screen, r.build, r.user_agent, r.status, r.closed_at
+			coalesce(a.username, ''), coalesce(r.world_id, 0), r.world_name, r.screen, r.build, r.user_agent, r.status, r.closed_at,
+			coalesce(r.chat_id, 0)
 		from problem_reports r left join accounts a on a.id = r.account_id
 		order by r.created_at desc, r.id desc limit $1`, limit)
 	if err != nil {
@@ -38,7 +43,7 @@ func (s *Accounts) ProblemReports(ctx context.Context, limit int) ([]app.Problem
 	return pgx.CollectRows(rows, func(row pgx.CollectableRow) (app.ProblemReport, error) {
 		var r app.ProblemReport
 		err := row.Scan(&r.ID, &r.CreatedAt, &r.Kind, &r.Text, &r.Email, &r.AccountID, &r.Username, &r.WorldID, &r.WorldName,
-			&r.Screen, &r.Build, &r.UserAgent, &r.Status, &r.ClosedAt)
+			&r.Screen, &r.Build, &r.UserAgent, &r.Status, &r.ClosedAt, &r.ChatID)
 		r.CreatedAt = r.CreatedAt.UTC()
 		if r.ClosedAt != nil {
 			at := r.ClosedAt.UTC()

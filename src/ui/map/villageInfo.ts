@@ -247,7 +247,7 @@ export function villageInfo(
     ownerId: t.ownerId,
     ownerIsBot: !!t.ownerIsBot,
     ownerName: t.ownerName
-      ? `${t.ownerName}${t.ownerStatus === "quit" || t.ownerStatus === "eliminated" ? tr("village.inactive") : ""}`
+      ? `${t.allianceTag ? `[${t.allianceTag}] ` : ""}${t.ownerName}${t.ownerStatus === "quit" || t.ownerStatus === "eliminated" ? tr("village.inactive") : ""}`
       : null,
     ownerPoints: t.ownerId ? (state.players[t.ownerId]?.points ?? null) : null,
     x,

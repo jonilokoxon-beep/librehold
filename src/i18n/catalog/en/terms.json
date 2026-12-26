@@ -1,13 +1,13 @@
 {
   "terms": {
-    "title": "Terms of play — LibreHold",
-    "description": "The rules of LibreHold in plain words: who runs it, accounts and guests, fair play, moderation, how worlds end, no warranty and how to reach us.",
+    "title": "Terms of play — Empire Dominion",
+    "description": "The rules of Empire Dominion in plain words: who runs it, accounts and guests, fair play, moderation, how worlds end, no warranty and how to reach us.",
     "heading": "Terms of play",
     "updated": "Draft, 21 October 2026",
     "sections": {
       "operator": {
         "title": "Who runs the game",
-        "body": "LibreHold is a free strategy game for the browser, run by tomcatflow.com. It is a hobby project that started as a game for friends and is now open to anyone.\n\nThere is nothing to buy. No payments exist in the game, there are no ads, and nobody can pay for an advantage over other players. If that ever changes, these terms will change first, and the changelog will say so.\n\nBy playing, you agree to the rules on this page. They are short on purpose and written in plain words."
+        "body": "Empire Dominion is a free strategy game for the browser, run by whoever hosts this server. It is a hobby project, still in development.\n\nThere is nothing to buy. No payments exist in the game, there are no ads, and nobody can pay for an advantage over other players. If that ever changes, these terms will change first, and the changelog will say so.\n\nBy playing, you agree to the rules on this page. They are short on purpose and written in plain words."
       },
       "accounts": {
         "title": "Accounts and guests",
@@ -15,7 +15,7 @@
       },
       "fairPlay": {
         "title": "Fair play",
-        "body": "LibreHold is only fun when everybody plays by the same rules.\n\nOne account per person. Do not keep extra accounts to feed resources or troops to your main one, and do not share an account with someone else.\n\nNo automation. Every order in the game is given by a person: no scripts, bots, macros, extensions that play for you or tools that send orders on their own. The labelled bots on the map are part of the game; you may not bring your own.\n\nNo exploiting bugs. If you find something that gives you resources, troops or speed you should not have, do not use it: report it instead. Reporting a bug never gets you into trouble."
+        "body": "Empire Dominion is only fun when everybody plays by the same rules.\n\nOne account per person. Do not keep extra accounts to feed resources or troops to your main one, and do not share an account with someone else.\n\nNo automation. Every order in the game is given by a person: no scripts, bots, macros, extensions that play for you or tools that send orders on their own. The labelled bots on the map are part of the game; you may not bring your own.\n\nNo exploiting bugs. If you find something that gives you resources, troops or speed you should not have, do not use it: report it instead. Reporting a bug never gets you into trouble."
       },
       "moderation": {
         "title": "Names and moderation",
@@ -27,7 +27,7 @@
       },
       "warranty": {
         "title": "No warranty",
-        "body": "LibreHold is free and provided as it is, without any warranty. It is made and run in spare time.\n\nThe game may be unavailable now and then, for an update, a repair or because something broke. Its rules, numbers and looks may change at any time, in a long world too, and progress can be lost because of a bug or a failure.\n\nPlay because it is fun, not because you depend on it."
+        "body": "Empire Dominion is free and provided as it is, without any warranty. It is made and run in spare time.\n\nThe game may be unavailable now and then, for an update, a repair or because something broke. Its rules, numbers and looks may change at any time, in a long world too, and progress can be lost because of a bug or a failure.\n\nPlay because it is fun, not because you depend on it."
       },
       "contact": {
         "title": "Contact",

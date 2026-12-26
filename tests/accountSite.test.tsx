@@ -290,7 +290,7 @@ describe("account site", () => {
     await waitFor(() =>
       expect(
         calls.find((c) => c.key === "POST /api/v1/worlds/3/join")?.body,
-      ).toEqual({ quadrant: "nw" }),
+      ).toEqual({ quadrant: "nw", civilization: "aurelian" }),
     );
   });
 

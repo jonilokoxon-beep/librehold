@@ -108,3 +108,17 @@ is drawn as a stand-in.
 ## Sound
 
 The sound cues (`src/ui/sound.ts`) are generated in WebAudio — there are no audio files.
+
+## Empire Dominion branding
+
+| File | Origin and licence |
+|---|---|
+| `src/branding/emblem.svg` | original emblem made for this project, AGPL-3.0 like the code |
+| `public/account/og/*.png` | replaced: drawn by `scripts/branding/preview.py` from the emblem and the OFL Cinzel font; no artwork from the original project |
+
+The in-game pixel art under `src/assets/pixel/` and `docs/media/` is still the original project's, under
+`LICENSE-ART.md`: it may only be used unchanged, on a non-commercial server with no paid access, paid items or
+advertising. It has to be replaced before any shop takes real money.
+
+`src/assets/pixel/ui/icons/nav-commanders.png` and `nav-alliance.png` are this project's own drawings
+(`scripts/branding/icons.py`, AGPL-3.0); the restrictions on the other files in that folder do not apply to them.

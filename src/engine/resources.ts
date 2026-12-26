@@ -1,4 +1,5 @@
 import { RESOURCE_BALANCE, BONUS_BALANCE } from "../data/buildings.data";
+import { perkOf } from "./modifiers";
 import { UNITS } from "../data/units.data";
 import {
   productionPerHour,
@@ -40,7 +41,12 @@ export function villageProductionPerHour(
   const rate =
     (RESOURCE_BALANCE.baseProductionPerHour + fromBuilding) *
     bonusProductionMultiplier(v.bonus, r);
-  return rate * cfg.worldSpeed * modifiersFor(cfg, v).resources;
+  return (
+    rate *
+    cfg.worldSpeed *
+    modifiersFor(cfg, v).resources *
+    perkOf(v).production
+  );
 }
 
 export function villageStorageCapacity(v: Village): number {

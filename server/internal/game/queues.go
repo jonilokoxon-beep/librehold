@@ -38,7 +38,7 @@ func jobDurationMs(v *Village, job *BuildJob, index int, cfg *WorldConfig) int64
 	} else {
 		base = BuildTimeMs(job.Building, job.TargetLevel, mainLevel, cfg.WorldSpeed)
 	}
-	return int64(math.Round(float64(base) / sideModifiers(cfg, v.OwnerID).Building))
+	return int64(math.Round(float64(base) / sideModifiers(cfg, v.OwnerID).Building * perkOf(v).BuildTime))
 }
 
 // RescheduleBuildQueue recomputes the queue's timetable: a started first job keeps its times, the next ones
@@ -74,7 +74,7 @@ func CheckBuild(w World, v *Village, b BuildingID) BuildCheck {
 	cost := BuildCost(b, min(targetLevel, def.MaxLevel))
 	popDelta := BuildingPopulation(b, targetLevel) - BuildingPopulation(b, targetLevel-1)
 	durationMs := int64(math.Round(float64(BuildTimeMs(b, min(targetLevel, def.MaxLevel), levels[BMain], cfg.WorldSpeed)) /
-		sideModifiers(cfg, v.OwnerID).Building))
+		sideModifiers(cfg, v.OwnerID).Building * perkOf(v).BuildTime))
 	var blockers []Blocker
 
 	if targetLevel > def.MaxLevel {

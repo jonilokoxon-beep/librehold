@@ -27,6 +27,7 @@ function publicAsPlayer(p: PlayerState["players"][string], id: string): Player {
     joinAt: 0,
     status: p.status,
     points: p.points,
+    allianceTag: p.allianceTag,
     history: { hourly: [], daily: [] },
   };
 }
@@ -60,6 +61,7 @@ export function toGameState(
   }
   players[HUMAN_ID] = {
     ...players[HUMAN_ID],
+    allianceTag: s.players[me]?.allianceTag,
     ...s.player,
     id: HUMAN_ID,
     isHuman: true,
@@ -79,6 +81,32 @@ export function toGameState(
       a.localeCompare(b),
   );
   return {
+    commanders: s.human.commanders ?? [],
+    items: s.human.items ?? [],
+    store: s.human.store,
+    season: s.human.season,
+    testStore: s.testStore,
+    challenge: s.challenge,
+    deposits: s.deposits,
+    activeCommanderId: s.human.activeCommanderId ?? "",
+    deputyCommanderId: s.human.deputyCommanderId ?? "",
+    alliance: s.human.alliance
+      ? {
+          ...s.human.alliance,
+          members: s.human.alliance.members.map((m) => ({
+            ...m,
+            playerId: toClientId(m.playerId, me),
+            help: m.help && {
+              ...m.help,
+              helpers: m.help.helpers.map((h) => toClientId(h, me)),
+            },
+          })),
+        }
+      : null,
+    allianceInvites: (s.human.allianceInvites ?? []).map((invite) => ({
+      ...invite,
+      invitedBy: toClientId(invite.invitedBy, me),
+    })),
     worldSeed: ONLINE_TERRAIN_SEED,
     now: s.now,
     lastRealTime: s.serverTime,

@@ -10,7 +10,7 @@ export function VillageScene() {
   const show = useUiStore((s) => s.prefs.showScene);
   if (!show) return null;
   return (
-    <div className="overflow-hidden bg-[#4f7a35] leading-none">
+    <div className="empire-village-stage overflow-hidden leading-none">
       <PixelVillageScene key={villageId} villageId={villageId} mode={mode} />
     </div>
   );

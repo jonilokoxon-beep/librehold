@@ -7,6 +7,7 @@ import (
 	"maps"
 	"regexp"
 	"slices"
+	"strings"
 
 	"librehold/internal/game"
 )
@@ -290,6 +291,87 @@ type claimIn struct {
 	VillageID string `json:"villageId"`
 }
 
+type commanderIn struct {
+	ID string `json:"id"`
+}
+
+type commanderRecruitIn struct {
+	ID        string `json:"id"`
+	VillageID string `json:"villageId"`
+}
+
+type storeBuyIn struct {
+	OfferID   string `json:"offerId"`
+	VillageID string `json:"villageId"`
+}
+
+type seasonClaimIn struct {
+	VillageID string `json:"villageId"`
+	Tier      int    `json:"tier"`
+	Premium   bool   `json:"premium"`
+}
+
+type challengeClaimIn struct {
+	VillageID string `json:"villageId"`
+	Goal      int    `json:"goal"`
+}
+
+type gatherIn struct {
+	VillageID string          `json:"villageId"`
+	Index     int             `json:"index"`
+	Units     game.UnitCounts `json:"units"`
+}
+
+type forgeItemIn struct {
+	ItemID    string `json:"itemId"`
+	VillageID string `json:"villageId"`
+}
+
+type equipItemIn struct {
+	CommanderID string        `json:"commanderId"`
+	Slot        game.ItemSlot `json:"slot"`
+	ItemID      string        `json:"itemId"` // empty takes the item off
+}
+
+type commanderSkillIn struct {
+	ID         string `json:"id"`
+	SkillIndex int    `json:"skillIndex"`
+}
+
+type allianceCreateIn struct {
+	Name string `json:"name"`
+	Tag  string `json:"tag"`
+}
+
+type allianceTargetIn struct {
+	TargetID game.PlayerID `json:"targetId"`
+}
+
+type allianceIDIn struct {
+	AllianceID string `json:"allianceId"`
+}
+
+type allianceMuteIn struct {
+	TargetID game.PlayerID `json:"targetId"`
+	Minutes  int           `json:"minutes"`
+}
+
+type allianceHelpIn struct {
+	VillageID string `json:"villageId"`
+}
+
+type allianceRoleIn struct {
+	TargetID game.PlayerID `json:"targetId"`
+	Officer  bool          `json:"officer"`
+}
+
+func (in *commanderSkillIn) validate() error {
+	if in.SkillIndex < 0 || in.SkillIndex >= game.CommanderSkillCount {
+		return &ErrValidation{Field: "skillIndex", Code: "outOfRange"}
+	}
+	return nil
+}
+
 var orders = map[string]orderSpec{
 	"build": order(func(w WorldTx, me game.PlayerID, in buildIn) error {
 		_, err := game.EnqueueBuild(w, me, in.VillageID, in.Building)
@@ -427,6 +509,91 @@ var orders = map[string]orderSpec{
 		_, err := game.ClaimQuest(w, me, in.QuestID, in.VillageID)
 		return err
 	}),
+	"set-deputy-commander": order(func(w WorldTx, me game.PlayerID, in commanderIn) error {
+		h := w.Human(me)
+		if h == nil {
+			return game.Rule("humanStateMissing", nil)
+		}
+		return game.SetDeputyCommander(h, in.ID)
+	}),
+	"set-active-commander": order(func(w WorldTx, me game.PlayerID, in commanderIn) error {
+		h := w.Human(me)
+		if h == nil {
+			return game.Rule("humanStateMissing", nil)
+		}
+		return game.SetActiveCommander(h, in.ID)
+	}),
+	"recruit-commander": order(func(w WorldTx, me game.PlayerID, in commanderRecruitIn) error {
+		return game.RecruitCommander(w, me, in.VillageID, in.ID)
+	}),
+	"store-claim": order(func(w WorldTx, me game.PlayerID, _ struct{}) error {
+		return game.ClaimTestCrowns(w, me)
+	}),
+	"store-buy": order(func(w WorldTx, me game.PlayerID, in storeBuyIn) error {
+		return game.BuyOffer(w, me, in.VillageID, in.OfferID)
+	}),
+	"gather": order(func(w WorldTx, me game.PlayerID, in gatherIn) error {
+		return game.Gather(w, me, in.VillageID, in.Index, in.Units)
+	}),
+	"join-challenge": order(func(w WorldTx, me game.PlayerID, _ struct{}) error {
+		return game.JoinChallenge(w, me)
+	}),
+	"claim-challenge": order(func(w WorldTx, me game.PlayerID, in challengeClaimIn) error {
+		return game.ClaimChallengeReward(w, me, in.VillageID, in.Goal)
+	}),
+	"claim-season": order(func(w WorldTx, me game.PlayerID, in seasonClaimIn) error {
+		return game.ClaimSeasonReward(w, me, in.VillageID, in.Tier, in.Premium)
+	}),
+	"store-season-pass": order(func(w WorldTx, me game.PlayerID, _ struct{}) error {
+		return game.BuySeasonPass(w, me)
+	}),
+	"forge-item": order(func(w WorldTx, me game.PlayerID, in forgeItemIn) error {
+		return game.ForgeItem(w, me, in.VillageID, in.ItemID)
+	}),
+	"equip-item": order(func(w WorldTx, me game.PlayerID, in equipItemIn) error {
+		h := w.Human(me)
+		if h == nil {
+			return &game.RuleError{Code: "invalid"}
+		}
+		return game.EquipItem(h, in.CommanderID, in.Slot, in.ItemID)
+	}),
+	"upgrade-commander-skill": order(func(w WorldTx, me game.PlayerID, in commanderSkillIn) error {
+		h := w.Human(me)
+		if h == nil {
+			return game.Rule("humanStateMissing", nil)
+		}
+		return game.UpgradeCommanderSkill(h, in.ID, in.SkillIndex)
+	}),
+	"create-alliance": order(func(w WorldTx, me game.PlayerID, in allianceCreateIn) error {
+		return game.CreateAlliance(w, me, in.Name, in.Tag)
+	}),
+	"invite-alliance-member": order(func(w WorldTx, me game.PlayerID, in allianceTargetIn) error {
+		return game.InviteToAlliance(w, me, in.TargetID)
+	}),
+	"accept-alliance-invite": order(func(w WorldTx, me game.PlayerID, in allianceIDIn) error {
+		return game.AcceptAllianceInvite(w, me, in.AllianceID)
+	}),
+	"leave-alliance": order(func(w WorldTx, me game.PlayerID, in struct{}) error {
+		return game.LeaveAlliance(w, me)
+	}),
+	"kick-alliance-member": order(func(w WorldTx, me game.PlayerID, in allianceTargetIn) error {
+		return game.KickAllianceMember(w, me, in.TargetID)
+	}),
+	"mute-alliance-member": order(func(w WorldTx, me game.PlayerID, in allianceMuteIn) error {
+		return game.MuteAllianceMember(w, me, in.TargetID, in.Minutes)
+	}),
+	"request-alliance-help": order(func(w WorldTx, me game.PlayerID, in allianceHelpIn) error {
+		return game.RequestAllianceHelp(w, me, in.VillageID)
+	}),
+	"help-ally": order(func(w WorldTx, me game.PlayerID, in allianceTargetIn) error {
+		return game.HelpAlly(w, me, in.TargetID)
+	}),
+	"set-alliance-officer": order(func(w WorldTx, me game.PlayerID, in allianceRoleIn) error {
+		return game.SetAllianceOfficer(w, me, in.TargetID, in.Officer)
+	}),
+	"transfer-alliance-leadership": order(func(w WorldTx, me game.PlayerID, in allianceTargetIn) error {
+		return game.TransferAllianceLeadership(w, me, in.TargetID)
+	}),
 }
 
 // OrderNames lists every order Order accepts, sorted.
@@ -450,6 +617,9 @@ func (s *Service) Order(ctx context.Context, acct *Account, worldID int64, name 
 		var seen json.RawMessage
 		if s.cfg.RecordDecisions {
 			seen = s.observe(w, me, name, body)
+		}
+		if strings.HasPrefix(name, "store-") && !s.cfg.TestStore {
+			return game.Rule("storeClosed", nil)
 		}
 		if err := run(w, me); err != nil {
 			return err

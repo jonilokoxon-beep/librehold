@@ -428,6 +428,18 @@
     "settings": {
       "label": "Settings",
       "short": "Settings"
+    },
+    "commanders": {
+      "label": "Commanders",
+      "short": "Commanders"
+    },
+    "alliance": {
+      "label": "Alliance",
+      "short": "Alliance"
+    },
+    "store": {
+      "label": "Store",
+      "short": "Store"
     }
   },
   "resourceBar": {
@@ -604,7 +616,7 @@
     "ptsShort": "pts",
     "help1": "Click a village to open its menu (Esc closes it). Drag the map with the mouse or a finger; zoom with the wheel or a two-finger pinch.",
     "help2": "A settlement grows with its points: hut (< 300) → fenced settlement (300) → palisade (1,000) → stone wall (3,000) → stronghold (9,000) → castle (11,000).",
-    "help3": "Dark slate roofs = barbarians · red roofs = you · roofs in a player's colour = other players · grey roofs = inactive (abandoned accounts) · gold outline and blue banner = active · gold banner = bonus · a dot in the corner = a command on the way.",
+    "help3": "Dark slate roofs = barbarians · red roofs = you · roofs in a player's colour = other players · grey roofs = inactive (abandoned accounts) · gold outline and blue banner = active · gold banner = bonus · a dot in the corner = a command on the way · gold frame with a tag = your alliance.",
     "army": {
       "ownAttack": "Your attack",
       "ownSupport": "Your support",
@@ -849,7 +861,7 @@
     "testAlarm": "Test: alarm",
     "shortcuts": "Shortcuts: <b>1</b>–<b>9</b> views, <b>,</b> / <b>.</b> previous / next village.",
     "credits": "Art: our own pixel art; fonts MedievalSharp and Cinzel (SIL OFL 1.1). The full list is in ASSETS.md.",
-    "legal": "© 2026 {author} and contributors. LibreHold is free software under the GNU AGPL 3.0 and comes without any warranty.",
+    "legal": "© 2026 {author} and contributors. Empire Dominion is a modified version based on LibreHold, free software under the GNU AGPL 3.0, and comes without any warranty.",
     "source": "Source code (AGPL-3.0)",
     "licence": "Licence",
     "chartEmpty": "Not enough data — the chart appears after a few finished buildings.",
@@ -871,7 +883,8 @@
     "today": "Today: attacks / loot",
     "title": "Settings",
     "lobby": "Lobby",
-    "logout": "Log out"
+    "logout": "Log out",
+    "showGuide": "Show the guide above the village"
   },
   "overview": {
     "addEverywhere": "Add {building} +1 in all ({n})",
@@ -1095,7 +1108,8 @@
       "support": "Support",
       "return": "Return",
       "trade": "Trade",
-      "intercept": "Interception"
+      "intercept": "Interception",
+      "gather": "Gathering"
     },
     "incoming": "INCOMING ",
     "turnBack": "Turn the troops back",
@@ -1257,6 +1271,277 @@
       "support": "Support",
       "return": "Return",
       "intercept": "Interception"
+    }
+  },
+  "commanders": {
+    "title": "Commander Hall",
+    "subtitle": "Your leaders, their progression and battlefield doctrines.",
+    "active": "Active commander",
+    "selected": "Currently leading your armies",
+    "select": "Assign commander",
+    "level": "Level",
+    "experience": "Experience",
+    "skillPoints": "Unspent skill points",
+    "skills": "Command skills",
+    "upgrade": "Upgrade skill",
+    "maxed": "MAX",
+    "needPoint": "Earn skill points by leveling commanders through battles.",
+    "noCommanders": "No commanders have joined your roster yet.",
+    "aurelius": "Aurelius Vane",
+    "aureliusTitle": "The Dawn Marshal",
+    "aureliusDesc": "A disciplined commander who strengthens direct assaults and protects victorious columns.",
+    "lyra": "Lyra Fen",
+    "lyraTitle": "Warden of the Greenways",
+    "lyraDesc": "A mobile commander who brings home more loot.",
+    "darius": "Darius Korr",
+    "dariusTitle": "The Iron Bastion",
+    "dariusDesc": "A fortress captain who keeps the column alive.",
+    "locked": "Not recruited",
+    "legendary": "Legendary",
+    "epic": "Epic",
+    "effect": {
+      "attack": "Attack power +{n}%",
+      "losses": "Losses in won attacks −{n}%",
+      "carry": "Haul capacity +{n}%",
+      "xp": "Commander experience +{n}%"
+    },
+    "perLevel": "per level",
+    "recruit": "Recruit",
+    "needs": "Needs {building} level {level} in the selected village.",
+    "cost": "Cost: {wood} wood, {clay} clay, {iron} iron.",
+    "skillName": {
+      "aurelius": {
+        "1": "Dawn Standard",
+        "2": "Measured Advance",
+        "3": "Shielded Column",
+        "4": "Lasting Resolve"
+      },
+      "lyra": {
+        "1": "Wayfinder",
+        "2": "Swift Current",
+        "3": "Living Supply",
+        "4": "River Ambush"
+      },
+      "darius": {
+        "1": "Iron Formation",
+        "2": "Hold the Line",
+        "3": "Forge Discipline",
+        "4": "Unbroken Wall"
+      }
+    },
+    "makeDeputy": "Make deputy",
+    "dismissDeputy": "Dismiss as deputy",
+    "deputyRule": "The deputy marches with the leader: an army gets half of the deputy's skills, not their equipment, and the deputy earns half the experience."
+  },
+  "alliance": {
+    "title": "Alliance Hall",
+    "subtitle": "Build a coalition, appoint officers and coordinate your kingdom.",
+    "createTitle": "Found an alliance",
+    "createHelp": "Choose an original name and a unique 2–5 character tag.",
+    "name": "Alliance name",
+    "tag": "Alliance tag",
+    "create": "Found alliance",
+    "invitations": "Invitations",
+    "noInvitations": "No pending invitations.",
+    "invitedBy": "Invited by",
+    "accept": "Accept",
+    "guildIdentity": "Kingdom coalition",
+    "members": "members",
+    "roster": "Alliance roster",
+    "leave": "Leave alliance",
+    "inviteTitle": "Recruit allies",
+    "inviteHelp": "Invite active human players in this world.",
+    "choosePlayer": "Choose a player",
+    "sendInvite": "Send invitation",
+    "noInvitePermission": "Only the leader and officers can invite players.",
+    "promote": "Appoint officer",
+    "demote": "Remove officer rank",
+    "remove": "Remove",
+    "actionComplete": "Alliance order completed.",
+    "role": {
+      "leader": "Alliance leader",
+      "officer": "Officer",
+      "member": "Member"
+    },
+    "transfer": "Transfer leadership",
+    "transferBeforeLeave": "Transfer leadership before leaving, or remove the remaining members."
+  },
+  "errors": {
+    "commanderOwned": "You already have this commander",
+    "commanderNeedsBuilding": "Building level {level} needed",
+    "commanderCost": "Not enough resources",
+    "commanderNotOwned": "Commander not recruited",
+    "noCommanderSkillPoints": "No skill points",
+    "commanderSkillMaxed": "Skill at maximum",
+    "itemOwned": "Already forged",
+    "itemNeedsSmithy": "Smithy level {level} needed",
+    "itemCost": "Not enough resources",
+    "chatMuted": "You are muted",
+    "allianceFull": "The alliance is full",
+    "allianceInviteExists": "Already invited",
+    "allianceInviteMissing": "No such invitation",
+    "allianceMissing": "You have no alliance",
+    "allianceNameOrTagTaken": "Name or tag already taken",
+    "allianceNoLongerExists": "That alliance no longer exists",
+    "alliancePermissionDenied": "Your rank doesn't allow that",
+    "allianceTargetUnavailable": "That player is not available",
+    "alreadyInAlliance": "You are already in an alliance",
+    "humanStateMissing": "Only active players can do that",
+    "invalidAllianceName": "The name needs 3–24 characters",
+    "invalidAllianceTag": "The tag needs 2–5 letters or digits",
+    "invalidAllianceTarget": "Not possible for that member",
+    "leaderMustTransferOrDisband": "Hand over leadership first",
+    "notInAlliance": "You have no alliance",
+    "targetAlreadyInAlliance": "That player already has an alliance",
+    "tooManyAllianceInvites": "That player has too many invitations",
+    "helpNothing": "Nothing is being built there",
+    "helpAsked": "You already asked for this one",
+    "helpGiven": "You already helped",
+    "helpFull": "Enough allies have helped",
+    "helpOver": "That work is already finished",
+    "storeClosed": "The store is closed on this server",
+    "storeClaimed": "Already claimed today",
+    "storeCrowns": "Not enough crowns",
+    "storeFull": "The storehouse is already full",
+    "seasonOwned": "You already have the pass",
+    "seasonLocked": "The pass is needed",
+    "seasonNotReached": "{points} points needed",
+    "seasonClaimed": "Already claimed",
+    "eventJoined": "You have already joined",
+    "eventNotJoined": "Join the event first",
+    "eventNotReached": "The goal is {n}",
+    "eventClaimed": "Already claimed",
+    "storeOnce": "Already bought; it can be bought once",
+    "gatherUnits": "You need troops at home that can carry goods",
+    "gatherTaken": "This deposit has already been gathered"
+  },
+  "armory": {
+    "title": "Armory",
+    "intro": "Forged once, worn by one commander at a time. Paid from the selected village.",
+    "needs": "Smithy level {level}",
+    "forge": "Forge",
+    "owned": "Forged",
+    "none": "Empty",
+    "slot": {
+      "weapon": "Weapon",
+      "armor": "Armour",
+      "standard": "Standard"
+    },
+    "item": {
+      "iron_blade": "Iron blade",
+      "dawn_blade": "Dawn blade",
+      "padded_coat": "Padded coat",
+      "plate_harness": "Plate harness",
+      "pack_saddle": "Pack saddle",
+      "supply_banner": "Supply banner",
+      "war_chronicle": "War chronicle"
+    }
+  },
+  "chat": {
+    "title": "Alliance chat",
+    "empty": "No messages yet.",
+    "write": "Message",
+    "send": "Send",
+    "delete": "Delete",
+    "deleteOf": "Delete the message from {name}",
+    "muted": "An officer has muted you for now.",
+    "mute": "Mute 1 h",
+    "unmute": "Unmute",
+    "rules": "Be decent. Your leader and officers can delete messages and mute members.",
+    "report": "Report",
+    "reportOf": "Report the message from {name}",
+    "reported": "Reported"
+  },
+  "allianceHelp": {
+    "title": "Help each other",
+    "intro": "Each ally can take 1% off your current construction, up to 10 allies.",
+    "ask": "Ask for help with {building} level {level}",
+    "nothing": "The selected village is not building anything.",
+    "line": "{name}: {building} level {level}",
+    "count": "{n} of 10 helped",
+    "help": "Help",
+    "helpFor": "Help {name}",
+    "none": "Nobody needs help right now."
+  },
+  "store": {
+    "title": "Store (test mode)",
+    "notice": "Test mode: crowns are free and nothing costs real money.",
+    "crowns": "Crowns: {n}",
+    "claim": "Claim {n} test crowns",
+    "claimed": "Today's test crowns are claimed.",
+    "buy": "Buy for {n}",
+    "buyOf": "Buy {name} for {n} crowns",
+    "history": "Recent purchases",
+    "offer": {
+      "supply_crate": "Supply crate",
+      "builders_rush": "Builders' rush",
+      "season_pass": "Season pass",
+      "starter_pack": "Starter pack"
+    },
+    "what": {
+      "supply_crate": "Adds {n} of each resource to the selected village, up to its storehouse.",
+      "builders_rush": "Takes {n}% off what remains of the selected village's construction.",
+      "starter_pack": "Adds {n} of each resource to the selected village, up to its storehouse. Once only."
+    },
+    "vip": "VIP level {level}: {n}% off in the store.",
+    "vipNext": "Spend {n} more crowns for the next level.",
+    "firstBonus": "Your first purchase adds {n} of each resource.",
+    "owned": "Bought"
+  },
+  "season": {
+    "title": "Season pass",
+    "intro": "Village points move the season, which lasts as long as the world. Each reward goes to the selected village.",
+    "points": "Your points: {n}",
+    "tier": "{n} points",
+    "free": "Free",
+    "premium": "Premium",
+    "each": "{n} of each",
+    "claim": "Claim",
+    "claimOf": "Claim the {track} reward at {n} points",
+    "claimed": "Claimed",
+    "buy": "Unlock premium for {n} test crowns"
+  },
+  "firstSteps": {
+    "title": "Your kingdom: first steps",
+    "done": "Done",
+    "go": "Go",
+    "goTo": "Go: {step}",
+    "step": {
+      "commander": "Recruit a second commander",
+      "item": "Forge a piece of equipment",
+      "alliance": "Found or join an alliance",
+      "season": "Claim a season reward",
+      "quest": "Claim a quest reward",
+      "event": "Join the current event"
+    },
+    "guide": "Guide: step {n} of {total}",
+    "hide": "Hide the guide"
+  },
+  "event": {
+    "join": "Join",
+    "ends": "Ends in",
+    "intro": "Events take turns. Only what you do after joining counts. Each reward goes to the selected village.",
+    "progress": "Your progress: {n}",
+    "goal": "Goal: {n}",
+    "reward": "{n} of each",
+    "claim": "Claim",
+    "claimOf": "Claim the reward for goal {n}",
+    "claimed": "Claimed",
+    "warpath": "Warpath: win battles",
+    "watchers": "Watchers: send scouts",
+    "caravans": "Caravans: send merchants"
+  },
+  "deposits": {
+    "title": "Deposits near this village",
+    "intro": "Send troops to collect. They are away for the march there and back plus the work, and can be met in the field.",
+    "ends": "New deposits in",
+    "send": "Gather",
+    "sendTo": "Gather at {x}|{y}",
+    "taken": "Gathered",
+    "kind": {
+      "wood": "Wood: {n}",
+      "clay": "Clay: {n}",
+      "iron": "Iron: {n}"
     }
   }
 }

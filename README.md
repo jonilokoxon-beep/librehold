@@ -1,27 +1,29 @@
 <p align="center">
-  <img src="public/account/og/home.png" alt="LibreHold: pixel art villages, castles and mountains on a green map" width="720">
+  <img src="public/account/og/home.png" alt="Current inherited gameplay preview; original Empire Dominion art direction is pending" width="720">
 </p>
 
-<h1 align="center">LibreHold</h1>
+<h1 align="center">EMPIRE DOMINION</h1>
 
 <p align="center">
-  A free, open-source browser strategy game: grow a settlement from a hut to a castle, raise an army, raid and conquer.
-</p>
-
-<p align="center">
-  <a href="https://librehold.org"><b>▶ Play now in your browser</b></a> — no download, no sign-up
+  An original medieval kingdom strategy game in development, built on the LibreHold open-source game foundation.
 </p>
 
 <p align="center">
-  <a href="https://librehold.org">Website</a> ·
+  <b>Development branch:</b> <code>empire-dominion-dev</code> · Not yet a public release
+</p>
+
+> **Project origin:** Empire Dominion is a modified fork based on LibreHold by Szymon Kocur and contributors. It is independent and is not endorsed by the original authors. The inherited artwork is restricted to unchanged, non-commercial use under <code>LICENSE-ART.md</code>; it must be replaced with original or commercially licensed assets before monetization or commercial operation.
+
+<p align="center">
+  <a href="docs/EMPIRE_DOMINION_PLAN.md">Project plan</a> ·
+  <a href="docs/EMPIRE_DOMINION_PROGRESS.md">Progress</a> ·
   <a href="docs/development.md">Development</a> ·
   <a href="deploy/README.md">Self-hosting</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/github/v/tag/librehold-game/librehold?filter=v*&sort=semver&label=alpha&color=orange" alt="Latest version (alpha)"></a>
-  <a href="https://github.com/librehold-game/librehold/actions/workflows/ci.yml"><img src="https://github.com/librehold-game/librehold/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/status-development-orange" alt="Development status">
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-AGPL--3.0-blue" alt="Code licence: AGPL-3.0"></a>
   <img src="https://img.shields.io/badge/server-Go-00ADD8" alt="Server: Go">
   <img src="https://img.shields.io/badge/client-React-61DAFB" alt="Client: React">
@@ -31,9 +33,9 @@
   <img src="docs/media/gameplay.gif" alt="Gameplay: a village growing inside its palisade, then an army marching across the map" width="720">
 </p>
 
-## About
+## About the inherited game foundation
 
-LibreHold is a multiplayer village strategy game that runs in the browser. Every world lives on the server, so your
+The current playable foundation is a multiplayer village strategy game that runs in the browser. Every world lives on the server, so your
 villages keep growing and your armies keep marching while you are away. Bots fill the map, so a world is never empty,
 even with a handful of friends.
 

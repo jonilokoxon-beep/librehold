@@ -177,6 +177,9 @@ func RecruitTimeMs(u UnitID, buildingLevel int, cfg *WorldConfig, v *Village) in
 	}
 	ms := (def.BaseRecruitSec * math.Pow(UnitBalance.RecruitTimeFactor, float64(max(1, buildingLevel)-1)) * 1000) /
 		(cfg.WorldSpeed * side)
+	if v != nil {
+		ms *= perkOf(v).RecruitTime
+	}
 	if v != nil && v.Bonus != nil {
 		if v.Bonus.Kind == "infantry" && def.Building == BBarracks || v.Bonus.Kind == "cavalry" && def.Building == BStable {
 			ms *= BonusBalance.RecruitTimeFactor

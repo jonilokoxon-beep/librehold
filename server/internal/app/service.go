@@ -18,6 +18,8 @@ type Config struct {
 	RegistrationsPerHour int
 	// GuestsPerHour is how many guest accounts one client address may open within an hour; 10 unless set.
 	GuestsPerHour int
+	// TestStore offers the store with free test crowns; off unless the host switches it on.
+	TestStore bool
 	// WorldRequestsPerMinute is how many state reads and orders one account may send within a minute, over all its
 	// worlds; 300 unless set. Each of them catches its world up and holds it while it works.
 	WorldRequestsPerMinute int

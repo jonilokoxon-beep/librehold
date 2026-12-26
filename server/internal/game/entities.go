@@ -85,13 +85,18 @@ type Village struct {
 	ResearchQueue      []ResearchJob         `json:"researchQueue"`
 	Research           Units                 `json:"research"`
 	Bonus              *VillageBonus         `json:"bonus,omitempty"`
-	BuildPlan          []BuildingID          `json:"buildPlan,omitempty"`
-	ConqueredAt        *int64                `json:"conqueredAt,omitempty"`
+	// Civilization is the owner's, kept here so that rate formulas need only the village.
+	Civilization CivilizationID `json:"civilization,omitempty"`
+	BuildPlan    []BuildingID   `json:"buildPlan,omitempty"`
+	ConqueredAt  *int64         `json:"conqueredAt,omitempty"`
 }
 
 type Command struct {
 	ID             string      `json:"id"`
-	Type           string      `json:"type"` // attack | support | return | trade | intercept
+	CommanderID    string      `json:"commanderId,omitempty"`
+	DeputyID       string      `json:"deputyId,omitempty"`
+	Gather         bool        `json:"gather,omitempty"` // coming home from a deposit
+	Type           string      `json:"type"`             // attack | support | return | trade | intercept
 	OriginID       string      `json:"originId"`
 	TargetID       string      `json:"targetId"`
 	Units          UnitCounts  `json:"units"`
@@ -226,25 +231,26 @@ type PointsHistory struct {
 }
 
 type Player struct {
-	ID              PlayerID      `json:"id"`
-	Name            string        `json:"name"`
-	IsHuman         bool          `json:"isHuman"`
-	Color           string        `json:"color"`
-	VillageIDs      []string      `json:"villageIds"`
-	Coins           int           `json:"coins"`
-	NoblesTrained   int           `json:"noblesTrained"`
-	BuildQueueSlots int           `json:"buildQueueSlots"`
-	ProtectedUntil  int64         `json:"protectedUntil"`
-	JoinAt          int64         `json:"joinAt"`
-	Status          PlayerStatus  `json:"status"`
-	Points          int           `json:"points"`
-	QuitAt          *int64        `json:"quitAt,omitempty"`
-	History         PointsHistory `json:"history"`
-	OD              ODCounts      `json:"od,omitzero"`
-	Daily           []DailyCounts `json:"daily,omitempty"`
-	AccountID       int64         `json:"-"`
-	Key             string        `json:"key,omitempty"` // a human's player key, its name in the action log
-	IsGuest         bool          `json:"isGuest,omitempty"`
+	ID              PlayerID       `json:"id"`
+	Civilization    CivilizationID `json:"civilization,omitempty"`
+	Name            string         `json:"name"`
+	IsHuman         bool           `json:"isHuman"`
+	Color           string         `json:"color"`
+	VillageIDs      []string       `json:"villageIds"`
+	Coins           int            `json:"coins"`
+	NoblesTrained   int            `json:"noblesTrained"`
+	BuildQueueSlots int            `json:"buildQueueSlots"`
+	ProtectedUntil  int64          `json:"protectedUntil"`
+	JoinAt          int64          `json:"joinAt"`
+	Status          PlayerStatus   `json:"status"`
+	Points          int            `json:"points"`
+	QuitAt          *int64         `json:"quitAt,omitempty"`
+	History         PointsHistory  `json:"history"`
+	OD              ODCounts       `json:"od,omitzero"`
+	Daily           []DailyCounts  `json:"daily,omitempty"`
+	AccountID       int64          `json:"-"`
+	Key             string         `json:"key,omitempty"` // a human's player key, its name in the action log
+	IsGuest         bool           `json:"isGuest,omitempty"`
 }
 
 // ---- bot brain ----
@@ -413,13 +419,23 @@ type PlayerStats struct {
 
 // HumanState holds what only a human player has; one per human.
 type HumanState struct {
-	Stats          PlayerStats        `json:"stats"`
-	Quests         QuestState         `json:"quests"`
-	FarmAssistant  FarmAssistantState `json:"farmAssistant"`
-	Trader         TraderState        `json:"trader"`
-	Groups         []VillageGroup     `json:"villageGroups"`
-	BuildTemplates []BuildTemplate    `json:"buildTemplates"`
-	AggressorUntil int64              `json:"aggressorUntil"`
+	Stats             PlayerStats         `json:"stats"`
+	Quests            QuestState          `json:"quests"`
+	FarmAssistant     FarmAssistantState  `json:"farmAssistant"`
+	Trader            TraderState         `json:"trader"`
+	Groups            []VillageGroup      `json:"villageGroups"`
+	BuildTemplates    []BuildTemplate     `json:"buildTemplates"`
+	AggressorUntil    int64               `json:"aggressorUntil"`
+	Commanders        []CommanderProgress `json:"commanders,omitempty"`
+	ActiveCommanderID string              `json:"activeCommanderId,omitempty"`
+	DeputyCommanderID string              `json:"deputyCommanderId,omitempty"`
+	Gathered          []string            `json:"gathered,omitempty"` // deposits emptied this round
+	Items             []string            `json:"items,omitempty"`    // forged equipment
+	Store             *StoreState         `json:"store,omitempty"`
+	Season            *SeasonState        `json:"season,omitempty"`
+	Challenge         *ChallengeState     `json:"challenge,omitempty"`
+	Alliance          *AllianceState      `json:"alliance,omitempty"`
+	AllianceInvites   []AllianceInvite    `json:"allianceInvites,omitempty"`
 }
 
 // ---- per-player records ----

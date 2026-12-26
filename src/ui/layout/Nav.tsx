@@ -21,6 +21,9 @@ export const TABS: {
   { id: "news", enabled: true, key: "7", primary: false },
   { id: "quests", enabled: true, key: "8", primary: false },
   { id: "ranking", enabled: true, key: "0", primary: false },
+  { id: "commanders", enabled: true, key: "c", primary: false },
+  { id: "alliance", enabled: true, key: "a", primary: false },
+  { id: "store", enabled: true, key: "t", primary: false },
   { id: "settings", enabled: true, key: "9", primary: false },
 ];
 
@@ -71,6 +74,9 @@ export function Nav({
     setMore(false);
   };
   const openReport = useUiStore((s) => s.setReportOpen);
+  // The store has a tab only on a server that offers it.
+  const testStore = useGameStore((s) => s.game?.testStore);
+  const offered = (tab: { id: ViewId }) => tab.id !== "store" || testStore;
   const worldName = useGameStore((s) =>
     worldDisplayName({ name: s.worldName, gameNumber: s.gameNumber }),
   );
@@ -94,7 +100,7 @@ export function Nav({
   return (
     <>
       <nav className="hidden md:flex gap-1 mt-3 pl-2 flex-wrap">
-        {TABS.map((tab) => (
+        {TABS.filter(offered).map((tab) => (
           <button
             key={tab.id}
             className={`tab ${view === tab.id ? "tab-active" : ""}`}
@@ -121,7 +127,7 @@ export function Nav({
       <nav className="md:hidden" aria-label={t("nav.label")}>
         {more && (
           <div className="fixed inset-x-1 bottom-[calc(54px+env(safe-area-inset-bottom,0px))] z-50 panel p-2 grid grid-cols-3 gap-1">
-            {SECONDARY_TABS.map((tab) => (
+            {SECONDARY_TABS.filter(offered).map((tab) => (
               <button
                 key={tab.id}
                 className={`navbtn !text-ink ${view === tab.id ? "bg-white/40 rounded" : ""}`}

@@ -62,6 +62,7 @@ type Worlds struct {
 	logs         actionLogs
 	timelines    timelines
 	updates      *fanout.Hub[app.Update]
+	chats        chats
 	wakeups      *fanout.Hub[int64]
 }
 

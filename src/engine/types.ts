@@ -146,6 +146,9 @@ export interface Command {
   targetId: string;
   units: Partial<Record<UnitId, number>>;
   haul?: ResourceSet;
+  /** A return that is collecting from a deposit on its way. */
+  gather?: boolean;
+  deputyId?: string;
   catapultTarget?: BuildingId;
   /** Trade: number of merchants on the way; `returning` = merchants heading home empty. */
   merchants?: number;
@@ -366,6 +369,8 @@ export interface Player {
   protectedUntil: number;
   joinAt: number;
   status: PlayerStatus;
+  /** Public: humans in an alliance. */
+  allianceTag?: string;
   /** Bots only. */
   brain?: BotBrain;
   /** Points from the last hourly ranking recount (public). */
@@ -402,6 +407,8 @@ export interface Village {
   research: Record<UnitId, number>;
 
   bonus?: VillageBonus;
+  /** The owner's civilization; absent for bots, barbarians and old saves. */
+  civilization?: "aurelian" | "verdant" | "ironclad";
   lastFarmedAt?: number;
   farmTargetFlags?: { hasWall: boolean; scoutedAt?: number };
   /** Build plan (template): next buildings are pushed to the queue when a slot frees up and resources suffice. */
@@ -603,7 +610,100 @@ export interface ScheduledSend {
   cancelAt?: number;
 }
 
+export interface CommanderProgress {
+  id: string;
+  level: number;
+  xp: number;
+  skillPoints: number;
+  skillLevels: [number, number, number, number];
+  equipment?: Partial<Record<ItemSlot, string>>;
+}
+
+/** A member's open call for help with the construction job their village is building. */
+export interface AllianceHelp {
+  villageId: string;
+  jobId: string;
+  building: BuildingId;
+  level: number;
+  completesAt: number;
+  helpers: string[];
+}
+
+export interface StoreState {
+  owned?: string[];
+  bonusUsed?: boolean;
+  crowns: number;
+  spent?: number;
+  claimedAt?: number;
+  purchases?: { offer: string; crowns: number; at: number }[];
+}
+
+export interface SeasonState {
+  premium?: boolean;
+  claimedFree?: number[];
+  claimedPremium?: number[];
+}
+
+export type ItemSlot = "weapon" | "armor" | "standard";
+
+export interface AllianceMember {
+  playerId: PlayerId;
+  name: string;
+  role: "leader" | "officer" | "member";
+  joinedAt: number;
+  /** World ms until which the member cannot write in the chat. */
+  mutedUntil?: number;
+  help?: AllianceHelp;
+}
+export interface AllianceState {
+  id: string;
+  name: string;
+  tag: string;
+  createdAt: number;
+  members: AllianceMember[];
+}
+export interface AllianceInvite {
+  allianceId: string;
+  name: string;
+  tag: string;
+  invitedBy: PlayerId;
+  invitedByName: string;
+  at: number;
+}
+
+export interface ChallengeView {
+  index: number;
+  endsAt: number;
+  joined: boolean;
+  progress: number;
+  claimed?: number[];
+}
+
+export interface Deposit {
+  x: number;
+  y: number;
+  resource: "wood" | "clay" | "iron";
+  amount: number;
+  endsAt: number;
+  taken: boolean;
+}
+
 export interface GameState {
+  commanders?: CommanderProgress[];
+  activeCommanderId?: string;
+  deputyCommanderId?: string;
+  /** Where each of the player's villages can gather now. */
+  deposits?: Record<string, Deposit[]>;
+  /** The server offers the test store, and what the player has in it. */
+  testStore?: boolean;
+  store?: StoreState;
+  season?: SeasonState;
+  /** The event running now, with this player's progress. */
+  challenge?: ChallengeView;
+  /** Forged equipment. */
+  items?: string[];
+  alliance?: AllianceState | null;
+  allianceInvites?: AllianceInvite[];
   worldSeed: number;
   /** Current world time in ms. */
   now: number;

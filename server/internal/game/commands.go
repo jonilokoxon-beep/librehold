@@ -39,6 +39,7 @@ type SendOpts struct {
 	CatapultTarget *BuildingID
 	AutoFarm       bool
 	Farm           bool
+	CommanderID    string
 }
 
 // CheckSend says whether troops can leave originID for (tx, ty) as an attack or support (no mutation).
@@ -117,6 +118,23 @@ func SendCommand(w World, actor PlayerID, originID string, tx, ty int, u UnitCou
 	if len(check.Blockers) > 0 {
 		return nil, Blocked("send", check.Blockers...)
 	}
+	commanderID, deputyID := "", ""
+	if typ == "attack" || typ == "support" {
+		if h := w.Human(actor); h != nil {
+			commanderID = opts.CommanderID
+			if commanderID == "" {
+				commanderID = h.ActiveCommanderID
+			}
+			if commanderID != "" {
+				if _, ok := CommanderByID(commanderID); !ok || FindCommander(h, commanderID) == nil {
+					return nil, Rule("commanderNotOwned", map[string]any{"id": commanderID})
+				}
+			}
+			if commanderID != "" && h.DeputyCommanderID != commanderID {
+				deputyID = h.DeputyCommanderID
+			}
+		}
+	}
 	origin := w.Village(originID)
 	target := EnsureVillage(w, tx, ty)
 	if target == nil {
@@ -130,7 +148,7 @@ func SendCommand(w World, actor PlayerID, originID string, tx, ty int, u UnitCou
 		}
 	}
 	c := &Command{ID: w.NewID("c"), Type: typ, OriginID: originID, TargetID: target.ID, Units: sent,
-		DepartedAt: w.Now(), ArrivesAt: w.Now() + check.TravelMs, AutoFarm: opts.AutoFarm, Farm: opts.Farm}
+		DepartedAt: w.Now(), ArrivesAt: w.Now() + check.TravelMs, AutoFarm: opts.AutoFarm, Farm: opts.Farm, CommanderID: commanderID, DeputyID: deputyID}
 	if opts.CatapultTarget != nil && sent[UCatapult] > 0 {
 		ct := *opts.CatapultTarget
 		c.CatapultTarget = &ct

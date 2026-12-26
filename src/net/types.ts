@@ -1,6 +1,10 @@
 import type { HostedCard } from "../account/api";
 import type { Locale } from "../i18n/i18n";
 import type {
+  ChallengeView,
+  Deposit,
+  AllianceInvite,
+  AllianceState,
   BuildTemplate,
   BuildingId,
   Command,
@@ -13,6 +17,8 @@ import type {
   QuestState,
   Report,
   ScheduledSend,
+  StoreState,
+  SeasonState,
   TraderState,
   UnitId,
   Village,
@@ -31,7 +37,23 @@ export interface Intel {
 }
 
 /** The parts of the engine's GameState that belong to one human. */
+export interface CommanderProgress {
+  id: string;
+  level: number;
+  xp: number;
+  skillPoints: number;
+  skillLevels: [number, number, number, number];
+}
+
 export interface HumanState {
+  store?: StoreState;
+  season?: SeasonState;
+  items?: string[];
+  commanders?: CommanderProgress[];
+  activeCommanderId?: string;
+  deputyCommanderId?: string;
+  alliance?: AllianceState | null;
+  allianceInvites?: AllianceInvite[];
   stats: PlayerStats;
   quests: QuestState;
   farmAssistant: FarmAssistantState;
@@ -50,6 +72,7 @@ export interface PublicPlayer {
   points: number;
   villageIds: string[];
   isBot: boolean;
+  allianceTag?: string;
 }
 
 /** A command as this player sees it: someone else's command coming at them has no `units`. */
@@ -132,6 +155,9 @@ export interface InstantView {
 }
 
 export interface PlayerState {
+  testStore?: boolean;
+  challenge?: ChallengeView;
+  deposits?: Record<string, Deposit[]>;
   me: PlayerId;
   worldId: number;
   worldName: string;
@@ -177,7 +203,17 @@ export type {
   Profile,
 } from "../shared/ranking/types";
 
-export type Topic = "state" | "reports" | "map" | "ranking" | "news";
+/** One alliance chat message as the server keeps it. */
+export interface ChatMessage {
+  id: number;
+  senderId: string;
+  senderName: string;
+  /** Wall ms. */
+  at: number;
+  text: string;
+}
+
+export type Topic = "state" | "reports" | "map" | "ranking" | "news" | "chat";
 
 export type LiveMessage =
   | { type: "hello"; serverTime: number; worldNow: number }

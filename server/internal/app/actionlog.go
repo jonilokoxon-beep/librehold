@@ -61,6 +61,8 @@ type joinEntry struct {
 	PlayerID game.PlayerID `json:"playerId"`
 	Quadrant game.Quadrant `json:"quadrant"`
 	Guest    bool          `json:"guest,omitempty"`
+	// Empty in logs written before civilizations; replay then grants no perk.
+	Civilization game.CivilizationID `json:"civilization,omitempty"`
 }
 
 type resumeEntry struct {

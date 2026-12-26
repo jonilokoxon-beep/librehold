@@ -1,3 +1,4 @@
+import { GuideCard } from "./FirstSteps";
 import { buildingName, resourceName } from "../../i18n/names";
 import { t, useT } from "../../i18n/i18n";
 import { bonusLabel } from "../map/villageInfo";
@@ -261,6 +262,7 @@ export function VillageView() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_270px] gap-3 items-start">
       <div className="min-w-0">
+        <GuideCard />
         <ScenePanel />
         <IncomingList villageId={activeId} />
         <BuildQueuePanel />

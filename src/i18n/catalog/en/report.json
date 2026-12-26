@@ -47,7 +47,9 @@
         "new": "new",
         "read": "read",
         "done": "done"
-      }
+      },
+      "removeMessage": "Remove message",
+      "removed": "Message removed"
     }
   },
   "privacy": {
@@ -56,8 +58,8 @@
   },
   "head": {
     "report": {
-      "title": "Report a problem — LibreHold",
-      "description": "Tell the admin of LibreHold about a bug, a player who breaks the rules, or ask a question. No account needed."
+      "title": "Report a problem — Empire Dominion",
+      "description": "Tell the admin of Empire Dominion about a bug, a player who breaks the rules, or ask a question. No account needed."
     }
   }
 }

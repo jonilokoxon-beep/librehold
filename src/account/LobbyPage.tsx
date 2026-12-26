@@ -6,6 +6,7 @@ import {
   api,
   errorText,
   type Account,
+  type CivilizationId,
   type HostLimits,
   type LobbyView,
   type Quadrant,
@@ -39,16 +40,19 @@ function Summary({ w }: { w: WorldCard }) {
   );
 }
 
+const CIVILIZATIONS: CivilizationId[] = ["aurelian", "verdant", "ironclad"];
+
 function OpenWorld({ w, onJoined }: { w: WorldCard; onJoined: () => void }) {
   const t = useT();
   const [quadrant, setQuadrant] = useState<Quadrant>("random");
+  const [civilization, setCivilization] = useState<CivilizationId>("aurelian");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const join = async () => {
     setBusy(true);
     setError("");
     try {
-      await api.join(w.id, quadrant);
+      await api.join(w.id, quadrant, civilization);
       onJoined();
     } catch (err) {
       setError(errorText(err));
@@ -76,6 +80,21 @@ function OpenWorld({ w, onJoined }: { w: WorldCard; onJoined: () => void }) {
             </option>
           ))}
         </select>
+        <label htmlFor={`civilization-${w.id}`}>
+          {t("lobby.civilization")}
+        </label>
+        <select
+          id={`civilization-${w.id}`}
+          value={civilization}
+          onChange={(e) => setCivilization(e.target.value as CivilizationId)}
+        >
+          {CIVILIZATIONS.map((c) => (
+            <option key={c} value={c}>
+              {t(`lobby.civilizationName.${c}`)}
+            </option>
+          ))}
+        </select>
+        <p className="muted">{t(`lobby.civilizationPerk.${civilization}`)}</p>
         <button onClick={join} disabled={busy}>
           {t("lobby.join")}
         </button>

@@ -42,6 +42,17 @@
     "instant": {
       "title": "Szybka gra",
       "text": "Godzinny świat na małej mapie. Zaczynasz z rozbudowaną wioską, wojskiem i hetmanem gotowym zająć sąsiednią wioskę barbarzyńców."
+    },
+    "civilization": "Cywilizacja",
+    "civilizationName": {
+      "aurelian": "Dominium Aureliańskie",
+      "verdant": "Zielona Zgoda",
+      "ironclad": "Żelazny Pakt"
+    },
+    "civilizationPerk": {
+      "aurelian": "Rekrutacja wojsk trwa o 5% krócej.",
+      "verdant": "Twoje wioski produkują o 5% więcej surowców.",
+      "ironclad": "Budowa budynków trwa o 5% krócej."
     }
   },
   "admin": {
@@ -159,7 +170,7 @@
   },
   "privacy": {
     "title": "Prywatność",
-    "intro": "LibreHold to hobbystyczna gra robiona dla znajomych. Ta strona mówi, co gra o tobie przechowuje i po co.",
+    "intro": "Empire Dominion to hobbystyczna gra robiona dla znajomych. Ta strona mówi, co gra o tobie przechowuje i po co.",
     "account": "Konto przechowuje pseudonim, skrót hasła, język i datę ostatniej gry. Gość nie ma hasła; gość nieobecny przez 30 dni jest usuwany.",
     "actions": "Ruchy w grze (rozkazy, dołączanie do światów i odchodzenie z nich) są zapisywane, by ulepszać grę i jej SI. Serwer, który to włączy, zapisuje też przy każdym rozkazie stan twoich wiosek w tej chwili: surowce, budynki, badania, kolejki i wojska, armie w drodze do nich i z nich, a przy wysłaniu wojska także jego cel i pobliskie farmy w takim stanie, jaki znasz z raportów. Te zapisy służą do uczenia botów, by grały jak ludzie, zostają na tym serwerze i nie są publikowane. Używają losowego identyfikatora gracza, nigdy pseudonimu ani adresu IP.",
     "deletion": "Po usunięciu konta lub gościa jego zapisy zostają, ale nic nie łączy ich już z tobą; dawne rankingi pokazują go jako byłego gracza.",
@@ -218,28 +229,28 @@
   },
   "head": {
     "home": {
-      "title": "LibreHold — pikselowa wojna o wioski w przeglądarce",
+      "title": "Empire Dominion — pikselowa wojna o wioski w przeglądarce",
       "description": "Darmowa wojna o wioski w przeglądarce. Godzinne partie z ludźmi i botami albo długie światy na tygodnie."
     },
     "privacy": {
-      "title": "Prywatność — LibreHold",
-      "description": "Co LibreHold o tobie zapisuje, po co i jak to usunąć."
+      "title": "Prywatność — Empire Dominion",
+      "description": "Co Empire Dominion o tobie zapisuje, po co i jak to usunąć."
     },
     "notFound": {
-      "title": "Nie ma takiej strony — LibreHold",
+      "title": "Nie ma takiej strony — Empire Dominion",
       "description": "Tej strony nie ma. Wróć na stronę główną i zacznij grę."
     },
     "login": {
-      "title": "Logowanie — LibreHold"
+      "title": "Logowanie — Empire Dominion"
     },
     "register": {
-      "title": "Załóż konto — LibreHold"
+      "title": "Załóż konto — Empire Dominion"
     },
     "lobby": {
-      "title": "Lobby — LibreHold"
+      "title": "Lobby — Empire Dominion"
     },
     "admin": {
-      "title": "Panel administratora — LibreHold"
+      "title": "Panel administratora — Empire Dominion"
     }
   },
   "notFound": {

@@ -13,7 +13,7 @@
       "changelog": "Changelog",
       "terms": "Terms",
       "copyright": "© 2026 {author} and contributors",
-      "operator": "Hosted by {operator}",
+      "origin": "Modified version based on LibreHold by {author}",
       "source": "Source code (AGPL-3.0)"
     },
     "live": {

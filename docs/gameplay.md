@@ -174,3 +174,88 @@ The world is populated by bots that play like humans (`server/internal/game/bot_
 ## Quests
 
 `server/internal/game/data_quests.go` — a chain of 42 quests (`Requires` → active, a condition, an optional progress bar, `Reward`: resources / +1 queue slot / auto-farming). The server marks conditions as met and sends each active quest's bar with the player state; the player claims the reward in the **Quests** tab (resources above storage capacity are lost — the UI warns about it). Adding a quest = a new entry in the list, its texts in the catalogues and `npm run gen`; ids must be unique and requirements must point to earlier quests (a test checks this).
+
+## Civilizations
+
+A player picks one when joining. It applies to every village they hold, and passes to a new owner's choice when a
+village is conquered. Bots and barbarians have none.
+
+| Civilization | Effect |
+|---|---|
+| Aurelian Dominion | recruiting takes 5% less time |
+| Verdant Concord | villages produce 5% more resources |
+| Ironclad Pact | construction and demolition take 5% less time |
+
+Joining without a choice (an invite link) gives the Aurelian Dominion.
+
+## Commanders
+
+Every player starts with Aurelius Vane. Lyra Fen and Darius Korr are recruited in the Commander Hall, paid from the
+selected village:
+
+| Commander | Needs | Wood / clay / iron |
+|---|---|---|
+| Lyra Fen | Stable level 3 | 2,000 / 1,500 / 1,500 |
+| Darius Korr | Barracks level 5 | 1,500 / 2,000 / 1,500 |
+
+The active commander leads the attacks sent while they are active and earns experience from the battle. Each level
+gives a skill point; each of the four skills has five levels and improves attack power, losses in won attacks, haul
+capacity or commander experience. The exact values are in `server/internal/game/commander_skills.go`. No skill changes
+travel time, and commanders do not yet help in defence.
+
+### Equipment
+
+The armory in the Commander Hall forges seven items, each once per player, paid from the selected village, which needs a
+high enough smithy. A commander has a weapon, an armour and a standard slot; an item is worn by one commander at a
+time and counts in the battles of attacks that commander leads, as it is worn when the battle is fought. Costs and
+effects are in `server/internal/game/items.go`. From one commander, combat never applies more than +15% attack power,
+−25% losses or +30% haul capacity.
+
+## Alliances
+
+Players found an alliance, invite others, and appoint officers; an alliance holds up to 30 members.
+
+Members have a shared chat. A message has at most 300 characters, one account can send 12 a minute, and the newest 200
+of each alliance are kept. Authors can delete their own messages; the leader and officers can delete any and can mute
+a member (officers only mute members). Chat text is not part of the world state or the action log. Whoever runs a
+server with open registration is responsible for what players write there.
+A member can ask for help with the construction their village is building now; each of up to 10 allies can take 1% of
+its duration off (at least one second), once. Recruitment cannot be helped.
+A member can report another's message to the server's admin, who can remove it from the report list.
+Villages of your alliance have a gold frame with its tag on the map. An alliance's tag is public. The frame has no
+effect on the rules: there is no territory yet.
+
+## Test store
+
+A server started with `LH_TEST_STORE=true` has a Store tab. Crowns are free: 200 can be claimed once in 24 hours per
+world. A supply crate (100) adds 2,000 of each resource up to the storehouse; a builders' rush (60) takes a quarter off
+what remains of the construction in progress. No money is involved anywhere. It is off by default.
+
+## Events
+
+Three events take turns: Warpath (battles won), Watchers (scouts sent) and Caravans (merchants sent). One runs for 72
+hours at world speed 1, shorter on faster worlds but never under 10 minutes. A player joins in Quests, only what they
+do after joining counts, and each of three goals gives 300, 800 or 2000 of each resource to the selected village.
+
+## Deputy commander
+
+A player may appoint a second commander. Armies sent after that carry both: the leader in full, plus half of the
+deputy's skills (not equipment). The deputy earns half of the battle experience. The usual caps still apply.
+
+## Deposits
+
+Each village sees three deposits of wood, clay or iron nearby (1000-4000), new every 6 hours at world speed 1. Troops
+sent from the Map screen bring home what they can carry after the march both ways plus 30 minutes of work (shorter on
+faster worlds). Deposits are the village's own: no two players compete for one.
+
+## Test store offers
+
+The starter pack (3000 of each resource, 50 test crowns) can be bought once per world. The first offer a player buys
+also adds 500 of each resource. All of it exists only with `LH_TEST_STORE=true`.
+
+## Season pass and VIP
+
+The season lasts as long as the world and is moved by village points. Eight tiers, from 60 to 10,000 points, each give
+resources to a village, once. On a server with the test store, a pass for 300 test crowns opens a second, premium track.
+Crowns spent raise a VIP level (300, 800, 2,000) that makes store offers 5, 10 or 15% cheaper. The Quests tab also
+lists the first steps of commanders, equipment, alliances and the season.

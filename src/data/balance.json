@@ -385,6 +385,57 @@
     "hide",
     "wall"
   ],
+  "CHALLENGES": [
+    {
+      "goals": [
+        3,
+        10,
+        25
+      ],
+      "id": "warpath",
+      "metric": "battles"
+    },
+    {
+      "goals": [
+        3,
+        8,
+        20
+      ],
+      "id": "watchers",
+      "metric": "scouting"
+    },
+    {
+      "goals": [
+        3,
+        8,
+        20
+      ],
+      "id": "caravans",
+      "metric": "trade"
+    }
+  ],
+  "CHALLENGE_REWARDS": [
+    300,
+    800,
+    2000
+  ],
+  "CIVILIZATION_PERKS": {
+    "aurelian": {
+      "buildTime": 1,
+      "production": 1,
+      "recruitTime": 0.95
+    },
+    "ironclad": {
+      "buildTime": 0.95,
+      "production": 1,
+      "recruitTime": 1
+    },
+    "verdant": {
+      "buildTime": 1,
+      "production": 1.05,
+      "recruitTime": 1
+    }
+  },
   "COMBAT_BALANCE": {
     "buildingHpA": 0.39,
     "buildingHpB": 0.8,
@@ -400,6 +451,86 @@
     "wallDefenseFactor": 1.037,
     "wallHpA": 0.27,
     "wallHpB": 0.7
+  },
+  "COMMANDER_RULES": {
+    "aurelius": {
+      "skills": [
+        {
+          "effect": "attack",
+          "perLevel": 0.02
+        },
+        {
+          "effect": "losses",
+          "perLevel": 0.01
+        },
+        {
+          "effect": "carry",
+          "perLevel": 0.02
+        },
+        {
+          "effect": "xp",
+          "perLevel": 0.05
+        }
+      ]
+    },
+    "darius": {
+      "recruitment": {
+        "building": "barracks",
+        "cost": {
+          "clay": 2000,
+          "iron": 1500,
+          "wood": 1500
+        },
+        "level": 5
+      },
+      "skills": [
+        {
+          "effect": "attack",
+          "perLevel": 0.02
+        },
+        {
+          "effect": "losses",
+          "perLevel": 0.01
+        },
+        {
+          "effect": "xp",
+          "perLevel": 0.05
+        },
+        {
+          "effect": "losses",
+          "perLevel": 0.01
+        }
+      ]
+    },
+    "lyra": {
+      "recruitment": {
+        "building": "stable",
+        "cost": {
+          "clay": 1500,
+          "iron": 1500,
+          "wood": 2000
+        },
+        "level": 3
+      },
+      "skills": [
+        {
+          "effect": "xp",
+          "perLevel": 0.05
+        },
+        {
+          "effect": "losses",
+          "perLevel": 0.01
+        },
+        {
+          "effect": "carry",
+          "perLevel": 0.04
+        },
+        {
+          "effect": "attack",
+          "perLevel": 0.01
+        }
+      ]
+    }
   },
   "COMMAND_BALANCE": {
     "cancelWindowMs": 600000,
@@ -464,6 +595,95 @@
       "maxWall": 3,
       "minMinutesSinceAttack": 30,
       "radius": 15
+    }
+  },
+  "FIRST_PURCHASE_BONUS": 500,
+  "ITEM_ORDER": [
+    "iron_blade",
+    "dawn_blade",
+    "padded_coat",
+    "plate_harness",
+    "pack_saddle",
+    "supply_banner",
+    "war_chronicle"
+  ],
+  "ITEM_RULES": {
+    "dawn_blade": {
+      "cost": {
+        "clay": 3000,
+        "iron": 6000,
+        "wood": 4000
+      },
+      "effect": "attack",
+      "slot": "weapon",
+      "smithy": 10,
+      "value": 0.04
+    },
+    "iron_blade": {
+      "cost": {
+        "clay": 600,
+        "iron": 1200,
+        "wood": 800
+      },
+      "effect": "attack",
+      "slot": "weapon",
+      "smithy": 1,
+      "value": 0.02
+    },
+    "pack_saddle": {
+      "cost": {
+        "clay": 600,
+        "iron": 600,
+        "wood": 1200
+      },
+      "effect": "carry",
+      "slot": "standard",
+      "smithy": 2,
+      "value": 0.03
+    },
+    "padded_coat": {
+      "cost": {
+        "clay": 900,
+        "iron": 700,
+        "wood": 900
+      },
+      "effect": "losses",
+      "slot": "armor",
+      "smithy": 3,
+      "value": 0.02
+    },
+    "plate_harness": {
+      "cost": {
+        "clay": 3500,
+        "iron": 6000,
+        "wood": 3500
+      },
+      "effect": "losses",
+      "slot": "armor",
+      "smithy": 12,
+      "value": 0.04
+    },
+    "supply_banner": {
+      "cost": {
+        "clay": 3000,
+        "iron": 3000,
+        "wood": 6000
+      },
+      "effect": "carry",
+      "slot": "standard",
+      "smithy": 10,
+      "value": 0.06
+    },
+    "war_chronicle": {
+      "cost": {
+        "clay": 2500,
+        "iron": 1000,
+        "wood": 2000
+      },
+      "effect": "xp",
+      "slot": "standard",
+      "smithy": 5,
+      "value": 0.1
     }
   },
   "MAP": {
@@ -1110,6 +1330,69 @@
     "storageLevel0": 500,
     "storageWarningRatio": 0.9
   },
+  "SEASON_PASS_CROWNS": 300,
+  "SEASON_TIERS": [
+    {
+      "free": 200,
+      "points": 60,
+      "premium": 300
+    },
+    {
+      "free": 300,
+      "points": 150,
+      "premium": 450
+    },
+    {
+      "free": 500,
+      "points": 350,
+      "premium": 750
+    },
+    {
+      "free": 800,
+      "points": 700,
+      "premium": 1200
+    },
+    {
+      "free": 1200,
+      "points": 1500,
+      "premium": 1800
+    },
+    {
+      "free": 2000,
+      "points": 3000,
+      "premium": 3000
+    },
+    {
+      "free": 3000,
+      "points": 6000,
+      "premium": 4500
+    },
+    {
+      "free": 5000,
+      "points": 10000,
+      "premium": 7500
+    }
+  ],
+  "STORE_OFFERS": {
+    "builders_rush": {
+      "buildCut": 0.25,
+      "crowns": 60
+    },
+    "starter_pack": {
+      "crowns": 50,
+      "once": true,
+      "resources": 3000
+    },
+    "supply_crate": {
+      "crowns": 100,
+      "resources": 2000
+    }
+  },
+  "STORE_OFFER_ORDER": [
+    "starter_pack",
+    "supply_crate",
+    "builders_rush"
+  ],
   "UNITS": {
     "archer": {
       "attack": 15,
@@ -1445,6 +1728,16 @@
     ],
     "researchTimePerResourceSec": 0.3
   },
+  "VIP_DISCOUNT": [
+    5,
+    10,
+    15
+  ],
+  "VIP_SPEND": [
+    300,
+    800,
+    2000
+  ],
   "WORLD_LIMITS": {
     "beginnerProtectionDays": {
       "max": 30,

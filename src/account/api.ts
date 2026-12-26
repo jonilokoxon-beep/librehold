@@ -98,6 +98,7 @@ export interface AdminWorld {
   ended?: { at: number; reason: "time" | "domination" | "host" | "abandoned" };
 }
 export type Quadrant = "random" | "nw" | "ne" | "sw" | "se";
+export type CivilizationId = "aurelian" | "verdant" | "ironclad";
 
 /** Where Play puts the player: a world to open, or how long until a seat frees up. */
 export interface PlayResult {
@@ -229,6 +230,7 @@ export interface ProblemReport {
   build: string;
   userAgent: string;
   status: "new" | "read" | "done";
+  chatId?: number;
   closedAt?: string;
 }
 export interface LiveStrip {
@@ -429,8 +431,13 @@ export const api = {
     }),
   logout: () => call<void>("POST", "/api/v1/auth/logout"),
   lobby: () => call<LobbyView>("GET", "/api/v1/worlds"),
-  join: (worldId: number, quadrant: Quadrant) =>
+  join: (
+    worldId: number,
+    quadrant: Quadrant,
+    civilization: CivilizationId = "aurelian",
+  ) =>
     call<{ playerId: string }>("POST", `/api/v1/worlds/${worldId}/join`, {
       quadrant,
+      civilization,
     }),
 };

@@ -521,7 +521,7 @@ function CommandRow({ cmd }: { cmd: Command }) {
   useT();
   const cancel = useGameStore((s) => s.cancelCmd);
   const icon = COMMAND_ICON[cmd.type];
-  const label = t(`rally.cmd.${cmd.type}`);
+  const label = t(`rally.cmd.${cmd.gather ? "gather" : cmd.type}`);
   return (
     <tr className={incoming ? "text-bad font-semibold" : ""}>
       <td className="whitespace-nowrap">

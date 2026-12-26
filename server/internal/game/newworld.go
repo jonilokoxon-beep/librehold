@@ -52,6 +52,14 @@ var humanJoinHooks []func(w World, id PlayerID)
 // JoinHuman spawns a human at the edge of the settled area in the chosen quadrant, with
 // a new human's state, the starting guard and beginner protection. Human ids are `h<accountID>`.
 func JoinHuman(w World, id PlayerID, name string, accountID int64, q Quadrant) (*Village, error) {
+	return JoinHumanWithCivilization(w, id, name, accountID, q, "")
+}
+
+// JoinHumanWithCivilization creates a human player with a validated, server-catalogued civilization.
+func JoinHumanWithCivilization(w World, id PlayerID, name string, accountID int64, q Quadrant, civilization CivilizationID) (*Village, error) {
+	if _, ok := CivilizationByID(civilization); !ok && civilization != "" {
+		return nil, Rule("unknownCivilization", nil)
+	}
 	if w.Player(id) != nil {
 		return nil, Rule("alreadyMember", nil)
 	}
@@ -74,7 +82,7 @@ func JoinHuman(w World, id PlayerID, name string, accountID int64, q Quadrant) (
 		colour += w.Config().BotCount
 	}
 	w.PutPlayer(&Player{
-		ID: id, Name: name, IsHuman: true, Color: PlayerColors[colour%len(PlayerColors)], VillageIDs: []string{},
+		ID: id, Civilization: civilization, Name: name, IsHuman: true, Color: PlayerColors[colour%len(PlayerColors)], VillageIDs: []string{},
 		BuildQueueSlots: 2, JoinAt: w.Now(), Status: StatusActive, History: PointsHistory{Hourly: []int{}, Daily: []int{}},
 		AccountID: accountID,
 	})

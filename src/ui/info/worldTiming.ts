@@ -1,5 +1,6 @@
 import { UNITS } from "../../data/units.data";
 import { buildTimeMs } from "../../engine/buildings";
+import { perkOf } from "../../engine/modifiers";
 import { checkMint } from "../../engine/conquest";
 import { modifiersFor } from "../../engine/modifiers";
 import { effectiveBuildingLevels } from "../../engine/queues";
@@ -16,8 +17,9 @@ export function worldTiming(game: GameState, v: Village): Timing {
     worldSpeed: cfg.worldSpeed,
     buildMs: (id, level) =>
       Math.round(
-        buildTimeMs(id, level, main, cfg.worldSpeed) /
-          modifiersFor(cfg, v).building,
+        (buildTimeMs(id, level, main, cfg.worldSpeed) /
+          modifiersFor(cfg, v).building) *
+          perkOf(v).buildTime,
       ),
     recruitMs: (unit) =>
       recruitTimeMs(unit, v.buildings[UNITS[unit].building], cfg, v),

@@ -28,6 +28,10 @@ type BattleInput struct {
 	CatapultTarget *BuildingID    `json:"catapultTarget,omitempty"`
 	Rng            func() float64 `json:"-"` // random catapult target (deterministic per command)
 	LossMode       BattleLossMode `json:"lossMode"`
+	// Commander modifiers are server-derived; zero preserves the legacy combat formula.
+	CommanderAttackBonus   float64 `json:"-"`
+	CommanderLossReduction float64 `json:"-"`
+	CommanderCarryBonus    float64 `json:"-"`
 }
 
 type BattleResult struct {
@@ -222,7 +226,9 @@ func ResolveBattle(in BattleInput) BattleResult {
 		return resolveScout(in)
 	}
 	ap := attackPowerOf(in.Attacker)
-	attackEff := ap.total * (1 + in.Luck) * in.Morale
+	attackBonus := math.Max(0, math.Min(MaxCommanderAttack, in.CommanderAttackBonus))
+	lossReduction := math.Max(0, math.Min(MaxCommanderLosses, in.CommanderLossReduction))
+	attackEff := ap.total * (1 + in.Luck) * in.Morale * (1 + attackBonus)
 	shareInf, shareCav, shareArch := 1.0, 0.0, 0.0
 	if ap.total > 0 {
 		shareInf, shareCav, shareArch = ap.infantry/ap.total, ap.cavalry/ap.total, ap.archer/ap.total
@@ -241,7 +247,7 @@ func ResolveBattle(in BattleInput) BattleResult {
 		Morale: in.Morale, WallBefore: wall, WallAfter: wall}
 	if attackEff > defenseEff {
 		res.Outcome = "attackerWon"
-		ratio := math.Pow(defenseEff/attackEff, CombatBalance.LossExponent) * reduced
+		ratio := math.Pow(defenseEff/attackEff, CombatBalance.LossExponent) * reduced * (1 - lossReduction)
 		res.AttackerLosses, res.AttackerSurvivors = DistributeLosses(in.Attacker.Units, ratio)
 		res.DefenderLosses = in.Defender.Units
 	} else {
@@ -292,6 +298,7 @@ func ResolveBattle(in BattleInput) BattleResult {
 		for _, u := range UnitIDs {
 			res.HaulCapacity += float64(res.AttackerSurvivors[u]) * UnitDefs[u].Haul
 		}
+		res.HaulCapacity *= 1 + math.Max(0, math.Min(MaxCommanderCarry, in.CommanderCarryBonus))
 		res.Haul = ComputeHaul(res.HaulCapacity, in.Defender.Resources, in.Defender.HideLevel)
 	}
 	return res

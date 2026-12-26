@@ -1,5 +1,5 @@
 {
-  "name": "librehold",
+  "name": "empire-dominion",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
@@ -24,7 +24,7 @@
     "assets:pixel-ui": "python3 scripts/pixel/ui.py art/pixel-spike/ui src/assets/pixel/ui",
     "assets:pixel-map": "python3 scripts/pixel/map.py art/pixel-spike/map src/assets/pixel/map",
     "assets:pixel-army": "python3 scripts/pixel/army.py art/pixel-spike src/assets/pixel/army",
-    "assets:og": "python3 scripts/pixel/preview.py public/account/og"
+    "assets:og": "python3 scripts/branding/preview.py public/account/og"
   },
   "dependencies": {
     "idb-keyval": "^6.3.0",

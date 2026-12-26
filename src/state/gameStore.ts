@@ -11,6 +11,7 @@ import { accrue } from "../engine/resources";
 import { COMBAT_BALANCE } from "../data/units.data";
 import { settleRecruitQueues } from "../engine/units";
 import type {
+  ItemSlot,
   BuildingId,
   BuildTemplate,
   FarmFilters,
@@ -28,6 +29,7 @@ import { connectLive } from "../net/live";
 import { MapCache } from "../net/mapCache";
 import { toGameState } from "../net/toGameState";
 import type {
+  ChatMessage,
   ConquestRow,
   DailyRow,
   HostedView,
@@ -111,6 +113,58 @@ export interface GameStore {
     questId: string,
     villageId?: string,
   ) => Promise<string | null>;
+  setActiveCommander: (id: string) => Promise<string | null>;
+  /** An empty id leaves the post empty. */
+  setDeputyCommander: (id: string) => Promise<string | null>;
+  recruitCommander: (id: string, villageId: string) => Promise<string | null>;
+  forgeItem: (itemId: string, villageId: string) => Promise<string | null>;
+  /** Alliance chat, oldest first; the sender of your own messages is HUMAN_ID. */
+  chat: ChatMessage[];
+  loadChat: () => Promise<void>;
+  sendChat: (text: string) => Promise<string | null>;
+  deleteChat: (id: number) => Promise<string | null>;
+  reportChat: (id: number) => Promise<string | null>;
+  requestAllianceHelp: (villageId: string) => Promise<string | null>;
+  claimTestCrowns: () => Promise<string | null>;
+  buySeasonPass: () => Promise<string | null>;
+  gather: (
+    villageId: string,
+    index: number,
+    units: Partial<Record<UnitId, number>>,
+  ) => Promise<string | null>;
+  joinChallenge: () => Promise<string | null>;
+  claimChallenge: (goal: number, villageId: string) => Promise<string | null>;
+  claimSeason: (
+    tier: number,
+    premium: boolean,
+    villageId: string,
+  ) => Promise<string | null>;
+  buyOffer: (offerId: string, villageId: string) => Promise<string | null>;
+  helpAlly: (targetId: string) => Promise<string | null>;
+  muteAllianceMember: (
+    targetId: string,
+    minutes: number,
+  ) => Promise<string | null>;
+  /** An empty item id takes the slot's item off. */
+  equipItem: (
+    commanderId: string,
+    slot: ItemSlot,
+    itemId: string,
+  ) => Promise<string | null>;
+  upgradeCommanderSkill: (
+    id: string,
+    skillIndex: number,
+  ) => Promise<string | null>;
+  createAlliance: (name: string, tag: string) => Promise<string | null>;
+  inviteAllianceMember: (targetId: string) => Promise<string | null>;
+  acceptAllianceInvite: (allianceId: string) => Promise<string | null>;
+  leaveAlliance: () => Promise<string | null>;
+  kickAllianceMember: (targetId: string) => Promise<string | null>;
+  setAllianceOfficer: (
+    targetId: string,
+    officer: boolean,
+  ) => Promise<string | null>;
+  transferAllianceLeadership: (targetId: string) => Promise<string | null>;
   build: (villageId: string, building: BuildingId) => Promise<string | null>;
   demolish: (villageId: string, building: BuildingId) => Promise<string | null>;
   cancelBuildJob: (villageId: string, jobId: string) => Promise<string | null>;
@@ -426,6 +480,28 @@ export const useGameStore = create<GameStore>()(
     const quietly = (p: Promise<unknown>) => {
       p.catch(() => undefined);
     };
+    const fetchChat = coalesced(async () => {
+      const messages = await api.get<ChatMessage[]>(
+        worldPath("/alliance/messages"),
+      );
+      const me = server.state?.me ?? "";
+      set((s) => {
+        s.chat = messages.map((m) => ({
+          ...m,
+          senderId: toClientId(m.senderId, me),
+        }));
+      });
+    });
+    /** A chat write: the server's push brings the new list, and a failed one says why. */
+    const chatWrite = async (write: () => Promise<unknown>) => {
+      try {
+        await write();
+        quietly(fetchChat());
+        return null;
+      } catch (e) {
+        return errorText(e);
+      }
+    };
 
     const onLive = (m: LiveMessage) => {
       if (m.type === "hello") {
@@ -435,6 +511,7 @@ export const useGameStore = create<GameStore>()(
           quietly(fetchState());
           quietly(fetchReports(true));
           quietly(fetchNews());
+          if (get().game?.alliance) quietly(fetchChat());
         }
         server.greeted = true;
         return;
@@ -444,6 +521,7 @@ export const useGameStore = create<GameStore>()(
         if (topic === "state") quietly(fetchState());
         if (topic === "reports") quietly(fetchReports());
         if (topic === "news") quietly(fetchNews());
+        if (topic === "chat") quietly(fetchChat());
         if (topic === "map") {
           server.map?.invalidate(m.villageIds ?? ["*"]);
           set((s) => {
@@ -503,6 +581,32 @@ export const useGameStore = create<GameStore>()(
       worldName: "",
       gameNumber: null,
       stateRev: 0,
+      chat: [],
+      loadChat: () => fetchChat().catch(() => undefined),
+      sendChat: (text) =>
+        chatWrite(() => api.post(worldPath("/alliance/messages"), { text })),
+      deleteChat: (id) =>
+        chatWrite(() => api.delete(worldPath(`/alliance/messages/${id}`))),
+      claimTestCrowns: () => run("store-claim", {}),
+      buySeasonPass: () => run("store-season-pass", {}),
+      gather: (villageId, index, units) =>
+        run("gather", { villageId, index, units }),
+      joinChallenge: () => run("join-challenge", {}),
+      claimChallenge: (goal, villageId) =>
+        run("claim-challenge", { goal, villageId }),
+      claimSeason: (tier, premium, villageId) =>
+        run("claim-season", { tier, premium, villageId }),
+      buyOffer: (offerId, villageId) =>
+        run("store-buy", { offerId, villageId }),
+      requestAllianceHelp: (villageId) =>
+        run("request-alliance-help", { villageId }),
+      helpAlly: (targetId) => run("help-ally", { targetId }),
+      reportChat: (id) =>
+        chatWrite(() =>
+          api.post(worldPath(`/alliance/messages/${id}/report`), {}),
+        ),
+      muteAllianceMember: (targetId, minutes) =>
+        run("mute-alliance-member", { targetId, minutes }),
       intel: {},
       devMode:
         typeof location !== "undefined" &&
@@ -781,6 +885,37 @@ export const useGameStore = create<GameStore>()(
           { questId, villageId: villageId ?? active() },
           t("notice.rewardClaimed"),
         ),
+      setActiveCommander: (id) => run("set-active-commander", { id }),
+      setDeputyCommander: (id) => run("set-deputy-commander", { id }),
+      recruitCommander: (id, villageId) =>
+        run("recruit-commander", { id, villageId }),
+      forgeItem: (itemId, villageId) =>
+        run("forge-item", { itemId, villageId }),
+      equipItem: (commanderId, slot, itemId) =>
+        run("equip-item", { commanderId, slot, itemId }),
+      upgradeCommanderSkill: (id, skillIndex) =>
+        run("upgrade-commander-skill", { id, skillIndex }),
+      createAlliance: (name, tag) => run("create-alliance", { name, tag }),
+      inviteAllianceMember: (targetId) =>
+        run("invite-alliance-member", {
+          targetId: toServerId(targetId, server.state?.me ?? ""),
+        }),
+      acceptAllianceInvite: (allianceId) =>
+        run("accept-alliance-invite", { allianceId }),
+      leaveAlliance: () => run("leave-alliance", {}),
+      kickAllianceMember: (targetId) =>
+        run("kick-alliance-member", {
+          targetId: toServerId(targetId, server.state?.me ?? ""),
+        }),
+      setAllianceOfficer: (targetId, officer) =>
+        run("set-alliance-officer", {
+          targetId: toServerId(targetId, server.state?.me ?? ""),
+          officer,
+        }),
+      transferAllianceLeadership: (targetId) =>
+        run("transfer-alliance-leadership", {
+          targetId: toServerId(targetId, server.state?.me ?? ""),
+        }),
       build: (villageId, building) => run("build", { villageId, building }),
       demolish: (villageId, building) =>
         run("demolish", { villageId, building }),

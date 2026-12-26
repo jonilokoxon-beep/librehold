@@ -72,6 +72,7 @@
     },
     {
       "id": "c_11",
+      "commanderId": "aurelius",
       "type": "attack",
       "originId": "v:128:90",
       "targetId": "v:114:88",
@@ -83,6 +84,7 @@
     },
     {
       "id": "c_12",
+      "commanderId": "aurelius",
       "type": "attack",
       "originId": "v:128:90",
       "targetId": "v:114:94",
@@ -271,7 +273,22 @@
         ]
       }
     ],
-    "aggressorUntil": 0
+    "aggressorUntil": 0,
+    "commanders": [
+      {
+        "id": "aurelius",
+        "level": 1,
+        "xp": 0,
+        "skillPoints": 0,
+        "skillLevels": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "activeCommanderId": "aurelius"
   },
   "intel": {
     "intel": {

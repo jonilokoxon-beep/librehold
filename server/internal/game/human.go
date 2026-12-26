@@ -10,9 +10,11 @@ func NewHumanState() *HumanState {
 			AutoFarmVillages: []string{},
 			Filters:          FarmBalance.DefaultFilters,
 		},
-		Trader:         TraderState{Offer: TraderOffer{Give: Wood, Get: Clay}},
-		Groups:         []VillageGroup{},
-		BuildTemplates: CloneBuildTemplates(),
+		Trader:            TraderState{Offer: TraderOffer{Give: Wood, Get: Clay}},
+		Groups:            []VillageGroup{},
+		BuildTemplates:    CloneBuildTemplates(),
+		Commanders:        StartingCommanders(),
+		ActiveCommanderID: StartingCommanderID,
 	}
 }
 

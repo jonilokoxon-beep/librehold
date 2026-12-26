@@ -2,6 +2,7 @@ import type { HostedCard } from "../account/api";
 import type { Locale } from "../i18n/i18n";
 import type {
   ChallengeView,
+  Deposit,
   AllianceInvite,
   AllianceState,
   BuildTemplate,
@@ -50,6 +51,7 @@ export interface HumanState {
   items?: string[];
   commanders?: CommanderProgress[];
   activeCommanderId?: string;
+  deputyCommanderId?: string;
   alliance?: AllianceState | null;
   allianceInvites?: AllianceInvite[];
   stats: PlayerStats;
@@ -155,6 +157,7 @@ export interface InstantView {
 export interface PlayerState {
   testStore?: boolean;
   challenge?: ChallengeView;
+  deposits?: Record<string, Deposit[]>;
   me: PlayerId;
   worldId: number;
   worldName: string;

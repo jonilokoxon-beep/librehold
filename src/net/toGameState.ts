@@ -87,7 +87,9 @@ export function toGameState(
     season: s.human.season,
     testStore: s.testStore,
     challenge: s.challenge,
+    deposits: s.deposits,
     activeCommanderId: s.human.activeCommanderId ?? "",
+    deputyCommanderId: s.human.deputyCommanderId ?? "",
     alliance: s.human.alliance
       ? {
           ...s.human.alliance,

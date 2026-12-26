@@ -316,6 +316,12 @@ type challengeClaimIn struct {
 	Goal      int    `json:"goal"`
 }
 
+type gatherIn struct {
+	VillageID string          `json:"villageId"`
+	Index     int             `json:"index"`
+	Units     game.UnitCounts `json:"units"`
+}
+
 type forgeItemIn struct {
 	ItemID    string `json:"itemId"`
 	VillageID string `json:"villageId"`
@@ -503,6 +509,13 @@ var orders = map[string]orderSpec{
 		_, err := game.ClaimQuest(w, me, in.QuestID, in.VillageID)
 		return err
 	}),
+	"set-deputy-commander": order(func(w WorldTx, me game.PlayerID, in commanderIn) error {
+		h := w.Human(me)
+		if h == nil {
+			return game.Rule("humanStateMissing", nil)
+		}
+		return game.SetDeputyCommander(h, in.ID)
+	}),
 	"set-active-commander": order(func(w WorldTx, me game.PlayerID, in commanderIn) error {
 		h := w.Human(me)
 		if h == nil {
@@ -518,6 +531,9 @@ var orders = map[string]orderSpec{
 	}),
 	"store-buy": order(func(w WorldTx, me game.PlayerID, in storeBuyIn) error {
 		return game.BuyOffer(w, me, in.VillageID, in.OfferID)
+	}),
+	"gather": order(func(w WorldTx, me game.PlayerID, in gatherIn) error {
+		return game.Gather(w, me, in.VillageID, in.Index, in.Units)
 	}),
 	"join-challenge": order(func(w WorldTx, me game.PlayerID, _ struct{}) error {
 		return game.JoinChallenge(w, me)

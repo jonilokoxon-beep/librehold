@@ -1,3 +1,4 @@
+import { DepositsPanel } from "./DepositsPanel";
 import { t as tr, useT } from "../../i18n/i18n";
 import { COMMAND_ICON } from "../villageName";
 import { PixelIcon } from "../pixelIcons";
@@ -872,6 +873,7 @@ export function MapView() {
 
   return (
     <div>
+      <DepositsPanel />
       <div className="flex flex-wrap items-center gap-2 mb-2 text-[12px]">
         <h2 className="text-lg mr-2">{tr("map.title")}</h2>
         <button

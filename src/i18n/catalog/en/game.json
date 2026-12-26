@@ -1108,7 +1108,8 @@
       "support": "Support",
       "return": "Return",
       "trade": "Trade",
-      "intercept": "Interception"
+      "intercept": "Interception",
+      "gather": "Gathering"
     },
     "incoming": "INCOMING ",
     "turnBack": "Turn the troops back",
@@ -1327,7 +1328,10 @@
         "3": "Forge Discipline",
         "4": "Unbroken Wall"
       }
-    }
+    },
+    "makeDeputy": "Make deputy",
+    "dismissDeputy": "Dismiss as deputy",
+    "deputyRule": "The deputy marches with the leader: an army gets half of the deputy's skills, not their equipment, and the deputy earns half the experience."
   },
   "alliance": {
     "title": "Alliance Hall",
@@ -1407,7 +1411,9 @@
     "eventNotJoined": "Join the event first",
     "eventNotReached": "The goal is {n}",
     "eventClaimed": "Already claimed",
-    "storeOnce": "Already bought; it can be bought once"
+    "storeOnce": "Already bought; it can be bought once",
+    "gatherUnits": "You need troops at home that can carry goods",
+    "gatherTaken": "This deposit has already been gathered"
   },
   "armory": {
     "title": "Armory",
@@ -1524,5 +1530,18 @@
     "warpath": "Warpath: win battles",
     "watchers": "Watchers: send scouts",
     "caravans": "Caravans: send merchants"
+  },
+  "deposits": {
+    "title": "Deposits near this village",
+    "intro": "Send troops to collect. They are away for the march there and back plus the work, and can be met in the field.",
+    "ends": "New deposits in",
+    "send": "Gather",
+    "sendTo": "Gather at {x}|{y}",
+    "taken": "Gathered",
+    "kind": {
+      "wood": "Wood: {n}",
+      "clay": "Clay: {n}",
+      "iron": "Iron: {n}"
+    }
   }
 }

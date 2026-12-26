@@ -78,6 +78,23 @@ func SetActiveCommander(h *HumanState, id string) error {
 		return Rule("commanderNotOwned", map[string]any{"id": id})
 	}
 	h.ActiveCommanderID = id
+	if h.DeputyCommanderID == id {
+		h.DeputyCommanderID = ""
+	}
+	return nil
+}
+
+// SetDeputyCommander appoints the second commander of the player's armies; an empty id leaves the post empty.
+func SetDeputyCommander(h *HumanState, id string) error {
+	if id != "" {
+		if FindCommander(h, id) == nil {
+			return Rule("commanderNotOwned", map[string]any{"id": id})
+		}
+		if id == h.ActiveCommanderID {
+			return Rule("invalid", nil)
+		}
+	}
+	h.DeputyCommanderID = id
 	return nil
 }
 

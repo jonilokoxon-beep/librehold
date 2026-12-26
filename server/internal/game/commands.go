@@ -118,7 +118,7 @@ func SendCommand(w World, actor PlayerID, originID string, tx, ty int, u UnitCou
 	if len(check.Blockers) > 0 {
 		return nil, Blocked("send", check.Blockers...)
 	}
-	commanderID := ""
+	commanderID, deputyID := "", ""
 	if typ == "attack" || typ == "support" {
 		if h := w.Human(actor); h != nil {
 			commanderID = opts.CommanderID
@@ -129,6 +129,9 @@ func SendCommand(w World, actor PlayerID, originID string, tx, ty int, u UnitCou
 				if _, ok := CommanderByID(commanderID); !ok || FindCommander(h, commanderID) == nil {
 					return nil, Rule("commanderNotOwned", map[string]any{"id": commanderID})
 				}
+			}
+			if commanderID != "" && h.DeputyCommanderID != commanderID {
+				deputyID = h.DeputyCommanderID
 			}
 		}
 	}
@@ -145,7 +148,7 @@ func SendCommand(w World, actor PlayerID, originID string, tx, ty int, u UnitCou
 		}
 	}
 	c := &Command{ID: w.NewID("c"), Type: typ, OriginID: originID, TargetID: target.ID, Units: sent,
-		DepartedAt: w.Now(), ArrivesAt: w.Now() + check.TravelMs, AutoFarm: opts.AutoFarm, Farm: opts.Farm, CommanderID: commanderID}
+		DepartedAt: w.Now(), ArrivesAt: w.Now() + check.TravelMs, AutoFarm: opts.AutoFarm, Farm: opts.Farm, CommanderID: commanderID, DeputyID: deputyID}
 	if opts.CatapultTarget != nil && sent[UCatapult] > 0 {
 		ct := *opts.CatapultTarget
 		c.CatapultTarget = &ct

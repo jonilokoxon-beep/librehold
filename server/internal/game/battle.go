@@ -161,7 +161,7 @@ func ResolveAttackArrival(w World, c *Command, target *Village) error {
 	loyaltyBefore := target.Loyalty
 	var commander CommanderBonuses
 	if A := humanID(w, PlayerID(attackerOwner)); A != "" && c.CommanderID != "" {
-		commander = CommanderBonusesOf(FindCommander(w.Human(A), c.CommanderID))
+		commander = ArmyBonuses(FindCommander(w.Human(A), c.CommanderID), FindCommander(w.Human(A), c.DeputyID))
 	}
 	result := ResolveBattle(BattleInput{
 		CommanderAttackBonus: commander.Attack, CommanderLossReduction: commander.Losses, CommanderCarryBonus: commander.Carry,
@@ -188,6 +188,11 @@ func ResolveAttackArrival(w World, c *Command, target *Village) error {
 		xp = int64(math.Round(float64(xp) * (1 + commander.XP)))
 		if _, err := AwardCommanderXP(w.Human(A), c.CommanderID, xp); err != nil {
 			return err
+		}
+		if c.DeputyID != "" {
+			if _, err := AwardCommanderXP(w.Human(A), c.DeputyID, xp/2); err != nil {
+				return err
+			}
 		}
 	}
 	if A != "" {

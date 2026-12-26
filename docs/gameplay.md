@@ -237,6 +237,17 @@ Three events take turns: Warpath (battles won), Watchers (scouts sent) and Carav
 hours at world speed 1, shorter on faster worlds but never under 10 minutes. A player joins in Quests, only what they
 do after joining counts, and each of three goals gives 300, 800 or 2000 of each resource to the selected village.
 
+## Deputy commander
+
+A player may appoint a second commander. Armies sent after that carry both: the leader in full, plus half of the
+deputy's skills (not equipment). The deputy earns half of the battle experience. The usual caps still apply.
+
+## Deposits
+
+Each village sees three deposits of wood, clay or iron nearby (1000-4000), new every 6 hours at world speed 1. Troops
+sent from the Map screen bring home what they can carry after the march both ways plus 30 minutes of work (shorter on
+faster worlds). Deposits are the village's own: no two players compete for one.
+
 ## Test store offers
 
 The starter pack (3000 of each resource, 50 test crowns) can be bought once per world. The first offer a player buys

@@ -94,7 +94,9 @@ type Village struct {
 type Command struct {
 	ID             string      `json:"id"`
 	CommanderID    string      `json:"commanderId,omitempty"`
-	Type           string      `json:"type"` // attack | support | return | trade | intercept
+	DeputyID       string      `json:"deputyId,omitempty"`
+	Gather         bool        `json:"gather,omitempty"` // coming home from a deposit
+	Type           string      `json:"type"`             // attack | support | return | trade | intercept
 	OriginID       string      `json:"originId"`
 	TargetID       string      `json:"targetId"`
 	Units          UnitCounts  `json:"units"`
@@ -426,7 +428,9 @@ type HumanState struct {
 	AggressorUntil    int64               `json:"aggressorUntil"`
 	Commanders        []CommanderProgress `json:"commanders,omitempty"`
 	ActiveCommanderID string              `json:"activeCommanderId,omitempty"`
-	Items             []string            `json:"items,omitempty"` // forged equipment
+	DeputyCommanderID string              `json:"deputyCommanderId,omitempty"`
+	Gathered          []string            `json:"gathered,omitempty"` // deposits emptied this round
+	Items             []string            `json:"items,omitempty"`    // forged equipment
 	Store             *StoreState         `json:"store,omitempty"`
 	Season            *SeasonState        `json:"season,omitempty"`
 	Challenge         *ChallengeState     `json:"challenge,omitempty"`

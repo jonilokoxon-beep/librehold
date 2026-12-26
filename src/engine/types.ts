@@ -146,6 +146,9 @@ export interface Command {
   targetId: string;
   units: Partial<Record<UnitId, number>>;
   haul?: ResourceSet;
+  /** A return that is collecting from a deposit on its way. */
+  gather?: boolean;
+  deputyId?: string;
   catapultTarget?: BuildingId;
   /** Trade: number of merchants on the way; `returning` = merchants heading home empty. */
   merchants?: number;
@@ -676,9 +679,21 @@ export interface ChallengeView {
   claimed?: number[];
 }
 
+export interface Deposit {
+  x: number;
+  y: number;
+  resource: "wood" | "clay" | "iron";
+  amount: number;
+  endsAt: number;
+  taken: boolean;
+}
+
 export interface GameState {
   commanders?: CommanderProgress[];
   activeCommanderId?: string;
+  deputyCommanderId?: string;
+  /** Where each of the player's villages can gather now. */
+  deposits?: Record<string, Deposit[]>;
   /** The server offers the test store, and what the player has in it. */
   testStore?: boolean;
   store?: StoreState;

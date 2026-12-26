@@ -61,6 +61,21 @@ func CommanderBonusesOf(progress *CommanderProgress) (b CommanderBonuses) {
 	return b
 }
 
+// DeputyShare is how much of a deputy's skills an army gets; a deputy's equipment does nothing.
+const DeputyShare = 0.5
+
+// ArmyBonuses is what an army's leader and deputy add together. A deputy only serves under a leader.
+func ArmyBonuses(leader, deputy *CommanderProgress) CommanderBonuses {
+	b := CommanderBonusesOf(leader)
+	if leader == nil || deputy == nil {
+		return b
+	}
+	for i, skill := range CommanderRules[deputy.ID].Skills {
+		b.add(skill.Effect, DeputyShare*float64(max(0, min(CommanderMaxSkillLevel, deputy.SkillLevels[i])))*skill.PerLevel)
+	}
+	return b
+}
+
 func (b *CommanderBonuses) add(effect CommanderEffect, v float64) {
 	switch effect {
 	case EffectAttack:

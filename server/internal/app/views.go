@@ -13,27 +13,29 @@ import (
 // PlayerState is everything one player may see of a world: their own villages in full, the public face of
 // every player, and of other players' commands only those coming to them, without the troops.
 type PlayerState struct {
-	Me            game.PlayerID                  `json:"me"`
-	WorldID       int64                          `json:"worldId"`
-	WorldName     string                         `json:"worldName"`
-	GameNumber    int                            `json:"gameNumber,omitempty"`
-	Now           int64                          `json:"now"`
-	ServerTimeMs  int64                          `json:"serverTime"`
-	ClockOrigin   int64                          `json:"clockOriginLocalMs"`
-	Paused        bool                           `json:"paused"`
-	Config        game.WorldConfig               `json:"config"`
-	Villages      map[string]*game.Village       `json:"villages"`
-	Player        *OwnPlayer                     `json:"player"`
-	Players       map[game.PlayerID]PublicPlayer `json:"players"`
-	Commands      []CommandView                  `json:"commands"`
-	Intel         map[string]*game.Intel         `json:"intel"`
-	Scheduled     []*game.ScheduledSend          `json:"scheduled"`
-	Human         *game.HumanState               `json:"human"`
-	Challenge     *game.ChallengeView            `json:"challenge,omitempty"`
-	TestStore     bool                           `json:"testStore,omitempty"`
-	UnreadReports int                            `json:"unreadReports"`
-	Instant       *InstantView                   `json:"instant,omitempty"`
-	Hosted        *HostedView                    `json:"hosted,omitempty"`
+	Me           game.PlayerID                  `json:"me"`
+	WorldID      int64                          `json:"worldId"`
+	WorldName    string                         `json:"worldName"`
+	GameNumber   int                            `json:"gameNumber,omitempty"`
+	Now          int64                          `json:"now"`
+	ServerTimeMs int64                          `json:"serverTime"`
+	ClockOrigin  int64                          `json:"clockOriginLocalMs"`
+	Paused       bool                           `json:"paused"`
+	Config       game.WorldConfig               `json:"config"`
+	Villages     map[string]*game.Village       `json:"villages"`
+	Player       *OwnPlayer                     `json:"player"`
+	Players      map[game.PlayerID]PublicPlayer `json:"players"`
+	Commands     []CommandView                  `json:"commands"`
+	Intel        map[string]*game.Intel         `json:"intel"`
+	Scheduled    []*game.ScheduledSend          `json:"scheduled"`
+	Human        *game.HumanState               `json:"human"`
+	Challenge    *game.ChallengeView            `json:"challenge,omitempty"`
+	// Deposits are, for each of the player's villages, where its troops can gather now.
+	Deposits      map[string][]game.Deposit `json:"deposits,omitempty"`
+	TestStore     bool                      `json:"testStore,omitempty"`
+	UnreadReports int                       `json:"unreadReports"`
+	Instant       *InstantView              `json:"instant,omitempty"`
+	Hosted        *HostedView               `json:"hosted,omitempty"`
 	// SupportAbroad is, for each of the player's villages, its units stationed as support in other players' villages,
 	// which the browser can't see in their SupportFrom.
 	SupportAbroad map[string]game.UnitCounts `json:"supportAbroad,omitempty"`
@@ -112,6 +114,8 @@ type CommandView struct {
 	FieldHit       bool                 `json:"fieldHit,omitempty"`
 	AutoFarm       bool                 `json:"autoFarm,omitempty"`
 	CommanderID    string               `json:"commanderId,omitempty"` // only the sender knows who leads
+	DeputyID       string               `json:"deputyId,omitempty"`
+	Gather         bool                 `json:"gather,omitempty"`
 	Farm           bool                 `json:"farm,omitempty"`
 	CutLoose       bool                 `json:"cutLoose,omitempty"`
 	OwnerID        game.PlayerRef       `json:"ownerId,omitempty"`
@@ -120,7 +124,7 @@ type CommandView struct {
 
 func ownCommand(c *game.Command) CommandView {
 	return CommandView{Command: c, Units: &c.Units, CatapultTarget: c.CatapultTarget, Haul: c.Haul, Intercept: c.Intercept,
-		Threats: c.Threats, FieldHit: c.FieldHit, AutoFarm: c.AutoFarm, Farm: c.Farm, CommanderID: c.CommanderID, CutLoose: c.OwnerID != "", OwnerID: c.OwnerID}
+		Threats: c.Threats, FieldHit: c.FieldHit, AutoFarm: c.AutoFarm, Farm: c.Farm, CommanderID: c.CommanderID, DeputyID: c.DeputyID, Gather: c.Gather, CutLoose: c.OwnerID != "", OwnerID: c.OwnerID}
 }
 
 func foreignCommand(c *game.Command) CommandView {
@@ -199,6 +203,14 @@ func (s *Service) playerState(w WorldTx, me game.PlayerID) *PlayerState {
 		ClockOrigin: w.ClockOrigin(), Paused: row.PausedAtMs != nil, Config: *w.Config(),
 		Villages: map[string]*game.Village{}, Players: map[game.PlayerID]PublicPlayer{}, Commands: []CommandView{},
 		Intel: w.IntelOf(me), Scheduled: w.ScheduledSendsOf(me), Human: humanView(w, me), Challenge: game.ChallengeNow(w, me), Instant: instantView(w), Hosted: hostedView(w), TestStore: s.cfg.TestStore}
+	if me := w.Player(me); me != nil && st.Human != nil {
+		st.Deposits = map[string][]game.Deposit{}
+		for _, id := range me.VillageIDs {
+			if v := w.Village(id); v != nil {
+				st.Deposits[id] = game.DepositsOf(w, me.ID, v)
+			}
+		}
+	}
 	for _, p := range w.Players() {
 		pub := publicPlayer(p)
 		if p.IsHuman {

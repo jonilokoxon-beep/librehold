@@ -17,6 +17,7 @@ export function CommanderView() {
   useT();
   const game = useGameStore((s) => s.game);
   const setActive = useGameStore((s) => s.setActiveCommander);
+  const setDeputy = useGameStore((s) => s.setDeputyCommander);
   const upgrade = useGameStore((s) => s.upgradeCommanderSkill);
   const recruit = useGameStore((s) => s.recruitCommander);
   const village = useGameStore((s) => (s.game ? selectActiveVillage(s) : null));
@@ -47,6 +48,7 @@ export function CommanderView() {
         {DEFINITIONS.map((definition) => {
           const commander = owned.get(definition.id);
           const isActive = activeId === definition.id;
+          const isDeputy = game.deputyCommanderId === definition.id;
           return (
             <article
               key={definition.id}
@@ -188,6 +190,23 @@ export function CommanderView() {
                       ? t("commanders.selected")
                       : t("commanders.select")}
                   </button>
+                  {!isActive && (
+                    <button
+                      className="btn w-full mt-2"
+                      aria-pressed={isDeputy}
+                      onClick={async () =>
+                        setMessage(
+                          await setDeputy(isDeputy ? "" : commander.id),
+                        )
+                      }
+                    >
+                      {t(
+                        isDeputy
+                          ? "commanders.dismissDeputy"
+                          : "commanders.makeDeputy",
+                      )}
+                    </button>
+                  )}
                 </>
               )}
             </article>
@@ -195,6 +214,7 @@ export function CommanderView() {
         })}
       </div>
       <p className="text-[11px] text-muted">{t("commanders.needPoint")}</p>
+      <p className="text-[11px] text-muted">{t("commanders.deputyRule")}</p>
       <Armory onError={setMessage} />
     </div>
   );

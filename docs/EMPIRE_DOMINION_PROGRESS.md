@@ -274,3 +274,14 @@ Quests. No new migration. Not run: Postgres contract test, `make e2e`.
 
 One-time offer and a first-purchase bonus in the test store. Added `docker-compose.play.yml` and `docs/COMO_PROBAR.md`
 to play the branch locally. The image build was not run (Docker Hub unreachable); `docker compose config` passes.
+
+## Guide and deputy commander — 2026-12-25
+
+A next-step guide above the village, and a second commander per army (order `set-deputy-commander`). No migration:
+commands are stored as jsonb.
+
+## Deposits — 2026-12-25
+
+Resource gathering from the Map screen (order `gather`). A gathering army is stored as a returning command, so
+population, conquest and field battles treat it like any army on its way home. No migration. Deposits are per village,
+not contested, and not drawn on the map itself.

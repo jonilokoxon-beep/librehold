@@ -1142,7 +1142,8 @@
       "support": "Wsparcie",
       "return": "Powrót",
       "trade": "Handel",
-      "intercept": "Przechwycenie"
+      "intercept": "Przechwycenie",
+      "gather": "Zbieranie"
     },
     "incoming": "NADCHODZĄCY ",
     "turnBack": "Zawróć wojsko",
@@ -1363,7 +1364,10 @@
         "3": "Dyscyplina Kuźni",
         "4": "Niezdobyty Mur"
       }
-    }
+    },
+    "makeDeputy": "Mianuj zastępcą",
+    "dismissDeputy": "Odwołaj zastępcę",
+    "deputyRule": "Zastępca wyrusza z dowódcą: armia dostaje połowę jego umiejętności, bez ekwipunku, a zastępca zdobywa połowę doświadczenia."
   },
   "alliance": {
     "title": "Sala Sojuszu",
@@ -1443,7 +1447,9 @@
     "eventNotJoined": "Najpierw dołącz do wydarzenia",
     "eventNotReached": "Cel to {n}",
     "eventClaimed": "Już odebrane",
-    "storeOnce": "Już kupione; można kupić tylko raz"
+    "storeOnce": "Już kupione; można kupić tylko raz",
+    "gatherUnits": "Potrzebujesz w wiosce wojska, które może nieść łupy",
+    "gatherTaken": "To złoże zostało już zebrane"
   },
   "armory": {
     "title": "Zbrojownia",
@@ -1560,5 +1566,18 @@
     "warpath": "Szlak wojenny: wygrywaj bitwy",
     "watchers": "Czujki: wysyłaj zwiadowców",
     "caravans": "Karawany: wysyłaj kupców"
+  },
+  "deposits": {
+    "title": "Złoża w pobliżu wioski",
+    "intro": "Wyślij wojsko po surowce. Nie ma go przez drogę w obie strony i czas pracy, a w polu można je napotkać.",
+    "ends": "Nowe złoża za",
+    "send": "Zbieraj",
+    "sendTo": "Zbieraj na {x}|{y}",
+    "taken": "Zebrane",
+    "kind": {
+      "wood": "Drewno: {n}",
+      "clay": "Glina: {n}",
+      "iron": "Żelazo: {n}"
+    }
   }
 }

@@ -114,6 +114,8 @@ export interface GameStore {
     villageId?: string,
   ) => Promise<string | null>;
   setActiveCommander: (id: string) => Promise<string | null>;
+  /** An empty id leaves the post empty. */
+  setDeputyCommander: (id: string) => Promise<string | null>;
   recruitCommander: (id: string, villageId: string) => Promise<string | null>;
   forgeItem: (itemId: string, villageId: string) => Promise<string | null>;
   /** Alliance chat, oldest first; the sender of your own messages is HUMAN_ID. */
@@ -125,6 +127,11 @@ export interface GameStore {
   requestAllianceHelp: (villageId: string) => Promise<string | null>;
   claimTestCrowns: () => Promise<string | null>;
   buySeasonPass: () => Promise<string | null>;
+  gather: (
+    villageId: string,
+    index: number,
+    units: Partial<Record<UnitId, number>>,
+  ) => Promise<string | null>;
   joinChallenge: () => Promise<string | null>;
   claimChallenge: (goal: number, villageId: string) => Promise<string | null>;
   claimSeason: (
@@ -582,6 +589,8 @@ export const useGameStore = create<GameStore>()(
         chatWrite(() => api.delete(worldPath(`/alliance/messages/${id}`))),
       claimTestCrowns: () => run("store-claim", {}),
       buySeasonPass: () => run("store-season-pass", {}),
+      gather: (villageId, index, units) =>
+        run("gather", { villageId, index, units }),
       joinChallenge: () => run("join-challenge", {}),
       claimChallenge: (goal, villageId) =>
         run("claim-challenge", { goal, villageId }),
@@ -877,6 +886,7 @@ export const useGameStore = create<GameStore>()(
           t("notice.rewardClaimed"),
         ),
       setActiveCommander: (id) => run("set-active-commander", { id }),
+      setDeputyCommander: (id) => run("set-deputy-commander", { id }),
       recruitCommander: (id, villageId) =>
         run("recruit-commander", { id, villageId }),
       forgeItem: (itemId, villageId) =>

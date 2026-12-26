@@ -3944,6 +3944,34 @@
       "unitSpeed": 1,
       "worldSpeed": 1
     },
+    "deposits": {
+      "v:99:98": [
+        {
+          "amount": 2600,
+          "endsAt": 21600000,
+          "resource": "iron",
+          "taken": false,
+          "x": 101,
+          "y": 103
+        },
+        {
+          "amount": 2100,
+          "endsAt": 21600000,
+          "resource": "clay",
+          "taken": false,
+          "x": 106,
+          "y": 91
+        },
+        {
+          "amount": 3400,
+          "endsAt": 21600000,
+          "resource": "wood",
+          "taken": false,
+          "x": 92,
+          "y": 96
+        }
+      ]
+    },
     "human": {
       "activeCommanderId": "aurelius",
       "aggressorUntil": 0,
